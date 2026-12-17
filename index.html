@@ -89,6 +89,31 @@
 
     .brand-title span { color: var(--accent); }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-link-share {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-link-share:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: var(--accent-soft);
+    }
+
     .team-tag {
       font-size: 0.82rem;
       font-weight: 600;
@@ -198,7 +223,13 @@
       gap: 0.5rem;
     }
 
-    .ram-btn {
+    .target-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .ram-btn, .target-btn {
       background: var(--bg-elevated);
       color: var(--text-muted);
       border: 1px solid var(--border-strong);
@@ -210,12 +241,12 @@
       transition: all 0.15s ease;
     }
 
-    .ram-btn:hover {
+    .ram-btn:hover, .target-btn:hover {
       color: var(--text);
       border-color: var(--text);
     }
 
-    .ram-btn.active {
+    .ram-btn.active, .target-btn.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
@@ -293,15 +324,18 @@
     .pill-orange { background: var(--status-orange-soft); color: var(--status-orange); }
     .pill-red { background: var(--status-red-soft); color: var(--status-red); }
 
-    .diag-box {
+    .diag-box, .sub-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
       border-radius: var(--radius);
       padding: 1.1rem 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.65rem;
+    }
+
+    .diag-box {
+      border-left: 4px solid var(--accent);
     }
 
     .diag-head {
@@ -314,6 +348,99 @@
 
     .diag-text {
       font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .res-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 700px) {
+      .res-bar-grid { grid-template-columns: 1fr; }
+    }
+
+    .res-mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .res-mini-card.current {
+      border-color: var(--accent);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .res-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .res-mini-fps {
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .res-mini-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .upgrade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 700px) {
+      .upgrade-grid { grid-template-columns: 1fr; }
+    }
+
+    .upgrade-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .upgrade-card.best {
+      border-color: var(--status-green);
+    }
+
+    .upgrade-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      font-weight: 800;
+    }
+
+    .upgrade-target {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .upgrade-gain {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--status-green);
+    }
+
+    .upgrade-note {
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -397,13 +524,16 @@
         <div class="brand-mark">WD</div>
         <div class="brand-title">WARDOGS <span>BUILDER</span></div>
       </div>
-      <div class="team-tag">A PLGR csapatától</div>
+      <div class="topbar-right">
+        <button type="button" class="btn-link-share" id="shareUrlBtn">Link másolása</button>
+        <div class="team-tag">A PLGR csapatától</div>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <h1>144+ stabil FPS videóbeállítás kalkulátor</h1>
-    <p>Válaszd ki a processzorodat, videókártyádat, memóriádat és felbontásodat. Az FPS-értékek színkódoltak: <strong>30–60 piros</strong>, <strong>60–144 narancs</strong>, <strong>144+ zöld</strong>.</p>
+    <p>Válaszd ki a processzorodat, videókártyádat, memóriádat, felbontásodat és cél-FPS-edet. Az FPS-értékek színkódoltak: <strong>30–60 piros</strong>, <strong>60–cél narancs</strong>, <strong>cél+ zöld</strong>.</p>
   </section>
 
   <main class="main">
@@ -447,6 +577,15 @@
             <option value="4k">3840×2160 (4K)</option>
           </select>
         </div>
+
+        <div class="field">
+          <label>Cél FPS (Hz)</label>
+          <div class="target-group" id="targetFpsGroup">
+            <button type="button" class="target-btn active" data-target="144">144 FPS</button>
+            <button type="button" class="target-btn" data-target="165">165 FPS</button>
+            <button type="button" class="target-btn" data-target="240">240 FPS</button>
+          </div>
+        </div>
       </aside>
 
       <div class="results-stack">
@@ -462,7 +601,7 @@
             <div class="kpi-sub" id="lowFpsSub">-</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">144+ FPS célállapot</div>
+            <div class="kpi-label" id="targetLabel">144+ FPS célállapot</div>
             <div class="kpi-value" id="targetStatus">-</div>
             <div class="kpi-sub" id="visualProfile">-</div>
           </div>
@@ -474,6 +613,22 @@
             <span class="pill" id="bottleneckPill">-</span>
           </div>
           <p class="diag-text" id="bottleneckText">-</p>
+        </div>
+
+        <div class="sub-panel">
+          <div class="diag-head">
+            <strong>Felbontás-összehasonlítás (1080p vs. 1440p vs. 4K)</strong>
+            <span class="kpi-sub">Aktuális CPU + GPU + RAM alapján</span>
+          </div>
+          <div class="res-bar-grid" id="resCompareGrid"></div>
+        </div>
+
+        <div class="sub-panel">
+          <div class="diag-head">
+            <strong>Upgrade szimulátor (+1 teljesítményszint)</strong>
+            <span class="pill pill-green" id="bestUpgradePill">-</span>
+          </div>
+          <div class="upgrade-grid" id="upgradeGrid"></div>
         </div>
 
         <div class="settings-card">
@@ -663,6 +818,7 @@
     const gpuSelect = document.getElementById("gpuSelect");
     const resSelect = document.getElementById("resSelect");
     const ramButtons = document.querySelectorAll(".ram-btn");
+    const targetButtons = document.querySelectorAll(".target-btn");
 
     CPUS.forEach((cpu, idx) => {
       const opt = document.createElement("option");
@@ -678,12 +834,46 @@
       gpuSelect.appendChild(opt);
     });
 
-    const defaultCpuIdx = CPUS.findIndex((c) => c.name === "AMD Ryzen 7 7800X3D");
-    const defaultGpuIdx = GPUS.findIndex((g) => g.name === "NVIDIA GeForce RTX 5070 Ti");
-    cpuSelect.value = String(defaultCpuIdx >= 0 ? defaultCpuIdx : 0);
-    gpuSelect.value = String(defaultGpuIdx >= 0 ? defaultGpuIdx : 0);
+    const defaultCpuIdx = Math.max(0, CPUS.findIndex((c) => c.name === "AMD Ryzen 7 7800X3D"));
+    const defaultGpuIdx = Math.max(0, GPUS.findIndex((g) => g.name === "NVIDIA GeForce RTX 5070 Ti"));
 
     let selectedRam = 32;
+    let targetFps = 144;
+
+    function applyUrlHash() {
+      const rawHash = window.location.hash.replace(/^#/, "");
+      if (!rawHash) {
+        cpuSelect.value = String(defaultCpuIdx);
+        gpuSelect.value = String(defaultGpuIdx);
+        return;
+      }
+      const params = new URLSearchParams(rawHash);
+      const cIdx = Number(params.get("cpu"));
+      const gIdx = Number(params.get("gpu"));
+      const rVal = Number(params.get("ram"));
+      const resVal = params.get("res");
+      const tVal = Number(params.get("fps"));
+
+      cpuSelect.value = (!Number.isNaN(cIdx) && cIdx >= 0 && cIdx < CPUS.length) ? String(cIdx) : String(defaultCpuIdx);
+      gpuSelect.value = (!Number.isNaN(gIdx) && gIdx >= 0 && gIdx < GPUS.length) ? String(gIdx) : String(defaultGpuIdx);
+      if ([8, 16, 32, 64].includes(rVal)) selectedRam = rVal;
+      if (["1080p", "1440p", "4k"].includes(resVal)) resSelect.value = resVal;
+      if ([144, 165, 240].includes(tVal)) targetFps = tVal;
+
+      ramButtons.forEach((b) => b.classList.toggle("active", Number(b.dataset.ram) === selectedRam));
+      targetButtons.forEach((b) => b.classList.toggle("active", Number(b.dataset.target) === targetFps));
+    }
+
+    function syncUrlHash() {
+      const params = new URLSearchParams({
+        cpu: cpuSelect.value,
+        gpu: gpuSelect.value,
+        ram: String(selectedRam),
+        res: resSelect.value,
+        fps: String(targetFps)
+      });
+      history.replaceState(null, "", "#" + params.toString());
+    }
 
     ramButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -694,39 +884,31 @@
       });
     });
 
+    targetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        targetButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        targetFps = Number(btn.dataset.target);
+        calculate();
+      });
+    });
+
     function getFpsColorClass(fps) {
       if (fps < 60) return "fps-red";
-      if (fps < 144) return "fps-orange";
+      if (fps < targetFps) return "fps-orange";
       return "fps-green";
     }
 
-    function calculate() {
-      const cpu = CPUS[Number(cpuSelect.value)] || CPUS[0];
-      const gpu = GPUS[Number(gpuSelect.value)] || GPUS[0];
-      const res = resSelect.value;
-
-      document.getElementById("cpuSpec").textContent = "Teljesítmény index: " + cpu.score + "/100";
-      document.getElementById("cpuTier").textContent = "Tier: " + cpu.tier;
-      document.getElementById("gpuSpec").textContent = "VRAM: " + gpu.vram + " GB • Index: " + gpu.score + "/100";
-      document.getElementById("gpuTier").textContent = "Tier: " + gpu.tier;
-
+    function simulateCombo(cpu, gpu, ram, res, aimFps) {
       const resFactor = res === "1080p" ? 1.0 : res === "1440p" ? 0.74 : 0.49;
       const cpuWeight = res === "1080p" ? 0.62 : res === "1440p" ? 0.44 : 0.28;
       const gpuWeight = 1 - cpuWeight;
-
       const rawPerf = (cpu.score * cpuWeight + gpu.score * gpuWeight) * resFactor;
 
       let ramMult = 1.0;
-      let ramWarning = "";
-      if (selectedRam === 8) {
-        ramMult = 0.78;
-        ramWarning = "8 GB RAM kevés a mai nagy térképes meccsekhez, tűzharc közben akadozást okozhat.";
-      } else if (selectedRam === 16) {
-        ramMult = 0.94;
-        ramWarning = "16 GB RAM elegendő, de háttérprogramok mellett érdemes zárni a felesleges appokat a jobb 1% low érdekében.";
-      } else if (selectedRam === 64) {
-        ramMult = 1.01;
-      }
+      if (ram === 8) ramMult = 0.78;
+      else if (ram === 16) ramMult = 0.94;
+      else if (ram === 64) ramMult = 1.01;
 
       const vramNeeded = res === "4k" ? 12 : res === "1440p" ? 10 : 8;
       const vramShortage = gpu.vram < vramNeeded;
@@ -744,21 +926,21 @@
       let visualLabel = "Kiegyensúlyozott (FPS > Kinézet)";
       let perfBoost = 1.0;
 
-      if (rawPerf >= 72 && !vramShortage && selectedRam >= 16) {
+      if (rawPerf >= 72 && !vramShortage && ram >= 16) {
         upscaling = res === "4k" ? "Quality" : "Native (KI)";
         aaSetting = "Medium";
         textures = gpu.vram >= 12 ? "High" : "Medium";
         mesh = "High";
         viewDist = "Medium";
-        visualLabel = "Erős gép: szebb alap + 144+ FPS";
+        visualLabel = "Erős gép: szebb alap + cél FPS";
         perfBoost = 1.03;
-      } else if (rawPerf >= 52 && selectedRam >= 16) {
+      } else if (rawPerf >= 52 && ram >= 16) {
         upscaling = res === "1080p" ? "Native / Quality" : "Quality";
         aaSetting = "Low";
         textures = vramShortage ? "Low" : "Medium";
         mesh = "Medium";
         viewDist = "Medium";
-        visualLabel = "Közepes-erős: tiszta kép + 144+ FPS";
+        visualLabel = "Közepes-erős: tiszta kép + cél FPS";
         perfBoost = 1.12;
       } else if (rawPerf >= 36) {
         upscaling = "Quality / Balanced";
@@ -766,7 +948,7 @@
         textures = gpu.vram <= 6 ? "Low" : "Medium";
         mesh = "Low";
         viewDist = "Low";
-        visualLabel = "FPS-központú (144+ cél)";
+        visualLabel = "FPS-központú mód";
         perfBoost = 1.24;
       } else {
         upscaling = "Performance";
@@ -778,34 +960,92 @@
         perfBoost = 1.38;
       }
 
-      const estimatedAvg = Math.round((78 + rawPerf * 2.15) * ramMult * perfBoost);
+      if (aimFps >= 240) {
+        perfBoost *= 1.08;
+        if (upscaling === "Native (KI)") upscaling = "Quality";
+        mesh = "Low";
+      } else if (aimFps >= 165 && perfBoost < 1.12) {
+        perfBoost *= 1.04;
+      }
+
+      const avg = Math.round((78 + rawPerf * 2.15) * ramMult * perfBoost);
       const cpuStability = 0.62 + (cpu.score / 100) * 0.22;
-      const ramStability = selectedRam === 8 ? 0.72 : selectedRam === 16 ? 0.90 : 0.96;
-      const estimatedLow = Math.round(estimatedAvg * Math.min(0.88, cpuStability * ramStability));
+      const ramStability = ram === 8 ? 0.72 : ram === 16 ? 0.90 : 0.96;
+      const low = Math.round(avg * Math.min(0.88, cpuStability * ramStability));
+
+      return {
+        avg,
+        low,
+        vramShortage,
+        upscaling,
+        aaSetting,
+        textures,
+        mesh,
+        viewDist,
+        gi,
+        shadows,
+        effects,
+        particles,
+        postFx,
+        visualLabel
+      };
+    }
+
+    function findNextUpgrade(list, currentIdx, currentScore) {
+      const candidates = list
+        .map((item, idx) => ({ item, idx }))
+        .filter((x) => x.idx !== currentIdx && x.item.score >= currentScore + 5)
+        .sort((a, b) => a.item.score - b.item.score);
+      return candidates.length > 0 ? candidates[0].item : null;
+    }
+
+    function calculate() {
+      const cpuIdx = Number(cpuSelect.value) || 0;
+      const gpuIdx = Number(gpuSelect.value) || 0;
+      const cpu = CPUS[cpuIdx];
+      const gpu = GPUS[gpuIdx];
+      const res = resSelect.value;
+
+      syncUrlHash();
+
+      document.getElementById("cpuSpec").textContent = "Teljesítmény index: " + cpu.score + "/100";
+      document.getElementById("cpuTier").textContent = "Tier: " + cpu.tier;
+      document.getElementById("gpuSpec").textContent = "VRAM: " + gpu.vram + " GB • Index: " + gpu.score + "/100";
+      document.getElementById("gpuTier").textContent = "Tier: " + gpu.tier;
+      document.getElementById("targetLabel").textContent = targetFps + "+ FPS célállapot";
+
+      const baseSim = simulateCombo(cpu, gpu, selectedRam, res, targetFps);
 
       const avgEl = document.getElementById("avgFps");
       const lowEl = document.getElementById("lowFps");
       const statusEl = document.getElementById("targetStatus");
 
-      avgEl.textContent = estimatedAvg + " FPS";
-      avgEl.className = "kpi-value " + getFpsColorClass(estimatedAvg);
+      avgEl.textContent = baseSim.avg + " FPS";
+      avgEl.className = "kpi-value " + getFpsColorClass(baseSim.avg);
 
-      lowEl.textContent = estimatedLow + " FPS";
-      lowEl.className = "kpi-value " + getFpsColorClass(estimatedLow);
+      lowEl.textContent = baseSim.low + " FPS";
+      lowEl.className = "kpi-value " + getFpsColorClass(baseSim.low);
 
-      document.getElementById("avgFpsSub").textContent = res.toUpperCase() + " • " + selectedRam + " GB RAM";
+      document.getElementById("avgFpsSub").textContent = res.toUpperCase() + " • " + selectedRam + " GB RAM • Cél: " + targetFps + " FPS";
       document.getElementById("lowFpsSub").textContent = "Tűzharc / zóna terhelés alatt";
-      document.getElementById("visualProfile").textContent = visualLabel;
+      document.getElementById("visualProfile").textContent = baseSim.visualLabel;
 
-      if (estimatedLow >= 144) {
+      if (baseSim.low >= targetFps) {
         statusEl.textContent = "ELÉRHETŐ";
         statusEl.className = "kpi-value fps-green";
-      } else if (estimatedAvg >= 144) {
+      } else if (baseSim.avg >= targetFps) {
         statusEl.textContent = "KÖZELÍTŐ";
         statusEl.className = "kpi-value fps-orange";
       } else {
         statusEl.textContent = "LIMITÁLT";
         statusEl.className = "kpi-value fps-red";
+      }
+
+      let ramWarning = "";
+      if (selectedRam === 8) {
+        ramWarning = "8 GB RAM kevés a mai nagy térképes meccsekhez, tűzharc közben akadozást okozhat.";
+      } else if (selectedRam === 16) {
+        ramWarning = "16 GB RAM elegendő, de háttérprogramok mellett érdemes zárni a felesleges appokat a jobb 1% low érdekében.";
       }
 
       const pill = document.getElementById("bottleneckPill");
@@ -820,7 +1060,7 @@
         bnLabel = "RAM szűk keresztmetszet (8 GB)";
         bnClass = "pill-red";
         bnMsg = ramWarning + " A beállításokat úgy lőttük be, hogy minimalizáljuk a memóriaterhelést.";
-      } else if (vramShortage) {
+      } else if (baseSim.vramShortage) {
         bnLabel = "VRAM korlát (" + gpu.vram + " GB)";
         bnClass = "pill-orange";
         bnMsg = "A " + gpu.name + " " + gpu.vram + " GB VRAM-ja " + res.toUpperCase() + " felbontáson szűkös lehet magas textúrák mellett.";
@@ -842,33 +1082,116 @@
       pill.className = "pill " + bnClass;
       diagText.textContent = bnMsg;
 
+      const resBarGrid = document.getElementById("resCompareGrid");
+      resBarGrid.innerHTML = "";
+      const resList = [
+        { key: "1080p", label: "1080p (FHD)" },
+        { key: "1440p", label: "1440p (QHD)" },
+        { key: "4k", label: "4K (UHD)" }
+      ];
+      resList.forEach((item) => {
+        const s = simulateCombo(cpu, gpu, selectedRam, item.key, targetFps);
+        const card = document.createElement("div");
+        card.className = "res-mini-card" + (item.key === res ? " current" : "");
+        card.innerHTML =
+          "<div class="res-mini-top"><span>" + item.label + "</span><span>" + (item.key === res ? "AKTÍV" : "") + "</span></div>" +
+          "<div class="res-mini-fps " + getFpsColorClass(s.avg) + "">~" + s.avg + " FPS</div>" +
+          "<div class="res-mini-sub">1% Low: ~" + s.low + " FPS</div>";
+        resBarGrid.appendChild(card);
+      });
+
+      const nextCpu = findNextUpgrade(CPUS, cpuIdx, cpu.score);
+      const nextGpu = findNextUpgrade(GPUS, gpuIdx, gpu.score);
+      const upgradeGrid = document.getElementById("upgradeGrid");
+      upgradeGrid.innerHTML = "";
+
+      let cpuGainAvg = 0;
+      let cpuGainLow = 0;
+      let gpuGainAvg = 0;
+      let gpuGainLow = 0;
+
+      if (nextCpu) {
+        const simC = simulateCombo(nextCpu, gpu, selectedRam, res, targetFps);
+        cpuGainAvg = simC.avg - baseSim.avg;
+        cpuGainLow = simC.low - baseSim.low;
+      }
+      if (nextGpu) {
+        const simG = simulateCombo(cpu, nextGpu, selectedRam, res, targetFps);
+        gpuGainAvg = simG.avg - baseSim.avg;
+        gpuGainLow = simG.low - baseSim.low;
+      }
+
+      const cpuBestScore = cpuGainAvg + cpuGainLow * 1.2;
+      const gpuBestScore = gpuGainAvg + gpuGainLow * 1.2;
+      const bestPill = document.getElementById("bestUpgradePill");
+
+      if (!nextCpu && !nextGpu) {
+        bestPill.textContent = "Csúcskategóriás hardver";
+      } else if (nextCpu && (!nextGpu || cpuBestScore >= gpuBestScore)) {
+        bestPill.textContent = "Ajánlott: CPU váltás";
+      } else {
+        bestPill.textContent = "Ajánlott: GPU váltás";
+      }
+
+      const cpuCard = document.createElement("div");
+      cpuCard.className = "upgrade-card" + (nextCpu && (!nextGpu || cpuBestScore >= gpuBestScore) ? " best" : "");
+      if (nextCpu) {
+        cpuCard.innerHTML =
+          "<div class="upgrade-title">CPU fejlesztés</div>" +
+          "<div class="upgrade-target">→ " + nextCpu.name + "</div>" +
+          "<div class="upgrade-gain">+" + Math.max(0, cpuGainAvg) + " átlag / +" + Math.max(0, cpuGainLow) + " 1% Low FPS</div>" +
+          "<div class="upgrade-note">Javítja a keretstabilitást és a CPU-limitált helyzeteket.</div>";
+      } else {
+        cpuCard.innerHTML =
+          "<div class="upgrade-title">CPU fejlesztés</div>" +
+          "<div class="upgrade-target">Már a legmagasabb szinten</div>" +
+          "<div class="upgrade-note">Nincs erősebb CPU a listában.</div>";
+      }
+      upgradeGrid.appendChild(cpuCard);
+
+      const gpuCard = document.createElement("div");
+      gpuCard.className = "upgrade-card" + (nextGpu && (!nextCpu || gpuBestScore > cpuBestScore) ? " best" : "");
+      if (nextGpu) {
+        gpuCard.innerHTML =
+          "<div class="upgrade-title">GPU fejlesztés</div>" +
+          "<div class="upgrade-target">→ " + nextGpu.name + " (" + nextGpu.vram + "GB)</div>" +
+          "<div class="upgrade-gain">+" + Math.max(0, gpuGainAvg) + " átlag / +" + Math.max(0, gpuGainLow) + " 1% Low FPS</div>" +
+          "<div class="upgrade-note">Magasabb felbontáson és részletességnél hoz többet.</div>";
+      } else {
+        gpuCard.innerHTML =
+          "<div class="upgrade-title">GPU fejlesztés</div>" +
+          "<div class="upgrade-target">Már a legmagasabb szinten</div>" +
+          "<div class="upgrade-note">Nincs erősebb GPU a listában.</div>";
+      }
+      upgradeGrid.appendChild(gpuCard);
+
       const resLabel = res === "1080p" ? "1920×1080" : res === "1440p" ? "2560×1440" : "3840×2160";
       const rows = [
         ["Felbontás / Megjelenítés", resLabel + " • Fullscreen / Borderless", "Stabil képkimenet és alacsony késleltetés."],
-        ["Felskálázás (Upscaling)", upscaling, "Elsődleges cél a stabil 144+ FPS megtartása."],
-        ["Élsimítás (Anti-Aliasing)", aaSetting, "Csökkenti a maszatolást és kíméli a GPU-t."],
-        ["Textúra minőség", textures, "VRAM alapján (" + gpu.vram + " GB) beállítva."],
-        ["Mesh / Objektum részletesség", mesh, "Mérsékli a CPU és GPU terhelését sűrű környezetben."],
-        ["Látótávolság (View Distance)", viewDist, "Kiegyensúlyozza az ellenfél-észlelést és az FPS-t."],
-        ["Global Illumination", gi, "Az egyik legnagyobb FPS-zabáló, kikapcsolva."],
-        ["Árnyékok (Shadows)", shadows, "Jelentős FPS-nyereség és jobb láthatóság sötét sarkokban."],
-        ["Effektek & Részecskék", effects + " / " + particles, "Megóvja az 1% low FPS-t robbanások és füst közben."],
-        ["Motion Blur / Post-FX", postFx, "Tisztább kép mozgás közben."]
+        ["Felskálázás (Upscaling)", baseSim.upscaling, "Elsődleges cél a stabil " + targetFps + "+ FPS megtartása."],
+        ["Élsimítás (Anti-Aliasing)", baseSim.aaSetting, "Csökkenti a maszatolást és kíméli a GPU-t."],
+        ["Textúra minőség", baseSim.textures, "VRAM alapján (" + gpu.vram + " GB) beállítva."],
+        ["Mesh / Objektum részletesség", baseSim.mesh, "Mérsékli a CPU és GPU terhelését sűrű környezetben."],
+        ["Látótávolság (View Distance)", baseSim.viewDist, "Kiegyensúlyozza az ellenfél-észlelést és az FPS-t."],
+        ["Global Illumination", baseSim.gi, "Az egyik legnagyobb FPS-zabáló, kikapcsolva."],
+        ["Árnyékok (Shadows)", baseSim.shadows, "Jelentős FPS-nyereség és jobb láthatóság sötét sarkokban."],
+        ["Effektek & Részecskék", baseSim.effects + " / " + baseSim.particles, "Megóvja az 1% low FPS-t robbanások és füst közben."],
+        ["Motion Blur / Post-FX", baseSim.postFx, "Tisztább kép mozgás közben."]
       ];
 
       const tbody = document.getElementById("settingsBody");
       tbody.innerHTML = "";
       rows.forEach(([name, val, reason]) => {
         const tr = document.createElement("tr");
-        tr.innerHTML = "<td><strong>" + name + "</strong></td><td class=\"setting-val\">" + val + "</td><td class=\"setting-reason\">" + reason + "</td>";
+        tr.innerHTML = "<td><strong>" + name + "</strong></td><td class="setting-val">" + val + "</td><td class="setting-reason">" + reason + "</td>";
         tbody.appendChild(tr);
       });
 
       document.getElementById("copyBtn").onclick = () => {
         const lines = [
           "WARDOGS BUILDER (A PLGR csapatától)",
-          "CPU: " + cpu.name + " | GPU: " + gpu.name + " | RAM: " + selectedRam + " GB | Res: " + res.toUpperCase(),
-          "Becsült FPS: ~" + estimatedAvg + " átlag / ~" + estimatedLow + " 1% low"
+          "CPU: " + cpu.name + " | GPU: " + gpu.name + " | RAM: " + selectedRam + " GB | Res: " + res.toUpperCase() + " | Cél: " + targetFps + " FPS",
+          "Becsült FPS: ~" + baseSim.avg + " átlag / ~" + baseSim.low + " 1% low"
         ];
         rows.forEach(([n, v]) => lines.push("- " + n + ": " + v));
         navigator.clipboard.writeText(lines.join("\n")).then(() => {
@@ -877,12 +1200,26 @@
           setTimeout(() => { btn.textContent = "Beállítások másolása"; }, 1500);
         });
       };
+
+      document.getElementById("shareUrlBtn").onclick = () => {
+        syncUrlHash();
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          const btn = document.getElementById("shareUrlBtn");
+          btn.textContent = "Link másolva!";
+          setTimeout(() => { btn.textContent = "Link másolása"; }, 1500);
+        });
+      };
     }
 
     cpuSelect.addEventListener("change", calculate);
     gpuSelect.addEventListener("change", calculate);
     resSelect.addEventListener("change", calculate);
+    window.addEventListener("hashchange", () => {
+      applyUrlHash();
+      calculate();
+    });
 
+    applyUrlHash();
     calculate();
   </script>
 </body>
