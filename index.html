@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WARDOGS BUILDER — A PLGR csapatától</title>
+  <style>
+    :root {
+      --bg: #090b0e;
+      --bg-elevated: #10141a;
+      --bg-card: #141921;
+      --bg-card-hover: #19202a;
+      --border: #232b38;
+      --border-strong: #323d4f;
+      --text: #f3f5f8;
+      --text-muted: #9aa5b4;
+      --text-dim: #6b7685;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --bad: #ef4444;
+      --bad-soft: rgba(239, 68, 68, 0.14);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 13, 18, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #090b0e;
+      font-weight: 900;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-title span { color: var(--accent); }
+
+    .team-tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .nav-tabs {
+      max-width: 1240px;
+      width: 100%;
+      margin: 1.1rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #090b0e;
+      border-color: var(--accent);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 1.1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 820px;
+    }
+
+    .main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field { margin-bottom: 1rem; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .label-hint {
+      font-weight: 400;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      margin-left: 0.35rem;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    select:focus, input[type="number"]:focus { border-color: var(--accent); }
+
+    .ram-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .ram-btn {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ram-btn:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .ram-btn.active {
+      background: var(--accent);
+      color: #090b0e;
+      border-color: var(--accent);
+    }
+
+    .level-row {
+      display: grid;
+      grid-template-columns: 1fr 84px;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .spec-strip {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-bad { background: var(--bad-soft); color: var(--bad); }
+
+    .diag-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .diag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .diag-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .settings-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .settings-header {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .settings-header h2 { font-size: 1.05rem; font-weight: 700; }
+
+    .btn-copy {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+    th, td {
+      text-align: left;
+      padding: 0.72rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      background: var(--bg-elevated);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .setting-val { font-weight: 700; color: var(--accent); }
+    .setting-reason { color: var(--text-muted); font-size: 0.84rem; }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.95rem;
+      padding: 1.15rem;
+    }
+
+    @media (max-width: 760px) {
+      .slot-grid { grid-template-columns: 1fr; }
+    }
+
+    .slot-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .slot-name {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+
+    .slot-lvl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .slot-pick {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      margin-top: 0.15rem;
+    }
+
+    .stat-list li {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding-left: 0.85rem;
+      position: relative;
+    }
+
+    .stat-list li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: 900;
+    }
+
+    .upcoming-list {
+      padding: 0.9rem 1.2rem 1.15rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    footer strong { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">WD</div>
+        <div class="brand-title">WARDOGS <span>BUILDER</span></div>
+      </div>
+      <div class="team-tag">A PLGR csapatától</div>
+    </div>
+    <nav class="nav-tabs" aria-label="Oldal nézetek">
+      <button type="button" class="nav-tab active" data-tab="fps-tab">Videóbeállítás kalkulátor</button>
+      <button type="button" class="nav-tab" data-tab="loadout-tab">Felszerelés alapok</button>
+    </nav>
+  </header>
+
+  <section id="fps-tab" class="tab-panel active">
+    <section class="hero">
+      <h1>144+ stabil FPS videóbeállítás kalkulátor</h1>
+      <p>Válaszd ki a processzorodat, videókártyádat, memóriádat és felbontásodat. A kalkulátor mindig a stabil 144+ FPS-t helyezi előtérbe, erősebb GPU mellett viszont meghagyja a vállalható képminőséget.</p>
+    </section>
+
+    <main class="main">
+      <div class="grid-main">
+        <aside class="panel">
+          <div class="panel-title">Hardver kiválasztása</div>
+
+          <div class="field">
+            <label for="cpuSelect">Processzor (CPU) <span class="label-hint">Top 100</span></label>
+            <select id="cpuSelect"></select>
+            <div class="spec-strip">
+              <span id="cpuSpec">-</span>
+              <span id="cpuTier">-</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gpuSelect">Videókártya (GPU) <span class="label-hint">Top 50</span></label>
+            <select id="gpuSelect"></select>
+            <div class="spec-strip">
+              <span id="gpuSpec">-</span>
+              <span id="gpuTier">-</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Memória (RAM)</label>
+            <div class="ram-group" id="ramGroup">
+              <button type="button" class="ram-btn" data-ram="8">8 GB</button>
+              <button type="button" class="ram-btn" data-ram="16">16 GB</button>
+              <button type="button" class="ram-btn active" data-ram="32">32 GB</button>
+              <button type="button" class="ram-btn" data-ram="64">64 GB</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="resSelect">Felbontás</label>
+            <select id="resSelect">
+              <option value="1080p" selected>1920×1080 (1080p)</option>
+              <option value="1440p">2560×1440 (1440p)</option>
+              <option value="4k">3840×2160 (4K)</option>
+            </select>
+          </div>
+        </aside>
+
+        <div class="results-stack">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Becsült átlag FPS</div>
+              <div class="kpi-value" id="avgFps">-</div>
+              <div class="kpi-sub" id="avgFpsSub">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Becsült 1% Low FPS</div>
+              <div class="kpi-value" id="lowFps">-</div>
+              <div class="kpi-sub" id="lowFpsSub">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">144+ FPS célállapot</div>
+              <div class="kpi-value" id="targetStatus">-</div>
+              <div class="kpi-sub" id="visualProfile">-</div>
+            </div>
+          </div>
+
+          <div class="diag-box">
+            <div class="diag-head">
+              <strong>Rendszer- és szűk keresztmetszet elemzés</strong>
+              <span class="pill" id="bottleneckPill">-</span>
+            </div>
+            <p class="diag-text" id="bottleneckText">-</p>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-header">
+              <h2>Ajánlott WARDOGS videóbeállítások</h2>
+              <button type="button" class="btn-copy" id="copyBtn">Beállítások másolása</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Beállítás</th>
+                    <th>Ajánlott érték</th>
+                    <th>Miért ez?</th>
+                  </tr>
+                </thead>
+                <tbody id="settingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section id="loadout-tab" class="tab-panel">
+    <section class="hero">
+      <h1>Felszerelés alapok — Season 3 (Assault, Medic, Support, Recon)</h1>
+      <p>Válaszd ki a Season 3-as szerepkört (Assault, Medic, Support, Recon), a szintedet és a fegyvert (Assault, SMG, Shotgun vagy LMG). Magasabb szinten az SMG-knél is beemeli a nagy tárat, és részletesen kiírja, melyik kiegészítő miben segít.</p>
+    </section>
+
+    <main class="main">
+      <div class="grid-main">
+        <aside class="panel">
+          <div class="panel-title">Szerepkör, szint és fegyver</div>
+
+          <div class="field">
+            <label for="classSelect">Szerepkör (Season 3)</label>
+            <select id="classSelect">
+              <option value="assault" selected>Assault</option>
+              <option value="medic">Medic</option>
+              <option value="support">Support</option>
+              <option value="recon">Recon</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="classLevelRange">Szerepkör szint <span class="label-hint">(1–50)</span></label>
+            <div class="level-row">
+              <input type="range" id="classLevelRange" min="1" max="50" value="21" />
+              <input type="number" id="classLevelNum" min="1" max="50" value="21" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="weaponSelect">Fegyver (Assault / SMG / Shotgun / LMG)</label>
+            <select id="weaponSelect"></select>
+            <div class="spec-strip">
+              <span id="weaponMeta">-</span>
+              <span id="weaponUnlockInfo">-</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="results-stack">
+          <div class="diag-box">
+            <div class="diag-head">
+              <strong id="loadoutTitle">-</strong>
+              <span class="pill pill-ok" id="loadoutFocusPill">Függőleges mozgás & tárkontroll</span>
+            </div>
+            <p class="diag-text" id="loadoutSummary">-</p>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-header">
+              <h2>Ajánlott kiegészítők és részletes hatások</h2>
+              <button type="button" class="btn-copy" id="copyLoadoutBtn">Felszerelés másolása</button>
+            </div>
+            <div class="slot-grid" id="slotGrid"></div>
+            <div class="upcoming-list" id="upcomingBox">-</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <footer>
+    <strong>WARDOGS BUILDER</strong> • Készítette: <strong>A PLGR csapatától</strong>
+  </footer>
+
+  <script>
+    const CPUS = [
+      { name: "AMD Ryzen 9 9950X3D", score: 100, tier: "S+" },
+      { name: "AMD Ryzen 9 9900X3D", score: 97, tier: "S+" },
+      { name: "AMD Ryzen 7 9800X3D", score: 99, tier: "S+" },
+      { name: "AMD Ryzen 7 7800X3D", score: 95, tier: "S" },
+      { name: "Intel Core Ultra 9 285K", score: 92, tier: "S" },
+      { name: "AMD Ryzen 9 9950X", score: 93, tier: "S" },
+      { name: "AMD Ryzen 9 9900X", score: 90, tier: "A+" },
+      { name: "AMD Ryzen 7 9700X", score: 89, tier: "A+" },
+      { name: "Intel Core Ultra 7 265K", score: 87, tier: "A+" },
+      { name: "Intel Core i9-14900KS", score: 94, tier: "S" },
+      { name: "Intel Core i9-14900K", score: 92, tier: "S" },
+      { name: "Intel Core i9-13900K", score: 90, tier: "A+" },
+      { name: "Intel Core i7-14700K", score: 88, tier: "A+" },
+      { name: "Intel Core i7-13700K", score: 85, tier: "A" },
+      { name: "AMD Ryzen 9 7950X3D", score: 94, tier: "S" },
+      { name: "AMD Ryzen 9 7900X3D", score: 90, tier: "A+" },
+      { name: "AMD Ryzen 9 7950X", score: 89, tier: "A+" },
+      { name: "AMD Ryzen 9 7900X", score: 86, tier: "A" },
+      { name: "AMD Ryzen 7 7700X", score: 85, tier: "A" },
+      { name: "AMD Ryzen 7 7700", score: 83, tier: "A" },
+      { name: "AMD Ryzen 5 9600X", score: 84, tier: "A" },
+      { name: "AMD Ryzen 5 7600X3D", score: 88, tier: "A+" },
+      { name: "AMD Ryzen 5 7600X", score: 81, tier: "B+" },
+      { name: "AMD Ryzen 5 7600", score: 80, tier: "B+" },
+      { name: "Intel Core i5-14600K", score: 83, tier: "A" },
+      { name: "Intel Core i5-13600K", score: 81, tier: "B+" },
+      { name: "Intel Core i5-14400F", score: 73, tier: "B" },
+      { name: "Intel Core i5-13400F", score: 71, tier: "B" },
+      { name: "Intel Core i5-12600K", score: 75, tier: "B" },
+      { name: "Intel Core i5-12400F", score: 68, tier: "C+" },
+      { name: "Intel Core i7-12700K", score: 80, tier: "B+" },
+      { name: "Intel Core i9-12900K", score: 84, tier: "A" },
+      { name: "AMD Ryzen 7 5800X3D", score: 84, tier: "A" },
+      { name: "AMD Ryzen 7 5700X3D", score: 81, tier: "B+" },
+      { name: "AMD Ryzen 9 5950X", score: 77, tier: "B+" },
+      { name: "AMD Ryzen 9 5900XT", score: 76, tier: "B" },
+      { name: "AMD Ryzen 9 5900X", score: 75, tier: "B" },
+      { name: "AMD Ryzen 7 5800X", score: 72, tier: "B" },
+      { name: "AMD Ryzen 7 5700X", score: 70, tier: "C+" },
+      { name: "AMD Ryzen 7 5700G", score: 65, tier: "C" },
+      { name: "AMD Ryzen 5 5600X3D", score: 79, tier: "B+" },
+      { name: "AMD Ryzen 5 5600X", score: 68, tier: "C+" },
+      { name: "AMD Ryzen 5 5600", score: 67, tier: "C+" },
+      { name: "AMD Ryzen 5 5500", score: 59, tier: "C-" },
+      { name: "AMD Ryzen 5 3600", score: 52, tier: "D+" },
+      { name: "AMD Ryzen 5 3600X", score: 54, tier: "D+" },
+      { name: "AMD Ryzen 7 3700X", score: 57, tier: "C-" },
+      { name: "AMD Ryzen 7 3800X", score: 58, tier: "C-" },
+      { name: "AMD Ryzen 9 3900X", score: 62, tier: "C" },
+      { name: "Intel Core i5-11400F", score: 61, tier: "C" },
+      { name: "Intel Core i5-11600K", score: 64, tier: "C" },
+      { name: "Intel Core i7-11700K", score: 68, tier: "C+" },
+      { name: "Intel Core i9-11900K", score: 70, tier: "C+" },
+      { name: "Intel Core i5-10400F", score: 55, tier: "D+" },
+      { name: "Intel Core i5-10600K", score: 60, tier: "C-" },
+      { name: "Intel Core i7-10700K", score: 65, tier: "C" },
+      { name: "Intel Core i9-10900K", score: 69, tier: "C+" },
+      { name: "Intel Core i5-9600K", score: 50, tier: "D" },
+      { name: "Intel Core i7-9700K", score: 56, tier: "D+" },
+      { name: "Intel Core i9-9900K", score: 61, tier: "C" },
+      { name: "Intel Core i7-8700K", score: 51, tier: "D" },
+      { name: "Intel Core i5-8600K", score: 46, tier: "D-" },
+      { name: "AMD Ryzen 5 2600", score: 43, tier: "D-" },
+      { name: "AMD Ryzen 5 2600X", score: 45, tier: "D-" },
+      { name: "AMD Ryzen 7 2700X", score: 48, tier: "D" },
+      { name: "AMD Ryzen 5 1600 AF", score: 44, tier: "D-" },
+      { name: "AMD Ryzen 7 1700", score: 41, tier: "D-" },
+      { name: "Intel Core Ultra 5 245K", score: 82, tier: "B+" },
+      { name: "Intel Core Ultra 5 225F", score: 74, tier: "B" },
+      { name: "AMD Ryzen 5 8600G", score: 72, tier: "B" },
+      { name: "AMD Ryzen 7 8700G", score: 77, tier: "B+" },
+      { name: "AMD Ryzen 5 8500G", score: 66, tier: "C" },
+      { name: "Intel Core i3-14100F", score: 62, tier: "C" },
+      { name: "Intel Core i3-13100F", score: 60, tier: "C-" },
+      { name: "Intel Core i3-12100F", score: 58, tier: "C-" },
+      { name: "AMD Ryzen 3 4100", score: 42, tier: "D-" },
+      { name: "AMD Ryzen 5 4500", score: 49, tier: "D" },
+      { name: "AMD Ryzen 5 5600GT", score: 64, tier: "C" },
+      { name: "AMD Ryzen 7 5700", score: 68, tier: "C+" },
+      { name: "Intel Core i5-14500", score: 79, tier: "B+" },
+      { name: "Intel Core i5-13500", score: 77, tier: "B+" },
+      { name: "Intel Core i7-14700F", score: 87, tier: "A+" },
+      { name: "Intel Core i7-13700F", score: 84, tier: "A" },
+      { name: "Intel Core i7-12700F", score: 79, tier: "B+" },
+      { name: "Intel Core i9-14900F", score: 91, tier: "A+" },
+      { name: "AMD Ryzen 9 7900", score: 85, tier: "A" },
+      { name: "AMD Ryzen 7 7700 (Tray)", score: 83, tier: "A" },
+      { name: "AMD Ryzen 5 7500F", score: 79, tier: "B+" },
+      { name: "Intel Core i5-12400", score: 68, tier: "C+" },
+      { name: "Intel Core i5-11400", score: 61, tier: "C" },
+      { name: "Intel Core i5-10400", score: 55, tier: "D+" },
+      { name: "Intel Core i7-11700F", score: 67, tier: "C+" },
+      { name: "Intel Core i7-10700F", score: 64, tier: "C" },
+      { name: "AMD Ryzen 7 5800X3D (Eco)", score: 82, tier: "B+" },
+      { name: "AMD Ryzen 5 5600X3D (PBO)", score: 81, tier: "B+" },
+      { name: "Intel Core i5-13600KF", score: 81, tier: "B+" },
+      { name: "Intel Core i5-14600KF", score: 83, tier: "A" },
+      { name: "AMD Ryzen 7 9800X3D (PBO)", score: 100, tier: "S+" },
+      { name: "AMD Ryzen 7 7800X3D (PBO)", score: 96, tier: "S" },
+      { name: "Intel Core i5-12600KF", score: 75, tier: "B" }
+    ];
+
+    const GPUS = [
+      { name: "NVIDIA GeForce RTX 5090", score: 100, vram: 32, tier: "S+" },
+      { name: "NVIDIA GeForce RTX 5080", score: 93, vram: 16, tier: "S" },
+      { name: "AMD Radeon RX 7900 XTX", score: 90, vram: 24, tier: "S" },
+      { name: "NVIDIA GeForce RTX 4090", score: 97, vram: 24, tier: "S+" },
+      { name: "NVIDIA GeForce RTX 4080 Super", score: 89, vram: 16, tier: "A+" },
+      { name: "NVIDIA GeForce RTX 4080", score: 88, vram: 16, tier: "A+" },
+      { name: "AMD Radeon RX 9070 XT", score: 87, vram: 16, tier: "A+" },
+      { name: "AMD Radeon RX 9070", score: 82, vram: 16, tier: "A" },
+      { name: "AMD Radeon RX 7900 XT", score: 85, vram: 20, tier: "A" },
+      { name: "NVIDIA GeForce RTX 5070 Ti", score: 86, vram: 16, tier: "A+" },
+      { name: "NVIDIA GeForce RTX 5070", score: 80, vram: 12, tier: "A" },
+      { name: "NVIDIA GeForce RTX 4070 Ti Super", score: 84, vram: 16, tier: "A" },
+      { name: "NVIDIA GeForce RTX 4070 Ti", score: 81, vram: 12, tier: "A" },
+      { name: "NVIDIA GeForce RTX 4070 Super", score: 78, vram: 12, tier: "B+" },
+      { name: "NVIDIA GeForce RTX 4070", score: 74, vram: 12, tier: "B+" },
+      { name: "AMD Radeon RX 7900 GRE", score: 77, vram: 16, tier: "B+" },
+      { name: "AMD Radeon RX 7800 XT", score: 74, vram: 16, tier: "B+" },
+      { name: "AMD Radeon RX 9060 XT", score: 69, vram: 16, tier: "B" },
+      { name: "AMD Radeon RX 7700 XT", score: 68, vram: 12, tier: "B" },
+      { name: "NVIDIA GeForce RTX 5060 Ti (16GB)", score: 71, vram: 16, tier: "B" },
+      { name: "NVIDIA GeForce RTX 5060 Ti (8GB)", score: 68, vram: 8, tier: "B" },
+      { name: "NVIDIA GeForce RTX 4060 Ti (16GB)", score: 64, vram: 16, tier: "C+" },
+      { name: "NVIDIA GeForce RTX 4060 Ti (8GB)", score: 63, vram: 8, tier: "C+" },
+      { name: "NVIDIA GeForce RTX 5060", score: 63, vram: 8, tier: "C+" },
+      { name: "NVIDIA GeForce RTX 4060", score: 57, vram: 8, tier: "C" },
+      { name: "AMD Radeon RX 7600 XT", score: 56, vram: 16, tier: "C" },
+      { name: "AMD Radeon RX 7600", score: 53, vram: 8, tier: "C-" },
+      { name: "Intel Arc B580", score: 61, vram: 12, tier: "C+" },
+      { name: "Intel Arc A770 (16GB)", score: 52, vram: 16, tier: "C-" },
+      { name: "Intel Arc A750", score: 48, vram: 8, tier: "D+" },
+      { name: "NVIDIA GeForce RTX 3090 Ti", score: 76, vram: 24, tier: "B+" },
+      { name: "NVIDIA GeForce RTX 3090", score: 74, vram: 24, tier: "B+" },
+      { name: "NVIDIA GeForce RTX 3080 Ti", score: 73, vram: 12, tier: "B+" },
+      { name: "NVIDIA GeForce RTX 3080 (12GB)", score: 70, vram: 12, tier: "B" },
+      { name: "NVIDIA GeForce RTX 3080 (10GB)", score: 69, vram: 10, tier: "B" },
+      { name: "NVIDIA GeForce RTX 3070 Ti", score: 63, vram: 8, tier: "C+" },
+      { name: "NVIDIA GeForce RTX 3070", score: 60, vram: 8, tier: "C-" },
+      { name: "NVIDIA GeForce RTX 3060 Ti", score: 55, vram: 8, tier: "D+" },
+      { name: "NVIDIA GeForce RTX 3060 (12GB)", score: 49, vram: 12, tier: "D+" },
+      { name: "NVIDIA GeForce RTX 3050 (8GB)", score: 38, vram: 8, tier: "D-" },
+      { name: "AMD Radeon RX 6950 XT", score: 72, vram: 16, tier: "B" },
+      { name: "AMD Radeon RX 6900 XT", score: 69, vram: 16, tier: "B" },
+      { name: "AMD Radeon RX 6800 XT", score: 67, vram: 16, tier: "B-" },
+      { name: "AMD Radeon RX 6800", score: 63, vram: 16, tier: "C+" },
+      { name: "AMD Radeon RX 6750 XT", score: 58, vram: 12, tier: "C" },
+      { name: "AMD Radeon RX 6700 XT", score: 55, vram: 12, tier: "D+" },
+      { name: "AMD Radeon RX 6650 XT", score: 50, vram: 8, tier: "D+" },
+      { name: "AMD Radeon RX 6600 XT", score: 47, vram: 8, tier: "D" },
+      { name: "AMD Radeon RX 6600", score: 43, vram: 8, tier: "D-" },
+      { name: "NVIDIA GeForce GTX 1660 Super", score: 35, vram: 6, tier: "D-" }
+    ];
+
+    // Season 3 szerepkör szintek alapján feloldódó kiegészítők (Assault, Medic, Support, Recon)
+    // Minden elem rendelkezik: label, unlockLvl (a kiválasztott szerepkör szintje), stats (részletes magyar hatások)
+    const WEAPONS = [
+      {
+        id: "galil",
+        name: "Galil",
+        category: "Assault",
+        roles: ["assault"],
+        meta: "Assault • 5.56x45mm",
+        unlockLvl: 10,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "CQR Tactical Front Rail Grip",
+            unlockLvl: 12,
+            stats: [
+              "Csökkenti a függőleges mozgást és a felfelé húzást sorozatlövésnél",
+              "Mérsékli a szórást és stabilabb célképet ad",
+              "Kis célra tartási sebesség (ADS) ára van"
+            ]
+          },
+          {
+            label: "RVG Vertical Foregrip",
+            unlockLvl: 16,
+            stats: [
+              "Erősen fogja a függőleges mozgást mozgás közbeni lövésnél",
+              "Javítja a szórást, miközben megtartja a gyors célra tartást",
+              "Kisebb vízszintes kilengés-csillapítás mellett dolgozik"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 20,
+            stats: [
+              "Maximálisan fogja a függőleges mozgást és a függőleges kilengést",
+              "Csökkenti a vízszintes mozgást és stabilizálja a célképet",
+              "Közepes célra tartási sebesség (ADS) lassulással jár"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x nagyítás tiszta rálátással közel- és középtávra",
+              "Gyorsabb célra tartás, mint a nehezebb távcsöveknél",
+              "Könnyen kézben tartható függőleges mozgásnál is"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x nagyítás pontosabb középtávú fejesekhez és pusholáshoz",
+              "Tiszta célkereszt zavaró keret nélkül",
+              "Enyhe célra tartási sebesség (ADS) csökkenéssel jár"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 6,
+            stats: [
+              "Csökkenti a torkolattüzet, így nem vakít lövés közben",
+              "Megőrzi a gyors célra tartási sebességet (ADS)"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 20,
+            stats: [
+              "Elrejti a lövések hangját és mérsékli a torkolattüzet",
+              "Csökkenti a szórást, valamint enyhén fogja a függőleges és vízszintes mozgást",
+              "Enyhe célra tartási sebesség (ADS) lassulást ad"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "Galil 35 RND Magazine",
+            unlockLvl: 10,
+            highCap: false,
+            stats: [
+              "35 lőszeres alap tár — gyorsabb mozgás és újratöltés",
+              "Alacsonyabb vízszintes mozgás-terhelés, mint az 50-es tárnál"
+            ]
+          },
+          {
+            label: "Galil 50 RND Magazine",
+            unlockLvl: 18,
+            highCap: true,
+            stats: [
+              "50 lőszeres nagy tár — elég több ellenfél lenyomásához egy sorozattal",
+              "Növeli a fegyver tömegét és a vízszintes mozgást (1.21×)"
+            ]
+          }
+        ]
+      },
+      {
+        id: "m4",
+        name: "M4",
+        category: "Assault",
+        roles: ["assault"],
+        meta: "Assault • 5.56x45mm",
+        unlockLvl: 20,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "CQR Tactical Front Rail Grip",
+            unlockLvl: 12,
+            stats: [
+              "Csökkenti a függőleges mozgást tartott tűznél",
+              "Javítja a szórást és a célkép stabilitását",
+              "Kisebb célra tartási sebesség (ADS) kompromisszummal"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 20,
+            stats: [
+              "Legerősebb függőleges mozgás- és kilengés-csökkentés",
+              "Mérsékli a vízszintes mozgást is",
+              "Közepes célra tartási sebesség (ADS) ára van"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x optika gyors reagáláshoz és tiszta célzáshoz",
+              "Jó kompromisszum közelharc és középtáv között"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 15,
+            stats: [
+              "2x nagyítás pontosabb célzáshoz középtávon",
+              "Átlátható kép függőleges mozgás közben is"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 6,
+            stats: [
+              "Mérsékli a torkolattüzet, nem rontja a célra tartási sebességet"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 21,
+            stats: [
+              "Hangtompítás + torkolattűz- és szórás-csökkentés",
+              "Enyhén csökkenti a függőleges és vízszintes mozgást is",
+              "Kis célra tartási sebesség (ADS) lassulással"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "STANAG 30 RND Magazine",
+            unlockLvl: 20,
+            highCap: false,
+            stats: [
+              "30 lőszeres tár — fürge kezelhetőség és alacsonyabb vízszintes mozgás"
+            ]
+          },
+          {
+            label: "STANAG 60 RND Magazine",
+            unlockLvl: 26,
+            highCap: true,
+            stats: [
+              "60 lőszeres dupla tár — hatalmas tűzerő pusholáshoz és fedezéshez",
+              "Nehezebb és magasabb vízszintes mozgással (1.21×) jár"
+            ]
+          }
+        ]
+      },
+      {
+        id: "ak74",
+        name: "AK74",
+        category: "Assault",
+        roles: ["assault"],
+        meta: "Assault • 5.45x39mm",
+        unlockLvl: 3,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "CQR Tactical Front Rail Grip",
+            unlockLvl: 12,
+            stats: [
+              "Fogja az AK74 felfelé irányuló függőleges mozgását",
+              "Csökkenti a szórást sorozatlövésnél"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 20,
+            stats: [
+              "Erős függőleges mozgás- és kilengés-kontroll",
+              "Csökkenti a vízszintes mozgást is"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x nagyítás tiszta célképpel",
+              "Gyors célra tartás"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x nagyítás középtávú kontrollhoz"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 4,
+            stats: [
+              "Csökkenti a torkolattüzet, gyors célra tartás"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 20,
+            stats: [
+              "Hangtompítás + szórás és enyhe függőleges/vízszintes mozgás csökkentés"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "AK74 30 RND Magazine",
+            unlockLvl: 3,
+            highCap: false,
+            stats: [
+              "30 lőszeres tár — gyors újratöltés és mozgékonyság"
+            ]
+          },
+          {
+            label: "AK74 60 RND Magazine",
+            unlockLvl: 22,
+            highCap: true,
+            stats: [
+              "60 lőszeres nagy tár hosszabb tűzharcokhoz",
+              "Növeli a súlyt és a vízszintes mozgást"
+            ]
+          }
+        ]
+      },
+      {
+        id: "super45",
+        name: "Super-45 (Vector)",
+        category: "SMG",
+        roles: ["medic", "assault"],
+        meta: "SMG • .45 ACP (extrém tűzgyorsaság)",
+        unlockLvl: 12,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "RVG Vertical Foregrip",
+            unlockLvl: 10,
+            stats: [
+              "Gyorsan fogja a magas tűzgyorsaság miatti függőleges mozgást",
+              "Megtartja a jó célra tartási sebességet (ADS) közelharcban",
+              "Csökkenti a szórást"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 18,
+            stats: [
+              "Maximális függőleges mozgás- és kilengés-csökkentés a gyors sorozatokon",
+              "Mérsékli a vízszintes mozgást is",
+              "Közepes célra tartási sebesség (ADS) ára van"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x optika — nem szűkíti be túlságosan a látóteret gyors közelharcban",
+              "Gyors célra tartás"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x optika, ha kicsit távolabbról is be kell húzni a sorozatot"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 5,
+            stats: [
+              "Torkolattűz-csökkentés gyors célra tartással"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 19,
+            stats: [
+              "Hangtompítás + torkolattűz és szórás csökkentés",
+              "Enyhe függőleges és vízszintes mozgás-csillapítás"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "Super-45 13 RND Magazine",
+            unlockLvl: 12,
+            highCap: false,
+            stats: [
+              "13 lőszeres alap tár — nagyon gyorsan kiürül magas tűzgyorsaságnál"
+            ]
+          },
+          {
+            label: "Super-45 30 RND Magazine",
+            unlockLvl: 16,
+            highCap: false,
+            stats: [
+              "30 lőszeres köztes tár egy-két ellenfélhez elég"
+            ]
+          },
+          {
+            label: "Super-45 40 RND Drum Magazine",
+            unlockLvl: 22,
+            highCap: true,
+            stats: [
+              "40 lőszeres dobtár — kritikus a nagy tűzgyorsaság miatt, több ellenfélhez is elég",
+              "Növeli a tömeget, lassítja a célra tartást és növeli a vízszintes mozgást"
+            ]
+          }
+        ]
+      },
+      {
+        id: "amp9",
+        name: "AMP-9",
+        category: "SMG",
+        roles: ["medic", "assault"],
+        meta: "SMG • 9x19mm",
+        unlockLvl: 1,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "RVG Vertical Foregrip",
+            unlockLvl: 8,
+            stats: [
+              "Fogja a függőleges mozgást gyors mozgás közben",
+              "Jó célra tartási sebességet (ADS) tart meg"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 18,
+            stats: [
+              "Erős függőleges mozgás- és kilengés-csökkentés",
+              "Csökkenti a vízszintes mozgást is"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x kompakt optika tiszta célképpel"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x optika pontosabb célzáshoz"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 4,
+            stats: [
+              "Csökkenti a torkolattüzet, gyors célra tartás"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 18,
+            stats: [
+              "Hangtompítás + enyhe függőleges és vízszintes mozgás csökkentés"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "AMP-9 20 RND Magazine",
+            unlockLvl: 1,
+            highCap: false,
+            stats: [
+              "20 lőszeres alap tár — gyors, de hamar elfogy tömeg ellen"
+            ]
+          },
+          {
+            label: "AMP-9 30 RND Magazine",
+            unlockLvl: 10,
+            highCap: false,
+            stats: [
+              "30 lőszeres tár jobb tartalékkal"
+            ]
+          },
+          {
+            label: "AMP-9 50 RND Drum Magazine",
+            unlockLvl: 20,
+            highCap: true,
+            stats: [
+              "50 lőszeres nagy dobtár — kulcsfontosságú hosszabb tűzharcoknál és flankolásnál",
+              "Növeli a fegyver súlyát és a vízszintes mozgást"
+            ]
+          }
+        ]
+      },
+      {
+        id: "mp5",
+        name: "MP5",
+        category: "SMG",
+        roles: ["medic"],
+        meta: "SMG • 9x19mm",
+        unlockLvl: 8,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "RVG Vertical Foregrip",
+            unlockLvl: 10,
+            stats: [
+              "Stabilizálja a függőleges mozgást gyors célra tartás mellett"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 18,
+            stats: [
+              "Erős függőleges mozgás- és kilengés-kontroll + mérsékelt vízszintes mozgás"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x nagyítás tiszta rálátással"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x optika középtávú korrekcióhoz"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 5,
+            stats: [
+              "Torkolattűz-csökkentés gyors célra tartással"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 18,
+            stats: [
+              "Hangtompítás + szórás és enyhe függőleges/vízszintes mozgás csökkentés"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "MP5 30 RND Magazine",
+            unlockLvl: 8,
+            highCap: false,
+            stats: [
+              "30 lőszeres tár — jó mozgékonyság"
+            ]
+          },
+          {
+            label: "MP5 50 RND Magazine",
+            unlockLvl: 22,
+            highCap: true,
+            stats: [
+              "50 lőszeres nagy tár — sokkal több lőszer egy tárban pusholáshoz",
+              "Nehezebb és nagyobb vízszintes mozgást ad"
+            ]
+          }
+        ]
+      },
+      {
+        id: "m500",
+        name: "M500",
+        category: "Shotgun",
+        roles: ["assault", "medic", "support"],
+        meta: "Shotgun • 12 Gauge",
+        unlockLvl: 4,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "RVG Vertical Foregrip",
+            unlockLvl: 8,
+            stats: [
+              "Csökkenti a lövések közötti függőleges mozgást",
+              "Gyorsabb célra tartást (ADS) enged szűk helyeken"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 18,
+            stats: [
+              "Erősen fogja a függőleges mozgást és a kilengést",
+              "Enyhe célra tartási sebesség (ADS) lassulással jár"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x optika tiszta célképpel beltéri harcra"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x optika, ha sűrűbb lövedékkel próbálsz kicsit távolabb is eltalálni"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 4,
+            stats: [
+              "Mérsékli a torkolattüzet sötétebb belső terekben"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 20,
+            stats: [
+              "Csendesebb belső téri munka + torkolattűz és szórás csökkentés"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "Standard Tube / Mag",
+            unlockLvl: 4,
+            highCap: false,
+            stats: [
+              "Alap kapacitás — gyorsabb mozgás és kezelhetőség"
+            ]
+          },
+          {
+            label: "Extended Tube / High-Cap Mag",
+            unlockLvl: 16,
+            highCap: true,
+            stats: [
+              "Megnövelt kapacitás több lövéshez újratöltés előtt",
+              "Kisebb tömegnövekedéssel jár"
+            ]
+          }
+        ]
+      },
+      {
+        id: "m249",
+        name: "M249 SAW",
+        category: "LMG",
+        roles: ["support"],
+        meta: "LMG • 5.56x45mm",
+        unlockLvl: 5,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "CQR Tactical Front Rail Grip",
+            unlockLvl: 12,
+            stats: [
+              "Csökkenti a függőleges mozgást hosszabb sorozatoknál",
+              "Mérsékli a szórást"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 20,
+            stats: [
+              "Legerősebb függőleges mozgás- és kilengés-csökkentés nehéz fegyveren",
+              "Csökkenti a vízszintes mozgást is"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x optika jobb rálátással, mint a nehéz nagyítások"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x optika középtávú fedezőtűzhöz és sávtartáshoz"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 5,
+            stats: [
+              "Csökkenti a torkolattüzet hosszabb tűznél"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 20,
+            stats: [
+              "Hangtompítás + szórás és enyhe függőleges/vízszintes mozgás csökkentés"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "STANAG 60 RND Magazine",
+            unlockLvl: 5,
+            highCap: false,
+            stats: [
+              "60 lőszeres tár — könnyebb mozgás és gyorsabb újratöltés, mint a szövetszalagnál"
+            ]
+          },
+          {
+            label: "M249 100 RND Fabric Magazine",
+            unlockLvl: 14,
+            highCap: true,
+            stats: [
+              "100 lőszeres szövettár — hosszan kitartó fedezőtűz és zónavédés",
+              "Növeli a tömeget és lassítja a célra tartási sebességet"
+            ]
+          }
+        ]
+      },
+      {
+        id: "pkm",
+        name: "PKM",
+        category: "LMG",
+        roles: ["support"],
+        meta: "LMG • 7.62x54mmR",
+        unlockLvl: 12,
+        highCapPriority: true,
+        grip: [
+          {
+            label: "CQR Tactical Front Rail Grip",
+            unlockLvl: 12,
+            stats: [
+              "Fogja a 7.62-es kaliber erős függőleges mozgását",
+              "Csökkenti a szórást"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 20,
+            stats: [
+              "Erőteljesen csökkenti a függőleges mozgást és a kilengést",
+              "Mérsékli a vízszintes mozgást is"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x optika gyorsabb reagáláshoz"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x optika pontosabb középtávú lövésekhez"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 6,
+            stats: [
+              "Mérsékli a torkolattüzet"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 20,
+            stats: [
+              "Hangtompítás + szórás és enyhe függőleges/vízszintes mozgás csökkentés"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "PKM Standard Box / Belt",
+            unlockLvl: 12,
+            highCap: false,
+            stats: [
+              "Alap heveder/dob — kiegyensúlyozottabb kezelhetőség"
+            ]
+          },
+          {
+            label: "PKM High-Capacity Belt",
+            unlockLvl: 22,
+            highCap: true,
+            stats: [
+              "Nagy kapacitású heveder hosszan tartó tűzharcokhoz",
+              "Növeli a fegyver tömegét és a célra tartási időt"
+            ]
+          }
+        ]
+      },
+      {
+        id: "sv98",
+        name: "SV98",
+        category: "Recon",
+        roles: ["recon"],
+        meta: "Recon • 7.62x54mmR",
+        unlockLvl: 1,
+        highCapPriority: false,
+        grip: [
+          {
+            label: "RVG Vertical Foregrip",
+            unlockLvl: 8,
+            stats: [
+              "Segíti a gyorsabb visszaállást a célpontra lövések között",
+              "Mérsékli a függőleges mozgást"
+            ]
+          },
+          {
+            label: "TDG Vertical Foregrip",
+            unlockLvl: 18,
+            stats: [
+              "Erősen csökkenti a függőleges mozgást és a kilengést"
+            ]
+          }
+        ],
+        optic: [
+          {
+            label: "Tricon 1.5x Compact Prism Scope",
+            unlockLvl: 6,
+            stats: [
+              "1.5x kompakt optika mozgékonyabb játékhoz"
+            ]
+          },
+          {
+            label: "CQ-2x Prism Combat Scope",
+            unlockLvl: 14,
+            stats: [
+              "2x optika középtávú felderítéshez és lövésekhez"
+            ]
+          }
+        ],
+        muzzle: [
+          {
+            label: "3 Prong Flash Hider",
+            unlockLvl: 4,
+            stats: [
+              "Csökkenti a torkolattüzet lövéskor"
+            ]
+          },
+          {
+            label: "AR Multi-Caliber Suppressor",
+            unlockLvl: 20,
+            stats: [
+              "Elrejti a lövések hangját és mérsékli a torkolattüzet"
+            ]
+          }
+        ],
+        mag: [
+          {
+            label: "SV98 10 RND Magazine",
+            unlockLvl: 1,
+            highCap: false,
+            stats: [
+              "10 lőszeres tár — pontos, könnyű kezelhetőség"
+            ]
+          }
+        ]
+      }
+    ];
+
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    const cpuSelect = document.getElementById("cpuSelect");
+    const gpuSelect = document.getElementById("gpuSelect");
+    const resSelect = document.getElementById("resSelect");
+    const ramButtons = document.querySelectorAll(".ram-btn");
+
+    CPUS.forEach((cpu, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = cpu.name;
+      cpuSelect.appendChild(opt);
+    });
+
+    GPUS.forEach((gpu, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${gpu.name} (${gpu.vram}GB)`;
+      gpuSelect.appendChild(opt);
+    });
+
+    const defaultCpuIdx = CPUS.findIndex((c) => c.name === "AMD Ryzen 7 7700X");
+    const defaultGpuIdx = GPUS.findIndex((g) => g.name === "AMD Radeon RX 9070 XT");
+    cpuSelect.value = defaultCpuIdx >= 0 ? defaultCpuIdx : 0;
+    gpuSelect.value = defaultGpuIdx >= 0 ? defaultGpuIdx : 0;
+
+    let selectedRam = 32;
+
+    ramButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ramButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedRam = Number(btn.dataset.ram);
+        calculate();
+      });
+    });
+
+    function calculate() {
+      const cpu = CPUS[Number(cpuSelect.value)];
+      const gpu = GPUS[Number(gpuSelect.value)];
+      const res = resSelect.value;
+
+      document.getElementById("cpuSpec").textContent = `Teljesítmény index: ${cpu.score}/100`;
+      document.getElementById("cpuTier").textContent = `Tier: ${cpu.tier}`;
+      document.getElementById("gpuSpec").textContent = `VRAM: ${gpu.vram} GB • Index: ${gpu.score}/100`;
+      document.getElementById("gpuTier").textContent = `Tier: ${gpu.tier}`;
+
+      const resFactor = res === "1080p" ? 1.0 : res === "1440p" ? 0.74 : 0.49;
+      const cpuWeight = res === "1080p" ? 0.62 : res === "1440p" ? 0.44 : 0.28;
+      const gpuWeight = 1 - cpuWeight;
+
+      const rawPerf = (cpu.score * cpuWeight + gpu.score * gpuWeight) * resFactor;
+
+      let ramMult = 1.0;
+      let ramWarning = "";
+      if (selectedRam === 8) {
+        ramMult = 0.78;
+        ramWarning = "8 GB RAM kevés a mai nagy térképes meccsekhez, tűzharc közben akadozást okozhat.";
+      } else if (selectedRam === 16) {
+        ramMult = 0.94;
+        ramWarning = "16 GB RAM elegendő, de háttérprogramok mellett érdemes zárni a felesleges appokat a jobb 1% low érdekében.";
+      } else if (selectedRam === 32) {
+        ramMult = 1.0;
+      } else {
+        ramMult = 1.01;
+      }
+
+      const vramNeeded = res === "4k" ? 12 : res === "1440p" ? 10 : 8;
+      const vramShortage = gpu.vram < vramNeeded;
+
+      let upscaling = "Native (KI)";
+      let aaSetting = "Low / Off";
+      let textures = "High";
+      let mesh = "Medium";
+      let viewDist = "Medium";
+      let gi = "Off";
+      let shadows = "Low";
+      let effects = "Low";
+      let particles = "Low";
+      let postFx = "Off";
+      let visualLabel = "Kiegyensúlyozott (FPS > Kinézet)";
+      let perfBoost = 1.0;
+
+      if (rawPerf >= 72 && !vramShortage && selectedRam >= 16) {
+        upscaling = res === "4k" ? "Quality" : "Native (KI)";
+        aaSetting = "Medium";
+        textures = gpu.vram >= 12 ? "High" : "Medium";
+        mesh = "High";
+        viewDist = "Medium";
+        gi = "Off";
+        shadows = "Low";
+        effects = "Low";
+        particles = "Low";
+        postFx = "Off";
+        visualLabel = "Erős gép: szebb alap + 144+ FPS";
+        perfBoost = 1.03;
+      } else if (rawPerf >= 52 && selectedRam >= 16) {
+        upscaling = res === "1080p" ? "Native / Quality" : "Quality";
+        aaSetting = "Low";
+        textures = vramShortage ? "Low" : "Medium";
+        mesh = "Medium";
+        viewDist = "Medium";
+        gi = "Off";
+        shadows = "Low";
+        effects = "Low";
+        particles = "Low";
+        postFx = "Off";
+        visualLabel = "Közepes-erős: tiszta kép + 144+ FPS";
+        perfBoost = 1.12;
+      } else if (rawPerf >= 36) {
+        upscaling = "Quality / Balanced";
+        aaSetting = "Off";
+        textures = gpu.vram <= 6 ? "Low" : "Medium";
+        mesh = "Low";
+        viewDist = "Low";
+        gi = "Off";
+        shadows = "Low";
+        effects = "Low";
+        particles = "Low";
+        postFx = "Off";
+        visualLabel = "FPS-központú (144+ cél)";
+        perfBoost = 1.24;
+      } else {
+        upscaling = "Performance";
+        aaSetting = "Off";
+        textures = "Low";
+        mesh = "Low";
+        viewDist = "Low";
+        gi = "Off";
+        shadows = "Low";
+        effects = "Low";
+        particles = "Low";
+        postFx = "Off";
+        visualLabel = "Maximális FPS mód";
+        perfBoost = 1.38;
+      }
+
+      const estimatedAvg = Math.round((78 + rawPerf * 2.15) * ramMult * perfBoost);
+      const cpuStability = 0.62 + (cpu.score / 100) * 0.22;
+      const ramStability = selectedRam === 8 ? 0.72 : selectedRam === 16 ? 0.90 : 0.96;
+      const estimatedLow = Math.round(estimatedAvg * Math.min(0.88, cpuStability * ramStability));
+
+      const avgEl = document.getElementById("avgFps");
+      const lowEl = document.getElementById("lowFps");
+      const statusEl = document.getElementById("targetStatus");
+
+      avgEl.textContent = `${estimatedAvg} FPS`;
+      lowEl.textContent = `${estimatedLow} FPS`;
+      document.getElementById("avgFpsSub").textContent = `${res.toUpperCase()} • ${selectedRam} GB RAM`;
+      document.getElementById("lowFpsSub").textContent = "Tűzharc / zóna terhelés alatt";
+      document.getElementById("visualProfile").textContent = visualLabel;
+
+      if (estimatedLow >= 144) {
+        statusEl.textContent = "ELÉRHETŐ";
+        statusEl.style.color = "var(--ok)";
+      } else if (estimatedAvg >= 144) {
+        statusEl.textContent = "KÖZELITŐ";
+        statusEl.style.color = "var(--warn)";
+      } else {
+        statusEl.textContent = "LIMITÁLT";
+        statusEl.style.color = "var(--bad)";
+      }
+
+      const pill = document.getElementById("bottleneckPill");
+      const diagText = document.getElementById("bottleneckText");
+      const diff = cpu.score - gpu.score;
+
+      let bnLabel = "Kiegyensúlyozott";
+      let bnClass = "pill-ok";
+      let bnMsg = `A ${cpu.name} és a ${gpu.name} aránya rendben van a ${res.toUpperCase()} felbontáshoz.`;
+
+      if (selectedRam === 8) {
+        bnLabel = "RAM szűk keresztmetszet (8 GB)";
+        bnClass = "pill-bad";
+        bnMsg = `${ramWarning} A beállításokat úgy lőttük be, hogy minimalizáljuk a memóriaterhelést.`;
+      } else if (vramShortage) {
+        bnLabel = `VRAM korlát (${gpu.vram} GB)`;
+        bnClass = "pill-warn";
+        bnMsg = `A ${gpu.name} ${gpu.vram} GB VRAM-ja ${res.toUpperCase()} felbontáson szűkös lehet magas textúrák mellett, ezért a textúrákat visszavettük a stabil 144+ FPS érdekében.`;
+      } else if (diff >= 16 && res !== "4k") {
+        bnLabel = "GPU limit";
+        bnClass = "pill-warn";
+        bnMsg = `A ${cpu.name} gyorsabb, mint a ${gpu.name} ${res.toUpperCase()} felbontáson — a videókártya fogja meghatározni a plafont, ezért a GPU-igényes opciókat alacsonyan tartjuk.`;
+      } else if (diff <= -16 && res === "1080p") {
+        bnLabel = "CPU limit (1080p)";
+        bnClass = "pill-warn";
+        bnMsg = `A ${gpu.name} 1080p-ben bőven erős, de a ${cpu.name} fogja az 1% low FPS-t — ezért a CPU-terhelő távolság, mesh és részecskék alacsonyan/középen vannak.${ramWarning ? " " + ramWarning : ""}`;
+      } else if (ramWarning) {
+        bnLabel = "16 GB RAM tipp";
+        bnClass = "pill-ok";
+        bnMsg = `${bnMsg} ${ramWarning}`;
+      }
+
+      pill.textContent = bnLabel;
+      pill.className = `pill ${bnClass}`;
+      diagText.textContent = bnMsg;
+
+      const rows = [
+        ["Felbontás / Megjelenítés", `${res === "1080p" ? "1920×1080" : res === "1440p" ? "2560×1440" : "3840×2160"} • Fullscreen / Borderless`, "Stabil képkimenet és alacsony késleltetés."],
+        ["Felskálázás (Upscaling)", upscaling, "Elsődleges cél a stabil 144+ FPS megtartása."],
+        ["Élsimítás (Anti-Aliasing)", aaSetting, "Csökkenti a maszatolást és kíméli a GPU-t."],
+        ["Textúra minőség", textures, `VRAM alapján (${gpu.vram} GB) beállítva, hogy ne legyen teljesen krumpli.`],
+        ["Mesh / Objektum részletesség", mesh, "Mérsékli a CPU és GPU terhelését sűrű környezetben."],
+        ["Látótávolság (View Distance)", viewDist, "Kiegyensúlyozza az ellenfél-észlelést és az FPS-t."],
+        ["Global Illumination", gi, "Az egyik legnagyobb FPS-zabáló, 144+ FPS cél mellett kikapcsolva."],
+        ["Árnyékok (Shadows)", shadows, "Jelentős FPS-nyereség és jobb láthatóság sötét sarkokban."],
+        ["Effektek & Részecskék", `${effects} / ${particles}`, "Megóvja az 1% low FPS-t robbanások és füst közben."],
+        ["Motion Blur / Post-FX", postFx, "Tisztább kép mozgás közben, felesleges terhelés nélkül."]
+      ];
+
+      const tbody = document.getElementById("settingsBody");
+      tbody.innerHTML = "";
+      rows.forEach(([name, val, reason]) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${name}</strong></td>
+          <td class="setting-val">${val}</td>
+          <td class="setting-reason">${reason}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("copyBtn").onclick = () => {
+        const summary = [
+          "WARDOGS BUILDER (A PLGR csapatától)",
+          `CPU: ${cpu.name} | GPU: ${gpu.name} | RAM: ${selectedRam} GB | Res: ${res.toUpperCase()}`,
+          `Becsült FPS: ~${estimatedAvg} átlag / ~${estimatedLow} 1% low`,
+          ...rows.map(([n, v]) => `- ${n}: ${v}`)
+        ].join("\n");
+        navigator.clipboard.writeText(summary).then(() => {
+          const btn = document.getElementById("copyBtn");
+          btn.textContent = "Másolva!";
+          setTimeout(() => { btn.textContent = "Beállítások másolása"; }, 1500);
+        });
+      };
+    }
+
+    // Felszerelés alapok logika (Season 3: assault, medic, support, recon)
+    const classSelect = document.getElementById("classSelect");
+    const classLevelRange = document.getElementById("classLevelRange");
+    const classLevelNum = document.getElementById("classLevelNum");
+    const weaponSelect = document.getElementById("weaponSelect");
+
+    function populateWeapons() {
+      const role = classSelect.value;
+      const list = WEAPONS.filter((w) => w.roles.includes(role));
+
+      weaponSelect.innerHTML = "";
+      list.forEach((w) => {
+        const opt = document.createElement("option");
+        opt.value = w.id;
+        opt.textContent = `${w.name} [${w.category}] (Lv. ${w.unlockLvl}+)`;
+        weaponSelect.appendChild(opt);
+      });
+
+      if (role === "assault" && list.some((w) => w.id === "galil")) {
+        weaponSelect.value = "galil";
+      } else if (role === "medic" && list.some((w) => w.id === "super45")) {
+        weaponSelect.value = "super45";
+      } else if (role === "support" && list.some((w) => w.id === "m249")) {
+        weaponSelect.value = "m249";
+      } else if (role === "recon" && list.some((w) => w.id === "sv98")) {
+        weaponSelect.value = "sv98";
+      }
+
+      renderLoadout();
+    }
+
+    function pickBestAttachment(items, lvl, preferHighCap = false) {
+      const unlocked = items.filter((item) => lvl >= item.unlockLvl);
+      if (unlocked.length > 0) {
+        if (preferHighCap) {
+          const unlockedHigh = unlocked.filter((item) => item.highCap);
+          if (unlockedHigh.length > 0) {
+            return { picked: unlockedHigh[unlockedHigh.length - 1], locked: false };
+          }
+        }
+        return { picked: unlocked[unlocked.length - 1], locked: false };
+      }
+      const sorted = [...items].sort((a, b) => a.unlockLvl - b.unlockLvl);
+      return { picked: sorted[0], locked: true };
+    }
+
+    function renderLoadout() {
+      const lvl = Math.max(1, Math.min(50, Number(classLevelNum.value) || 1));
+      classLevelRange.value = lvl;
+      classLevelNum.value = lvl;
+
+      const weapon = WEAPONS.find((w) => w.id === weaponSelect.value) || WEAPONS[0];
+      const roleName = classSelect.options[classSelect.selectedIndex].text;
+      const isWeaponUnlocked = lvl >= weapon.unlockLvl;
+
+      document.getElementById("weaponMeta").textContent = weapon.meta;
+      document.getElementById("weaponUnlockInfo").textContent = isWeaponUnlocked
+        ? `Szerepkör szinten elérhető (Lv. ${weapon.unlockLvl}+)`
+        : `Hiányzik ${weapon.unlockLvl - lvl} szerepkör szint (Lv. ${weapon.unlockLvl})`;
+
+      const gripPick = pickBestAttachment(weapon.grip, lvl, false);
+      const opticPick = pickBestAttachment(weapon.optic, lvl, false);
+      const muzzlePick = pickBestAttachment(weapon.muzzle, lvl, false);
+      const magPick = pickBestAttachment(weapon.mag, lvl, weapon.highCapPriority);
+
+      document.getElementById("loadoutTitle").textContent = `${roleName} Lv. ${lvl} • ${weapon.name} (${weapon.category})`;
+      document.getElementById("loadoutSummary").textContent = isWeaponUnlocked
+        ? `${roleName} Lv. ${lvl} szinten az alábbi kiegészítők adják a legtisztább függőleges mozgás-kontrollt és (ahol elérhető) a nagy kapacitású tárat.`
+        : `A(z) ${weapon.name} ${roleName} Lv. ${weapon.unlockLvl} szinten nyílik meg. Alább látod a jelenleg elérhető és a következő szinteken nyíló darabokat részletes statokkal.`;
+
+      const slots = [
+        {
+          slot: "Markolat (Függőleges mozgás)",
+          item: gripPick
+        },
+        {
+          slot: "Optika (1.5x / 2x)",
+          item: opticPick
+        },
+        {
+          slot: "Csőszáj / Hangtompító",
+          item: muzzlePick
+        },
+        {
+          slot: "Tár / Kapacitás",
+          item: magPick
+        }
+      ];
+
+      const grid = document.getElementById("slotGrid");
+      grid.innerHTML = "";
+
+      slots.forEach(({ slot, item }) => {
+        const div = document.createElement("div");
+        div.className = "slot-card";
+        const statusBadge = item.locked
+          ? `Nyílik: Lv. ${item.picked.unlockLvl}`
+          : `Feloldva (Lv. ${item.picked.unlockLvl}+)`;
+        const statsHtml = item.picked.stats.map((s) => `<li>${s}</li>`).join("");
+        div.innerHTML = `
+          <div class="slot-top">
+            <span class="slot-name">${slot}</span>
+            <span class="slot-lvl">${statusBadge}</span>
+          </div>
+          <div class="slot-pick">${item.picked.label}</div>
+          <ul class="stat-list">${statsHtml}</ul>
+        `;
+        grid.appendChild(div);
+      });
+
+      const allParts = [
+        ...weapon.grip,
+        ...weapon.optic,
+        ...weapon.muzzle,
+        ...weapon.mag
+      ];
+      const upcoming = allParts
+        .filter((p) => p.unlockLvl > lvl)
+        .sort((a, b) => a.unlockLvl - b.unlockLvl);
+
+      const upcomingBox = document.getElementById("upcomingBox");
+      if (upcoming.length > 0) {
+        const nextList = upcoming
+          .slice(0, 4)
+          .map((u) => `${u.label} (Lv. ${u.unlockLvl})`)
+          .join(" • ");
+        upcomingBox.innerHTML = `<strong>Közelgő feloldások (${roleName} Lv. ${lvl} felett):</strong> ${nextList}`;
+      } else {
+        upcomingBox.innerHTML = `<strong>Teljes feloldás elérve:</strong> Ezen a ${roleName} szinten már a legerősebb elérhető kiegészítők és nagy tárak is bent vannak a buildben.`;
+      }
+
+      document.getElementById("copyLoadoutBtn").onclick = () => {
+        const lines = [
+          "WARDOGS BUILDER — FELSZERELÉS ALAPOK (A PLGR csapatától)",
+          `${roleName} Lv. ${lvl} | ${weapon.name} (${weapon.category})`,
+          ...slots.map((s) => `- ${s.slot}: ${s.item.picked.label} -> ${s.item.picked.stats.join("; ")}`)
+        ];
+        navigator.clipboard.writeText(lines.join("\n")).then(() => {
+          const btn = document.getElementById("copyLoadoutBtn");
+          btn.textContent = "Másolva!";
+          setTimeout(() => { btn.textContent = "Felszerelés másolása"; }, 1500);
+        });
+      };
+    }
+
+    cpuSelect.addEventListener("change", calculate);
+    gpuSelect.addEventListener("change", calculate);
+    resSelect.addEventListener("change", calculate);
+
+    classSelect.addEventListener("change", populateWeapons);
+    weaponSelect.addEventListener("change", renderLoadout);
+    classLevelRange.addEventListener("input", () => {
+      classLevelNum.value = classLevelRange.value;
+      renderLoadout();
+    });
+    classLevelNum.addEventListener("input", renderLoadout);
+
+    calculate();
+    populateWeapons();
+  </script>
+</body>
+</html>
