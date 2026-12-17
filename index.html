@@ -993,7 +993,7 @@
 
     function findNextUpgrade(list, currentIdx, currentScore) {
       const candidates = list
-        .map((item, idx) => ({ item, idx }))
+        .map((item, idx) => ({ item: item, idx: idx }))
         .filter((x) => x.idx !== currentIdx && x.item.score >= currentScore + 5)
         .sort((a, b) => a.item.score - b.item.score);
       return candidates.length > 0 ? candidates[0].item : null;
@@ -1094,9 +1094,9 @@
         const card = document.createElement("div");
         card.className = "res-mini-card" + (item.key === res ? " current" : "");
         card.innerHTML =
-          "<div class="res-mini-top"><span>" + item.label + "</span><span>" + (item.key === res ? "AKTÍV" : "") + "</span></div>" +
-          "<div class="res-mini-fps " + getFpsColorClass(s.avg) + "">~" + s.avg + " FPS</div>" +
-          "<div class="res-mini-sub">1% Low: ~" + s.low + " FPS</div>";
+          '<div class="res-mini-top"><span>' + item.label + '</span><span>' + (item.key === res ? 'AKTÍV' : '') + '</span></div>' +
+          '<div class="res-mini-fps ' + getFpsColorClass(s.avg) + '">~' + s.avg + ' FPS</div>' +
+          '<div class="res-mini-sub">1% Low: ~' + s.low + ' FPS</div>';
         resBarGrid.appendChild(card);
       });
 
@@ -1137,15 +1137,15 @@
       cpuCard.className = "upgrade-card" + (nextCpu && (!nextGpu || cpuBestScore >= gpuBestScore) ? " best" : "");
       if (nextCpu) {
         cpuCard.innerHTML =
-          "<div class="upgrade-title">CPU fejlesztés</div>" +
-          "<div class="upgrade-target">→ " + nextCpu.name + "</div>" +
-          "<div class="upgrade-gain">+" + Math.max(0, cpuGainAvg) + " átlag / +" + Math.max(0, cpuGainLow) + " 1% Low FPS</div>" +
-          "<div class="upgrade-note">Javítja a keretstabilitást és a CPU-limitált helyzeteket.</div>";
+          '<div class="upgrade-title">CPU fejlesztés</div>' +
+          '<div class="upgrade-target">→ ' + nextCpu.name + '</div>' +
+          '<div class="upgrade-gain">+' + Math.max(0, cpuGainAvg) + ' átlag / +' + Math.max(0, cpuGainLow) + ' 1% Low FPS</div>' +
+          '<div class="upgrade-note">Javítja a keretstabilitást és a CPU-limitált helyzeteket.</div>';
       } else {
         cpuCard.innerHTML =
-          "<div class="upgrade-title">CPU fejlesztés</div>" +
-          "<div class="upgrade-target">Már a legmagasabb szinten</div>" +
-          "<div class="upgrade-note">Nincs erősebb CPU a listában.</div>";
+          '<div class="upgrade-title">CPU fejlesztés</div>' +
+          '<div class="upgrade-target">Már a legmagasabb szinten</div>' +
+          '<div class="upgrade-note">Nincs erősebb CPU a listában.</div>';
       }
       upgradeGrid.appendChild(cpuCard);
 
@@ -1153,15 +1153,15 @@
       gpuCard.className = "upgrade-card" + (nextGpu && (!nextCpu || gpuBestScore > cpuBestScore) ? " best" : "");
       if (nextGpu) {
         gpuCard.innerHTML =
-          "<div class="upgrade-title">GPU fejlesztés</div>" +
-          "<div class="upgrade-target">→ " + nextGpu.name + " (" + nextGpu.vram + "GB)</div>" +
-          "<div class="upgrade-gain">+" + Math.max(0, gpuGainAvg) + " átlag / +" + Math.max(0, gpuGainLow) + " 1% Low FPS</div>" +
-          "<div class="upgrade-note">Magasabb felbontáson és részletességnél hoz többet.</div>";
+          '<div class="upgrade-title">GPU fejlesztés</div>' +
+          '<div class="upgrade-target">→ ' + nextGpu.name + ' (' + nextGpu.vram + 'GB)</div>' +
+          '<div class="upgrade-gain">+' + Math.max(0, gpuGainAvg) + ' átlag / +' + Math.max(0, gpuGainLow) + ' 1% Low FPS</div>' +
+          '<div class="upgrade-note">Magasabb felbontáson és részletességnél hoz többet.</div>';
       } else {
         gpuCard.innerHTML =
-          "<div class="upgrade-title">GPU fejlesztés</div>" +
-          "<div class="upgrade-target">Már a legmagasabb szinten</div>" +
-          "<div class="upgrade-note">Nincs erősebb GPU a listában.</div>";
+          '<div class="upgrade-title">GPU fejlesztés</div>' +
+          '<div class="upgrade-target">Már a legmagasabb szinten</div>' +
+          '<div class="upgrade-note">Nincs erősebb GPU a listában.</div>';
       }
       upgradeGrid.appendChild(gpuCard);
 
@@ -1183,7 +1183,7 @@
       tbody.innerHTML = "";
       rows.forEach(([name, val, reason]) => {
         const tr = document.createElement("tr");
-        tr.innerHTML = "<td><strong>" + name + "</strong></td><td class="setting-val">" + val + "</td><td class="setting-reason">" + reason + "</td>";
+        tr.innerHTML = '<td><strong>' + name + '</strong></td><td class="setting-val">' + val + '</td><td class="setting-reason">' + reason + '</td>';
         tbody.appendChild(tr);
       });
 
