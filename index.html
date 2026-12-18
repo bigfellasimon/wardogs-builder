@@ -61,11 +61,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
 
     .brand-mark {
       width: 34px;
@@ -80,21 +76,10 @@
       letter-spacing: -0.03em;
     }
 
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.05em;
-      color: #ffffff;
-    }
-
+    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.05em; color: #ffffff; }
     .brand-title span { color: var(--accent); }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
+    .topbar-right { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
 
     .btn-link-share {
       background: var(--bg-elevated);
@@ -108,7 +93,8 @@
       transition: all 0.15s ease;
     }
 
-    .btn-link-share:hover {
+    .btn-link-share:hover,
+    .btn-link-share[aria-current="page"] {
       border-color: var(--accent);
       color: #ffffff;
       background: var(--accent-soft);
@@ -124,51 +110,15 @@
       border-radius: 999px;
     }
 
-    .hero {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 1.1rem;
-    }
+    .hero { max-width: 1240px; margin: 0 auto; padding: 1.75rem 1.25rem 1.1rem; }
+    .hero h1 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 0.35rem; color: var(--text); }
+    .hero p { color: var(--text-muted); font-size: 0.95rem; max-width: 860px; }
 
-    .hero h1 {
-      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.35rem;
-      color: var(--text);
-    }
+    .main { max-width: 1240px; width: 100%; margin: 0 auto; padding: 0.5rem 1.25rem 3rem; flex: 1; }
+    .grid-main { display: grid; grid-template-columns: 380px 1fr; gap: 1.25rem; align-items: start; }
+    @media (max-width: 960px) { .grid-main { grid-template-columns: 1fr; } }
 
-    .hero p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 840px;
-    }
-
-    .main {
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0.5rem 1.25rem 3rem;
-      flex: 1;
-    }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .grid-main { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.2rem;
-    }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; }
 
     .panel-title {
       font-size: 0.92rem;
@@ -186,23 +136,10 @@
 
     .field { margin-bottom: 1rem; }
     .field:last-child { margin-bottom: 0; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+    .label-hint { font-weight: 500; color: var(--text-dim); font-size: 0.78rem; margin-left: 0.35rem; }
 
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .label-hint {
-      font-weight: 500;
-      color: var(--text-dim);
-      font-size: 0.78rem;
-      margin-left: 0.35rem;
-    }
-
-    select {
+    select, input[type="number"] {
       width: 100%;
       background: var(--bg-elevated);
       color: var(--text);
@@ -214,21 +151,10 @@
       outline: none;
       transition: border-color 0.15s ease;
     }
+    select:focus, input[type="number"]:focus { border-color: var(--accent); }
 
-    select:focus { border-color: var(--accent); }
-
-    .ram-group {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-    }
-
-    .target-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-    }
-
+    .ram-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+    .target-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
     .ram-btn, .target-btn {
       background: var(--bg-elevated);
       color: var(--text-muted);
@@ -240,86 +166,27 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+    .ram-btn:hover, .target-btn:hover { color: var(--text); border-color: var(--text); }
+    .ram-btn.active, .target-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
-    .ram-btn:hover, .target-btn:hover {
-      color: var(--text);
-      border-color: var(--text);
-    }
+    .levels-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
 
-    .ram-btn.active, .target-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
+    .spec-strip { margin-top: 0.45rem; font-size: 0.78rem; color: var(--text-dim); display: flex; justify-content: space-between; gap: 0.5rem; }
+    .results-stack { display: flex; flex-direction: column; gap: 1.25rem; }
 
-    .spec-strip {
-      margin-top: 0.45rem;
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
 
-    .results-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); font-weight: 700; margin-bottom: 0.3rem; }
+    .kpi-value { font-size: 1.65rem; font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
+    .kpi-sub { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.2rem; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
-    }
+    .fps-red, .val-red { color: var(--status-red) !important; }
+    .fps-orange, .val-orange { color: var(--status-orange) !important; }
+    .fps-green, .val-green { color: var(--status-green) !important; }
 
-    @media (max-width: 640px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.1rem;
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-    }
-
-    .kpi-value {
-      font-size: 1.65rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .kpi-sub {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      margin-top: 0.2rem;
-    }
-
-    .fps-red { color: var(--status-red) !important; }
-    .fps-orange { color: var(--status-orange) !important; }
-    .fps-green { color: var(--status-green) !important; }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-    }
-
+    .pill { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; }
     .pill-green { background: var(--status-green-soft); color: var(--status-green); }
     .pill-orange { background: var(--status-orange-soft); color: var(--status-orange); }
     .pill-red { background: var(--status-red-soft); color: var(--status-red); }
@@ -333,79 +200,23 @@
       flex-direction: column;
       gap: 0.65rem;
     }
+    .diag-box { border-left: 4px solid var(--accent); }
+    .diag-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .diag-text { font-size: 0.9rem; color: var(--text-muted); }
 
-    .diag-box {
-      border-left: 4px solid var(--accent);
-    }
+    .res-bar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    @media (max-width: 700px) { .res-bar-grid { grid-template-columns: 1fr; } }
 
-    .diag-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
+    .res-mini-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .res-mini-card.current { border-color: var(--accent); background: rgba(239, 68, 68, 0.08); }
+    .res-mini-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); }
+    .res-mini-fps { font-size: 1.2rem; font-weight: 900; }
+    .res-mini-sub { font-size: 0.78rem; color: var(--text-dim); }
 
-    .diag-text {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
+    .upgrade-grid, .slot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    @media (max-width: 700px) { .upgrade-grid, .slot-grid { grid-template-columns: 1fr; } }
 
-    .res-bar-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-    }
-
-    @media (max-width: 700px) {
-      .res-bar-grid { grid-template-columns: 1fr; }
-    }
-
-    .res-mini-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.85rem 0.95rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .res-mini-card.current {
-      border-color: var(--accent);
-      background: rgba(239, 68, 68, 0.08);
-    }
-
-    .res-mini-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .res-mini-fps {
-      font-size: 1.2rem;
-      font-weight: 900;
-    }
-
-    .res-mini-sub {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-    }
-
-    .upgrade-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.8rem;
-    }
-
-    @media (max-width: 700px) {
-      .upgrade-grid { grid-template-columns: 1fr; }
-    }
-
-    .upgrade-card {
+    .upgrade-card, .slot-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -414,43 +225,20 @@
       flex-direction: column;
       gap: 0.3rem;
     }
+    .upgrade-card.best, .slot-card.recommended { border-color: var(--status-green); }
+    .upgrade-title, .slot-cat { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); font-weight: 800; }
+    .upgrade-target, .slot-name { font-size: 0.95rem; font-weight: 800; color: var(--text); }
+    .upgrade-gain { font-size: 1.05rem; font-weight: 900; color: var(--status-green); }
+    .upgrade-note { font-size: 0.8rem; color: var(--text-muted); }
 
-    .upgrade-card.best {
-      border-color: var(--status-green);
-    }
+    .slot-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .slot-req { font-size: 0.78rem; color: var(--text-dim); }
+    .slot-stats { font-size: 0.82rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
+    .stat-badge { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 0.15rem 0.45rem; font-weight: 700; font-size: 0.78rem; }
+    .stat-good { color: var(--status-green); border-color: rgba(34, 197, 94, 0.4); }
+    .stat-bad { color: var(--status-red); border-color: rgba(239, 68, 68, 0.4); }
 
-    .upgrade-title {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-      font-weight: 800;
-    }
-
-    .upgrade-target {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .upgrade-gain {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--status-green);
-    }
-
-    .upgrade-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .settings-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
+    .settings-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
     .settings-header {
       padding: 1rem 1.2rem;
       border-bottom: 1px solid var(--border);
@@ -461,7 +249,6 @@
       gap: 0.75rem;
       flex-wrap: wrap;
     }
-
     .settings-header h2 { font-size: 1.05rem; font-weight: 800; color: var(--text); }
 
     .btn-copy {
@@ -475,35 +262,31 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .btn-copy:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .btn-copy:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
     .table-wrap { overflow-x: auto; }
-
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-
-    th, td {
-      text-align: left;
-      padding: 0.72rem 1.2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      background: var(--bg-elevated);
-    }
-
+    th, td { text-align: left; padding: 0.72rem 1.2rem; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--bg-elevated); }
     tr:last-child td { border-bottom: none; }
+    tr.active-row { background: rgba(34, 197, 94, 0.08); }
+    tr.locked-row { opacity: 0.52; }
 
     .setting-val { font-weight: 800; color: var(--accent); }
     .setting-reason { color: var(--text-muted); font-size: 0.84rem; }
+
+    .cat-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .cat-tab {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-tab.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -513,18 +296,20 @@
       text-align: center;
       font-size: 0.84rem;
     }
-
     footer strong { color: #ffffff; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./" aria-label="WARDOGS Builder – Főoldal" style="text-decoration:none">
+      <a class="brand" href="#video" aria-label="WARDOGS Builder – Főoldal" style="text-decoration:none" id="brandHomeLink">
         <div class="brand-mark">WD</div>
         <div class="brand-title">WARDOGS <span>BUILDER</span></div>
       </a>
-      <nav class="topbar-right" aria-label="Oldalak"><a class="btn-link-share" style="text-decoration:none" href="./" aria-current="page">Videóbeállítások</a><a class="btn-link-share" style="text-decoration:none" href="./loadout.html">Loadout</a></nav>
+      <nav class="topbar-right" aria-label="Oldalak">
+        <button type="button" class="btn-link-share" id="navVideoBtn" aria-current="page">Videóbeállítások</button>
+        <button type="button" class="btn-link-share" id="navLoadoutBtn">Loadout</button>
+      </nav>
       <div class="topbar-right">
         <button type="button" class="btn-link-share" id="shareUrlBtn">Link másolása</button>
         <div class="team-tag">A PLGR csapatától</div>
@@ -532,730 +317,1326 @@
     </div>
   </header>
 
-  <section class="hero">
-    <h1>144+ stabil FPS videóbeállítás kalkulátor</h1><p>Az FPS-modell előzetes, közösségi mérésekkel még nem kalibrált becslés. A tényleges FPS pályától, játékverziótól és beállításoktól függ.</p>
-    <p>Válaszd ki a processzorodat, videókártyádat, memóriádat, felbontásodat és cél-FPS-edet. Az FPS-értékek színkódoltak: <strong>30–60 piros</strong>, <strong>60–cél narancs</strong>, <strong>cél+ zöld</strong>.</p>
-  </section>
+  <!-- ==================== VIDEÓBEÁLLÍTÁSOK NÉZET (VÁLTOZATLAN) ==================== -->
+  <div id="viewVideo">
+    <section class="hero">
+      <h1>144+ stabil FPS videóbeállítás kalkulátor</h1><p>Az FPS-modell előzetes, közösségi mérésekkel még nem kalibrált becslés. A tényleges FPS pályától, játékverziótól és beállításoktól függ.</p>
+      <p>Válaszd ki a processzorodat, videókártyádat, memóriádat, felbontásodat és cél-FPS-edet. Az FPS-értékek színkódoltak: <strong>30–60 piros</strong>, <strong>60–cél narancs</strong>, <strong>cél+ zöld</strong>.</p>
+    </section>
 
-  <main class="main">
-    <div class="grid-main">
-      <aside class="panel">
-        <div class="panel-title">Hardver kiválasztása</div>
+    <main class="main">
+      <div class="grid-main">
+        <aside class="panel">
+          <div class="panel-title">Hardver kiválasztása</div>
 
-        <div class="field">
-          <label for="cpuSelect">Processzor (CPU) <span class="label-hint">Top 100</span></label>
-          <select id="cpuSelect"></select>
-          <div class="spec-strip">
-            <span id="cpuSpec">-</span>
-            <span id="cpuTier">-</span>
+          <div class="field">
+            <label for="cpuSelect">Processzor (CPU) <span class="label-hint">Top 100</span></label>
+            <select id="cpuSelect"></select>
+            <div class="spec-strip">
+              <span id="cpuSpec">-</span>
+              <span id="cpuTier">-</span>
+            </div>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="gpuSelect">Videókártya (GPU) <span class="label-hint">Top 50</span></label>
-          <select id="gpuSelect"></select>
-          <div class="spec-strip">
-            <span id="gpuSpec">-</span>
-            <span id="gpuTier">-</span>
+          <div class="field">
+            <label for="gpuSelect">Videókártya (GPU) <span class="label-hint">Top 50</span></label>
+            <select id="gpuSelect"></select>
+            <div class="spec-strip">
+              <span id="gpuSpec">-</span>
+              <span id="gpuTier">-</span>
+            </div>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="ramType">Memória típusa</label><select id="ramType"><option value="DDR4">DDR4</option><option value="DDR5">DDR5</option></select></div><div class="field"><label>Memória (RAM)</label>
-          <div class="ram-group" id="ramGroup">
-            <button type="button" class="ram-btn" data-ram="8">8 GB</button>
-            <button type="button" class="ram-btn" data-ram="16">16 GB</button>
-            <button type="button" class="ram-btn active" data-ram="32">32 GB</button>
-            <button type="button" class="ram-btn" data-ram="64">64 GB</button>
+          <div class="field">
+            <label for="ramType">Memória típusa</label><select id="ramType"><option value="DDR4">DDR4</option><option value="DDR5">DDR5</option></select></div><div class="field"><label>Memória (RAM)</label>
+            <div class="ram-group" id="ramGroup">
+              <button type="button" class="ram-btn" data-ram="8">8 GB</button>
+              <button type="button" class="ram-btn" data-ram="16">16 GB</button>
+              <button type="button" class="ram-btn active" data-ram="32">32 GB</button>
+              <button type="button" class="ram-btn" data-ram="64">64 GB</button>
+            </div>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="resSelect">Felbontás</label>
-          <select id="resSelect">
-            <option value="1080p" selected>1920×1080 (1080p)</option>
-            <option value="1440p">2560×1440 (1440p)</option>
-            <option value="4k">3840×2160 (4K)</option>
-          </select>
-        </div>
+          <div class="field">
+            <label for="resSelect">Felbontás</label>
+            <select id="resSelect">
+              <option value="1080p" selected>1920×1080 (1080p)</option>
+              <option value="1440p">2560×1440 (1440p)</option>
+              <option value="4k">3840×2160 (4K)</option>
+            </select>
+          </div>
 
-        <div class="field">
-          <label>Cél FPS (Hz)</label>
-          <div class="target-group" id="targetFpsGroup">
-            <button type="button" class="target-btn active" data-target="144">144 FPS</button>
-            <button type="button" class="target-btn" data-target="165">165 FPS</button>
-            <button type="button" class="target-btn" data-target="240">240 FPS</button>
+          <div class="field">
+            <label>Cél FPS (Hz)</label>
+            <div class="target-group" id="targetFpsGroup">
+              <button type="button" class="target-btn active" data-target="144">144 FPS</button>
+              <button type="button" class="target-btn" data-target="165">165 FPS</button>
+              <button type="button" class="target-btn" data-target="240">240 FPS</button>
+            </div>
           </div>
-        </div>
-      </aside>
+        </aside>
 
-      <div class="results-stack">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Becsült átlag FPS</div>
-            <div class="kpi-value" id="avgFps">-</div>
-            <div class="kpi-sub" id="avgFpsSub">-</div>
+        <div class="results-stack">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Becsült átlag FPS</div>
+              <div class="kpi-value" id="avgFps">-</div>
+              <div class="kpi-sub" id="avgFpsSub">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Becsült 1% Low FPS</div>
+              <div class="kpi-value" id="lowFps">-</div>
+              <div class="kpi-sub" id="lowFpsSub">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="targetLabel">144+ FPS célállapot</div>
+              <div class="kpi-value" id="targetStatus">-</div>
+              <div class="kpi-sub" id="visualProfile">-</div>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Becsült 1% Low FPS</div>
-            <div class="kpi-value" id="lowFps">-</div>
-            <div class="kpi-sub" id="lowFpsSub">-</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label" id="targetLabel">144+ FPS célállapot</div>
-            <div class="kpi-value" id="targetStatus">-</div>
-            <div class="kpi-sub" id="visualProfile">-</div>
-          </div>
-        </div>
 
-        <div class="diag-box">
-          <div class="diag-head">
-            <strong>Rendszer- és szűk keresztmetszet elemzés</strong>
-            <span class="pill" id="bottleneckPill">-</span>
+          <div class="diag-box">
+            <div class="diag-head">
+              <strong>Rendszer- és szűk keresztmetszet elemzés</strong>
+              <span class="pill" id="bottleneckPill">-</span>
+            </div>
+            <p class="diag-text" id="bottleneckText">-</p>
           </div>
-          <p class="diag-text" id="bottleneckText">-</p>
-        </div>
 
-        <div class="sub-panel">
-          <div class="diag-head">
-            <strong>Felbontás-összehasonlítás (1080p vs. 1440p vs. 4K)</strong>
-            <span class="kpi-sub">Aktuális CPU + GPU + RAM alapján</span>
+          <div class="sub-panel">
+            <div class="diag-head">
+              <strong>Felbontás-összehasonlítás (1080p vs. 1440p vs. 4K)</strong>
+              <span class="kpi-sub">Aktuális CPU + GPU + RAM alapján</span>
+            </div>
+            <div class="res-bar-grid" id="resCompareGrid"></div>
           </div>
-          <div class="res-bar-grid" id="resCompareGrid"></div>
-        </div>
 
-        <div class="sub-panel">
-          <div class="diag-head">
-            <strong>Upgrade szimulátor (+1 teljesítményszint)</strong>
-            <span class="pill pill-green" id="bestUpgradePill">-</span>
+          <div class="sub-panel">
+            <div class="diag-head">
+              <strong>Upgrade szimulátor (+1 teljesítményszint)</strong>
+              <span class="pill pill-green" id="bestUpgradePill">-</span>
+            </div>
+            <div class="upgrade-grid" id="upgradeGrid"></div>
           </div>
-          <div class="upgrade-grid" id="upgradeGrid"></div>
-        </div>
 
-        <div class="settings-card">
-          <div class="settings-header">
-            <h2>Ajánlott WARDOGS videóbeállítások</h2>
-            <button type="button" class="btn-copy" id="copyBtn">Beállítások másolása</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Beállítás</th>
-                  <th>Ajánlott érték</th>
-                  <th>Miért ez?</th>
-                </tr>
-              </thead>
-              <tbody id="settingsBody"></tbody>
-            </table>
+          <div class="settings-card">
+            <div class="settings-header">
+              <h2>Ajánlott WARDOGS videóbeállítások</h2>
+              <button type="button" class="btn-copy" id="copyBtn">Beállítások másolása</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Beállítás</th>
+                    <th>Ajánlott érték</th>
+                    <th>Miért ez?</th>
+                  </tr>
+                </thead>
+                <tbody id="settingsBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </main>
+    </main>
+  </div>
+
+  <!-- ==================== LOADOUT NÉZET (LOADOUT_2.HTML) ==================== -->
+  <div id="viewLoadout" style="display:none">
+    <section class="hero">
+      <h1>Loadout &amp; Attachment Optimalizáló</h1>
+      <p>Add meg bal oldalon a kasztszinteidet (WARDOG, Assault, Medic, Support, Recon) és válaszd ki a fegyvert. A rendszer mindig <strong>Suppressor-prioritással</strong>, <strong>vertical recoil controlra</strong>, és optikából <strong>minimum 1.5x-es (Tricon+)</strong> irányzékkal állítja össze a legjobb elérhető loadoutot (reflex/red dot/holo kizárva).</p>
+    </section>
+
+    <main class="main">
+      <div class="grid-main">
+        <aside class="panel">
+          <div class="panel-title">Fegyver &amp; kasztszintek</div>
+
+          <div class="field">
+            <label for="weaponSelect">Fegyver <span class="label-hint">9 fegyver</span></label>
+            <select id="weaponSelect"></select>
+            <div class="spec-strip">
+              <span id="weaponType">-</span>
+              <span id="weaponCost">-</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Kasztszintek (0–100)</label>
+            <div class="levels-grid">
+              <div>
+                <label for="lvlWardog" style="font-size:0.78rem;color:var(--text-muted)">WARDOG Lv.</label>
+                <input type="number" id="lvlWardog" min="0" max="100" value="60" />
+              </div>
+              <div>
+                <label for="lvlAssault" style="font-size:0.78rem;color:var(--text-muted)">ASSAULT Lv.</label>
+                <input type="number" id="lvlAssault" min="0" max="100" value="45" />
+              </div>
+              <div>
+                <label for="lvlMedic" style="font-size:0.78rem;color:var(--text-muted)">MEDIC Lv.</label>
+                <input type="number" id="lvlMedic" min="0" max="100" value="46" />
+              </div>
+              <div>
+                <label for="lvlSupport" style="font-size:0.78rem;color:var(--text-muted)">SUPPORT Lv.</label>
+                <input type="number" id="lvlSupport" min="0" max="100" value="50" />
+              </div>
+              <div>
+                <label for="lvlRecon" style="font-size:0.78rem;color:var(--text-muted)">RECON Lv.</label>
+                <input type="number" id="lvlRecon" min="0" max="100" value="49" />
+              </div>
+              <div>
+                <label for="opticPref" style="font-size:0.78rem;color:var(--text-muted)">Optika</label>
+                <select id="opticPref" style="padding:0.5rem 0.55rem;font-size:0.84rem">
+                  <option value="ads" selected>Leggyorsabb ADS</option>
+                  <option value="zoom">Nagyobb zoom (1.5x–4x)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="display:flex;gap:0.5rem">
+            <button type="button" class="btn-copy" id="btnMaxAll" style="flex:1">Max szint</button>
+            <button type="button" class="btn-copy" id="btnResetZero" style="flex:1">Lv. 1 induló</button>
+          </div>
+        </aside>
+
+        <div class="results-stack">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Vertical Recoil</div>
+              <div class="kpi-value" id="kpiVRec">-</div>
+              <div class="kpi-sub" id="kpiVRecSub">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Horizontal Recoil</div>
+              <div class="kpi-value" id="kpiHRec">-</div>
+              <div class="kpi-sub" id="kpiHRecSub">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">ADS idő / Súly</div>
+              <div class="kpi-value" id="kpiAds">-</div>
+              <div class="kpi-sub" id="kpiWeightSub">-</div>
+            </div>
+          </div>
+
+          <div class="diag-box">
+            <div class="diag-head">
+              <strong>Ajánlott loadout logika</strong>
+              <span class="pill pill-green">Suppressor &gt; Vertical Recoil</span>
+            </div>
+            <p class="diag-text" id="logicNote">-</p>
+          </div>
+
+          <div class="sub-panel">
+            <div class="diag-head">
+              <strong>Ajánlott összeállítás a jelenlegi szintjeidhez</strong>
+              <button type="button" class="btn-copy" id="copyLoadoutBtn">Loadout másolása</button>
+            </div>
+            <div class="slot-grid" id="recommendedGrid"></div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-header">
+              <h2>Elérhető attachmentek összehasonlítása</h2>
+              <div class="cat-tabs" id="catTabs">
+                <button type="button" class="cat-tab active" data-cat="muzzle">Muzzle</button>
+                <button type="button" class="cat-tab" data-cat="grip">Grip</button>
+                <button type="button" class="cat-tab" data-cat="optic">Optic</button>
+                <button type="button" class="cat-tab" data-cat="magazine">Magazine</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Név</th>
+                    <th>Követelmény</th>
+                    <th>V. Rec</th>
+                    <th>H. Rec</th>
+                    <th>ADS</th>
+                    <th>Spread</th>
+                    <th>Súly</th>
+                    <th>Ár</th>
+                    <th>Állapot</th>
+                  </tr>
+                </thead>
+                <tbody id="attTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <footer>
     <strong>WARDOGS BUILDER</strong> • Készítette: <strong>A PLGR csapatától</strong>
   </footer>
 
+  <!-- ==================== NÉZETVÁLTÓ & VIDEÓBEÁLLÍTÁSOK SCRIPT ==================== -->
   <script>
-    const CPUS = [
-      { name: "AMD Ryzen 9 9950X3D", score: 100, tier: "S+" },
-      { name: "AMD Ryzen 9 9900X3D", score: 97, tier: "S+" },
-      { name: "AMD Ryzen 7 9800X3D", score: 99, tier: "S+" },
-      { name: "AMD Ryzen 7 7800X3D", score: 95, tier: "S" },
-      { name: "Intel Core Ultra 9 285K", score: 92, tier: "S" },
-      { name: "AMD Ryzen 9 9950X", score: 93, tier: "S" },
-      { name: "AMD Ryzen 9 9900X", score: 90, tier: "A+" },
-      { name: "AMD Ryzen 7 9700X", score: 89, tier: "A+" },
-      { name: "Intel Core Ultra 7 265K", score: 87, tier: "A+" },
-      { name: "Intel Core i9-14900KS", score: 94, tier: "S" },
-      { name: "Intel Core i9-14900K", score: 92, tier: "S" },
-      { name: "Intel Core i9-13900K", score: 90, tier: "A+" },
-      { name: "Intel Core i7-14700K", score: 88, tier: "A+" },
-      { name: "Intel Core i7-13700K", score: 85, tier: "A" },
-      { name: "AMD Ryzen 9 7950X3D", score: 94, tier: "S" },
-      { name: "AMD Ryzen 9 7900X3D", score: 90, tier: "A+" },
-      { name: "AMD Ryzen 9 7950X", score: 89, tier: "A+" },
-      { name: "AMD Ryzen 9 7900X", score: 86, tier: "A" },
-      { name: "AMD Ryzen 7 7700X", score: 85, tier: "A" },
-      { name: "AMD Ryzen 7 7700", score: 83, tier: "A" },
-      { name: "AMD Ryzen 5 9600X", score: 84, tier: "A" },
-      { name: "AMD Ryzen 5 7600X3D", score: 88, tier: "A+" },
-      { name: "AMD Ryzen 5 7600X", score: 81, tier: "B+" },
-      { name: "AMD Ryzen 5 7600", score: 80, tier: "B+" },
-      { name: "Intel Core i5-14600K", score: 83, tier: "A" },
-      { name: "Intel Core i5-13600K", score: 81, tier: "B+" },
-      { name: "Intel Core i5-14400F", score: 73, tier: "B" },
-      { name: "Intel Core i5-13400F", score: 71, tier: "B" },
-      { name: "Intel Core i5-12600K", score: 75, tier: "B" },
-      { name: "Intel Core i5-12400F", score: 68, tier: "C+" },
-      { name: "Intel Core i7-12700K", score: 80, tier: "B+" },
-      { name: "Intel Core i9-12900K", score: 84, tier: "A" },
-      { name: "AMD Ryzen 7 5800X3D", score: 84, tier: "A" },
-      { name: "AMD Ryzen 7 5700X3D", score: 81, tier: "B+" },
-      { name: "AMD Ryzen 9 5950X", score: 77, tier: "B+" },
-      { name: "AMD Ryzen 9 5900XT", score: 76, tier: "B" },
-      { name: "AMD Ryzen 9 5900X", score: 75, tier: "B" },
-      { name: "AMD Ryzen 7 5800X", score: 72, tier: "B" },
-      { name: "AMD Ryzen 7 5700X", score: 70, tier: "C+" },
-      { name: "AMD Ryzen 7 5700G", score: 65, tier: "C" },
-      { name: "AMD Ryzen 5 5600X3D", score: 79, tier: "B+" },
-      { name: "AMD Ryzen 5 5600X", score: 68, tier: "C+" },
-      { name: "AMD Ryzen 5 5600", score: 67, tier: "C+" },
-      { name: "AMD Ryzen 5 5500", score: 59, tier: "C-" },
-      { name: "AMD Ryzen 5 3600", score: 52, tier: "D+" },
-      { name: "AMD Ryzen 5 3600X", score: 54, tier: "D+" },
-      { name: "AMD Ryzen 7 3700X", score: 57, tier: "C-" },
-      { name: "AMD Ryzen 7 3800X", score: 58, tier: "C-" },
-      { name: "AMD Ryzen 9 3900X", score: 62, tier: "C" },
-      { name: "Intel Core i5-11400F", score: 61, tier: "C" },
-      { name: "Intel Core i5-11600K", score: 64, tier: "C" },
-      { name: "Intel Core i7-11700K", score: 68, tier: "C+" },
-      { name: "Intel Core i9-11900K", score: 70, tier: "C+" },
-      { name: "Intel Core i5-10400F", score: 55, tier: "D+" },
-      { name: "Intel Core i5-10600K", score: 60, tier: "C-" },
-      { name: "Intel Core i7-10700K", score: 65, tier: "C" },
-      { name: "Intel Core i9-10900K", score: 69, tier: "C+" },
-      { name: "Intel Core i5-9600K", score: 50, tier: "D" },
-      { name: "Intel Core i7-9700K", score: 56, tier: "D+" },
-      { name: "Intel Core i9-9900K", score: 61, tier: "C" },
-      { name: "Intel Core i7-8700K", score: 51, tier: "D" },
-      { name: "Intel Core i5-8600K", score: 46, tier: "D-" },
-      { name: "AMD Ryzen 5 2600", score: 43, tier: "D-" },
-      { name: "AMD Ryzen 5 2600X", score: 45, tier: "D-" },
-      { name: "AMD Ryzen 7 2700X", score: 48, tier: "D" },
-      { name: "AMD Ryzen 5 1600 AF", score: 44, tier: "D-" },
-      { name: "AMD Ryzen 7 1700", score: 41, tier: "D-" },
-      { name: "Intel Core Ultra 5 245K", score: 82, tier: "B+" },
-      { name: "Intel Core Ultra 5 225F", score: 74, tier: "B" },
-      { name: "AMD Ryzen 5 8600G", score: 72, tier: "B" },
-      { name: "AMD Ryzen 7 8700G", score: 77, tier: "B+" },
-      { name: "AMD Ryzen 5 8500G", score: 66, tier: "C" },
-      { name: "Intel Core i3-14100F", score: 62, tier: "C" },
-      { name: "Intel Core i3-13100F", score: 60, tier: "C-" },
-      { name: "Intel Core i3-12100F", score: 58, tier: "C-" },
-      { name: "AMD Ryzen 3 4100", score: 42, tier: "D-" },
-      { name: "AMD Ryzen 5 4500", score: 49, tier: "D" },
-      { name: "AMD Ryzen 5 5600GT", score: 64, tier: "C" },
-      { name: "AMD Ryzen 7 5700", score: 68, tier: "C+" },
-      { name: "Intel Core i5-14500", score: 79, tier: "B+" },
-      { name: "Intel Core i5-13500", score: 77, tier: "B+" },
-      { name: "Intel Core i7-14700F", score: 87, tier: "A+" },
-      { name: "Intel Core i7-13700F", score: 84, tier: "A" },
-      { name: "Intel Core i7-12700F", score: 79, tier: "B+" },
-      { name: "Intel Core i9-14900F", score: 91, tier: "A+" },
-      { name: "AMD Ryzen 9 7900", score: 85, tier: "A" },
-      { name: "AMD Ryzen 7 7700 (Tray)", score: 83, tier: "A" },
-      { name: "AMD Ryzen 5 7500F", score: 79, tier: "B+" },
-      { name: "Intel Core i5-12400", score: 68, tier: "C+" },
-      { name: "Intel Core i5-11400", score: 61, tier: "C" },
-      { name: "Intel Core i5-10400", score: 55, tier: "D+" },
-      { name: "Intel Core i7-11700F", score: 67, tier: "C+" },
-      { name: "Intel Core i7-10700F", score: 64, tier: "C" },
-      { name: "AMD Ryzen 7 5800X3D (Eco)", score: 82, tier: "B+" },
-      { name: "AMD Ryzen 5 5600X3D (PBO)", score: 81, tier: "B+" },
-      { name: "Intel Core i5-13600KF", score: 81, tier: "B+" },
-      { name: "Intel Core i5-14600KF", score: 83, tier: "A" },
-      { name: "AMD Ryzen 7 9800X3D (PBO)", score: 100, tier: "S+" },
-      { name: "AMD Ryzen 7 7800X3D (PBO)", score: 96, tier: "S" },
-      { name: "Intel Core i5-12600KF", score: 75, tier: "B" }
-    ];
+    const viewVideo = document.getElementById("viewVideo");
+    const viewLoadout = document.getElementById("viewLoadout");
+    const navVideoBtn = document.getElementById("navVideoBtn");
+    const navLoadoutBtn = document.getElementById("navLoadoutBtn");
+    let currentTab = "video";
 
-    const GPUS = [
-      { name: "NVIDIA GeForce RTX 5090", score: 100, vram: 32, tier: "S+" },
-      { name: "NVIDIA GeForce RTX 5080", score: 93, vram: 16, tier: "S" },
-      { name: "AMD Radeon RX 7900 XTX", score: 90, vram: 24, tier: "S" },
-      { name: "NVIDIA GeForce RTX 4090", score: 97, vram: 24, tier: "S+" },
-      { name: "NVIDIA GeForce RTX 4080 Super", score: 89, vram: 16, tier: "A+" },
-      { name: "NVIDIA GeForce RTX 4080", score: 88, vram: 16, tier: "A+" },
-      { name: "AMD Radeon RX 9070 XT", score: 87, vram: 16, tier: "A+" },
-      { name: "AMD Radeon RX 9070", score: 82, vram: 16, tier: "A" },
-      { name: "AMD Radeon RX 7900 XT", score: 85, vram: 20, tier: "A" },
-      { name: "NVIDIA GeForce RTX 5070 Ti", score: 86, vram: 16, tier: "A+" },
-      { name: "NVIDIA GeForce RTX 5070", score: 80, vram: 12, tier: "A" },
-      { name: "NVIDIA GeForce RTX 4070 Ti Super", score: 84, vram: 16, tier: "A" },
-      { name: "NVIDIA GeForce RTX 4070 Ti", score: 81, vram: 12, tier: "A" },
-      { name: "NVIDIA GeForce RTX 4070 Super", score: 78, vram: 12, tier: "B+" },
-      { name: "NVIDIA GeForce RTX 4070", score: 74, vram: 12, tier: "B+" },
-      { name: "AMD Radeon RX 7900 GRE", score: 77, vram: 16, tier: "B+" },
-      { name: "AMD Radeon RX 7800 XT", score: 74, vram: 16, tier: "B+" },
-      { name: "AMD Radeon RX 9060 XT", score: 69, vram: 16, tier: "B" },
-      { name: "AMD Radeon RX 7700 XT", score: 68, vram: 12, tier: "B" },
-      { name: "NVIDIA GeForce RTX 5060 Ti (16GB)", score: 71, vram: 16, tier: "B" },
-      { name: "NVIDIA GeForce RTX 5060 Ti (8GB)", score: 68, vram: 8, tier: "B" },
-      { name: "NVIDIA GeForce RTX 4060 Ti (16GB)", score: 64, vram: 16, tier: "C+" },
-      { name: "NVIDIA GeForce RTX 4060 Ti (8GB)", score: 63, vram: 8, tier: "C+" },
-      { name: "NVIDIA GeForce RTX 5060", score: 63, vram: 8, tier: "C+" },
-      { name: "NVIDIA GeForce RTX 4060", score: 57, vram: 8, tier: "C" },
-      { name: "AMD Radeon RX 7600 XT", score: 56, vram: 16, tier: "C" },
-      { name: "AMD Radeon RX 7600", score: 53, vram: 8, tier: "C-" },
-      { name: "Intel Arc B580", score: 61, vram: 12, tier: "C+" },
-      { name: "Intel Arc A770 (16GB)", score: 52, vram: 16, tier: "C-" },
-      { name: "Intel Arc A750", score: 48, vram: 8, tier: "D+" },
-      { name: "NVIDIA GeForce RTX 3090 Ti", score: 76, vram: 24, tier: "B+" },
-      { name: "NVIDIA GeForce RTX 3090", score: 74, vram: 24, tier: "B+" },
-      { name: "NVIDIA GeForce RTX 3080 Ti", score: 73, vram: 12, tier: "B+" },
-      { name: "NVIDIA GeForce RTX 3080 (12GB)", score: 70, vram: 12, tier: "B" },
-      { name: "NVIDIA GeForce RTX 3080 (10GB)", score: 69, vram: 10, tier: "B" },
-      { name: "NVIDIA GeForce RTX 3070 Ti", score: 63, vram: 8, tier: "C+" },
-      { name: "NVIDIA GeForce RTX 3070", score: 60, vram: 8, tier: "C-" },
-      { name: "NVIDIA GeForce RTX 3060 Ti", score: 55, vram: 8, tier: "D+" },
-      { name: "NVIDIA GeForce RTX 3060 (12GB)", score: 49, vram: 12, tier: "D+" },
-      { name: "NVIDIA GeForce RTX 3050 (8GB)", score: 38, vram: 8, tier: "D-" },
-      { name: "AMD Radeon RX 6950 XT", score: 72, vram: 16, tier: "B" },
-      { name: "AMD Radeon RX 6900 XT", score: 69, vram: 16, tier: "B" },
-      { name: "AMD Radeon RX 6800 XT", score: 67, vram: 16, tier: "B-" },
-      { name: "AMD Radeon RX 6800", score: 63, vram: 16, tier: "C+" },
-      { name: "AMD Radeon RX 6750 XT", score: 58, vram: 12, tier: "C" },
-      { name: "AMD Radeon RX 6700 XT", score: 55, vram: 12, tier: "D+" },
-      { name: "AMD Radeon RX 6650 XT", score: 50, vram: 8, tier: "D+" },
-      { name: "AMD Radeon RX 6600 XT", score: 47, vram: 8, tier: "D" },
-      { name: "AMD Radeon RX 6600", score: 43, vram: 8, tier: "D-" },
-      { name: "NVIDIA GeForce GTX 1660 Super", score: 35, vram: 6, tier: "D-" }
-    ];
-
-    const cpuSelect = document.getElementById("cpuSelect");
-    const gpuSelect = document.getElementById("gpuSelect");
-    const resSelect = document.getElementById("resSelect");
-    const ramButtons = document.querySelectorAll(".ram-btn");
-    const targetButtons = document.querySelectorAll(".target-btn");
-
-    function cpuGroup(cpu) {
-      if (cpu.name.startsWith("AMD")) return /Ryzen [3579] [789]\d{3}/.test(cpu.name) ? "AMD AM5" : "AMD AM4";
-      if (cpu.name.includes("Ultra")) return "Intel Core Ultra";
-      const m = cpu.name.match(/i[3579]-(\d{4,5})/);
-      return m ? "Intel " + m[1].slice(0,-3) + ". generáció" : "Intel egyéb";
-    }
-    function gpuGroup(gpu) {
-      const m = gpu.name.match(/(RTX|GTX|RX) (\d)\d{3}/);
-      return m ? m[1] + " " + m[2] + "000 széria" : "Intel Arc";
-    }
-    function groupedOptions(list, select, groupFn, labelFn) {
-      const groups = new Map();
-      list.forEach((item, idx) => {
-        const group = groupFn(item);
-        if (!groups.has(group)) groups.set(group, []);
-        groups.get(group).push({item, idx});
-      });
-      [...groups.keys()].sort().forEach(group => {
-        const el = document.createElement("optgroup");
-        el.label = group;
-        groups.get(group).sort((a,b)=>a.item.name.localeCompare(b.item.name,undefined,{numeric:true})).forEach(({item,idx})=>{
-          const opt = document.createElement("option");
-          opt.value = String(idx);
-          opt.textContent = labelFn(item);
-          el.appendChild(opt);
-        });
-        select.appendChild(el);
-      });
-    }
-    groupedOptions(CPUS,cpuSelect,cpuGroup,c=>c.name);
-    groupedOptions(GPUS,gpuSelect,gpuGroup,g=>g.name+" ("+g.vram+"GB)");
-    const ramType = document.getElementById("ramType");
-    function syncRamType() {
-      const group = cpuGroup(CPUS[Number(cpuSelect.value)]);
-      const both = /Intel (12|13|14)\./.test(group);
-      const ddr5 = group === "AMD AM5" || group === "Intel Core Ultra";
-      ramType.disabled = !both;
-      if (!both) ramType.value = ddr5 ? "DDR5" : "DDR4";
-    }
-
-    const defaultCpuIdx = Math.max(0, CPUS.findIndex((c) => c.name === "AMD Ryzen 7 7800X3D"));
-    const defaultGpuIdx = Math.max(0, GPUS.findIndex((g) => g.name === "NVIDIA GeForce RTX 5070 Ti"));
-
-    let selectedRam = 32;
-    let targetFps = 144;
-
-    function applyUrlHash() {
-      const rawHash = window.location.hash.replace(/^#/, "");
-      if (!rawHash) {
-        cpuSelect.value = String(defaultCpuIdx);
-        gpuSelect.value = String(defaultGpuIdx);
-        return;
+    function switchTab(tab, updateHash = true) {
+      currentTab = tab === "loadout" ? "loadout" : "video";
+      if (currentTab === "loadout") {
+        viewVideo.style.display = "none";
+        viewLoadout.style.display = "block";
+        navVideoBtn.removeAttribute("aria-current");
+        navLoadoutBtn.setAttribute("aria-current", "page");
+        if (updateHash && window.renderLoadout) window.renderLoadout(true);
+      } else {
+        viewLoadout.style.display = "none";
+        viewVideo.style.display = "block";
+        navLoadoutBtn.removeAttribute("aria-current");
+        navVideoBtn.setAttribute("aria-current", "page");
+        if (updateHash && window.syncVideoHash) window.syncVideoHash();
       }
-      const params = new URLSearchParams(rawHash);
-      const cIdx = Number(params.get("cpu"));
-      const gIdx = Number(params.get("gpu"));
-      const rVal = Number(params.get("ram"));
-      const resVal = params.get("res");
-      const tVal = Number(params.get("fps"));
-      if (["DDR4","DDR5"].includes(params.get("mem"))) ramType.value = params.get("mem");
-
-      cpuSelect.value = (!Number.isNaN(cIdx) && cIdx >= 0 && cIdx < CPUS.length) ? String(cIdx) : String(defaultCpuIdx);
-      gpuSelect.value = (!Number.isNaN(gIdx) && gIdx >= 0 && gIdx < GPUS.length) ? String(gIdx) : String(defaultGpuIdx);
-      if ([8, 16, 32, 64].includes(rVal)) selectedRam = rVal;
-      if (["1080p", "1440p", "4k"].includes(resVal)) resSelect.value = resVal;
-      if ([144, 165, 240].includes(tVal)) targetFps = tVal;
-
-      ramButtons.forEach((b) => b.classList.toggle("active", Number(b.dataset.ram) === selectedRam));
-      targetButtons.forEach((b) => b.classList.toggle("active", Number(b.dataset.target) === targetFps));
     }
 
-    function syncUrlHash() {
-      const params = new URLSearchParams({
-        cpu: cpuSelect.value,
-        gpu: gpuSelect.value,
-        ram: String(selectedRam),
-        mem: ramType.value,
-        res: resSelect.value,
-        fps: String(targetFps)
-      });
-      history.replaceState(null, "", "#" + params.toString());
-    }
+    navVideoBtn.addEventListener("click", () => switchTab("video"));
+    navLoadoutBtn.addEventListener("click", () => switchTab("loadout"));
+    document.getElementById("brandHomeLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab("video");
+    });
 
-    ramButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        ramButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedRam = Number(btn.dataset.ram);
-        calculate();
+    document.getElementById("shareUrlBtn").addEventListener("click", () => {
+      if (currentTab === "video" && window.syncVideoHash) window.syncVideoHash();
+      if (currentTab === "loadout" && window.renderLoadout) window.renderLoadout(true);
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = document.getElementById("shareUrlBtn");
+        btn.textContent = "Link másolva!";
+        setTimeout(() => { btn.textContent = "Link másolása"; }, 1500);
       });
     });
 
-    targetButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        targetButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        targetFps = Number(btn.dataset.target);
-        calculate();
-      });
-    });
-
-    function getFpsColorClass(fps) {
-      if (fps < 60) return "fps-red";
-      if (fps < targetFps) return "fps-orange";
-      return "fps-green";
-    }
-
-    function simulateCombo(cpu, gpu, ram, res, aimFps) {
-      const resFactor = res === "1080p" ? 1.0 : res === "1440p" ? 0.74 : 0.49;
-      const cpuWeight = res === "1080p" ? 0.62 : res === "1440p" ? 0.44 : 0.28;
-      const gpuWeight = 1 - cpuWeight;
-      const rawPerf = (cpu.score * cpuWeight + gpu.score * gpuWeight) * resFactor;
-
-      let ramMult = 1.0;
-      if (ram === 8) ramMult = 0.78;
-      else if (ram === 16) ramMult = 0.94;
-      else if (ram === 64) ramMult = 1.01;
-
-      const vramNeeded = res === "4k" ? 12 : res === "1440p" ? 10 : 8;
-      const vramShortage = gpu.vram < vramNeeded;
-
-      let upscaling = "Native (KI)";
-      let aaSetting = "Low / Off";
-      let textures = "High";
-      let mesh = "Medium";
-      let viewDist = "Medium";
-      let gi = "Off";
-      let shadows = "Low";
-      let effects = "Low";
-      let particles = "Low";
-      let postFx = "Off";
-      let visualLabel = "Kiegyensúlyozott (FPS > Kinézet)";
-      let perfBoost = 1.0;
-
-      if (rawPerf >= 72 && !vramShortage && ram >= 16) {
-        upscaling = res === "4k" ? "Quality" : "Native (KI)";
-        aaSetting = "Medium";
-        textures = gpu.vram >= 12 ? "High" : "Medium";
-        mesh = "High";
-        viewDist = "Medium";
-        visualLabel = "Erős gép: szebb alap + cél FPS";
-        perfBoost = 1.03;
-      } else if (rawPerf >= 52 && ram >= 16) {
-        upscaling = res === "1080p" ? "Native / Quality" : "Quality";
-        aaSetting = "Low";
-        textures = vramShortage ? "Low" : "Medium";
-        mesh = "Medium";
-        viewDist = "Medium";
-        visualLabel = "Közepes-erős: tiszta kép + cél FPS";
-        perfBoost = 1.12;
-      } else if (rawPerf >= 36) {
-        upscaling = "Quality / Balanced";
-        aaSetting = "Off";
-        textures = gpu.vram <= 6 ? "Low" : "Medium";
-        mesh = "Low";
-        viewDist = "Low";
-        visualLabel = "FPS-központú mód";
-        perfBoost = 1.24;
-      } else {
-        upscaling = "Performance";
-        aaSetting = "Off";
-        textures = "Low";
-        mesh = "Low";
-        viewDist = "Low";
-        visualLabel = "Maximális FPS mód";
-        perfBoost = 1.38;
-      }
-
-      if (aimFps >= 240) {
-        perfBoost *= 1.08;
-        if (upscaling === "Native (KI)") upscaling = "Quality";
-        mesh = "Low";
-      } else if (aimFps >= 165 && perfBoost < 1.12) {
-        perfBoost *= 1.04;
-      }
-
-      // Provisional model: existing indices are not measured game benchmarks.
-      const group = cpuGroup(cpu);
-      const memory = group === "AMD AM5" || group === "Intel Core Ultra" ? "DDR5" : /Intel (12|13|14)\./.test(group) ? ramType.value : "DDR4";
-      const cpuCap = 260 * Math.pow(cpu.score / 100, 1.35) * (memory === "DDR5" ? 1.04 : 1);
-      const gpuCap = 300 * Math.pow(gpu.score / 100, 1.55) * resFactor * perfBoost;
-      const avg = Math.max(1, Math.round(Math.min(cpuCap,gpuCap) * ramMult * (vramShortage ? 0.92 : 1)));
-      const low = Math.max(1, Math.round(avg * (0.65 + 0.13 * cpu.score / 100) * (ram === 8 ? 0.75 : ram === 16 ? 0.93 : 1) * (vramShortage ? 0.85 : 1)));
-
-
-      return {
-        avg,
-        low,
-        vramShortage,
-        upscaling,
-        aaSetting,
-        textures,
-        mesh,
-        viewDist,
-        gi,
-        shadows,
-        effects,
-        particles,
-        postFx,
-        visualLabel
-      };
-    }
-
-    function findNextUpgrade(list, currentIdx, currentScore) {
-      const candidates = list
-        .map((item, idx) => ({ item: item, idx: idx }))
-        .filter((x) => x.idx !== currentIdx && x.item.score >= currentScore + 5)
-        .sort((a, b) => a.item.score - b.item.score);
-      return candidates.length > 0 ? candidates[0].item : null;
-    }
-
-    function calculate() {
-      const cpuIdx = Number(cpuSelect.value) || 0;
-      const gpuIdx = Number(gpuSelect.value) || 0;
-      const cpu = CPUS[cpuIdx];
-      const gpu = GPUS[gpuIdx];
-      const res = resSelect.value;
-
-      syncRamType();
-      syncUrlHash();
-
-      document.getElementById("cpuSpec").textContent = "Teljesítmény index: " + cpu.score + "/100";
-      document.getElementById("cpuTier").textContent = "Tier: " + cpu.tier;
-      document.getElementById("gpuSpec").textContent = "VRAM: " + gpu.vram + " GB • Index: " + gpu.score + "/100";
-      document.getElementById("gpuTier").textContent = "Tier: " + gpu.tier;
-      document.getElementById("targetLabel").textContent = targetFps + "+ FPS célállapot";
-
-      const baseSim = simulateCombo(cpu, gpu, selectedRam, res, targetFps);
-
-      const avgEl = document.getElementById("avgFps");
-      const lowEl = document.getElementById("lowFps");
-      const statusEl = document.getElementById("targetStatus");
-
-      avgEl.textContent = baseSim.avg + " FPS";
-      avgEl.className = "kpi-value " + getFpsColorClass(baseSim.avg);
-
-      lowEl.textContent = baseSim.low + " FPS";
-      lowEl.className = "kpi-value " + getFpsColorClass(baseSim.low);
-
-      document.getElementById("avgFpsSub").textContent = res.toUpperCase() + " • " + selectedRam + " GB " + ramType.value + " • Cél: " + targetFps + " FPS";
-      document.getElementById("lowFpsSub").textContent = "Tájékoztató becslés, nem mért benchmark";
-      document.getElementById("visualProfile").textContent = baseSim.visualLabel;
-
-      if (baseSim.low >= targetFps) {
-        statusEl.textContent = "ELÉRHETŐ";
-        statusEl.className = "kpi-value fps-green";
-      } else if (baseSim.avg >= targetFps) {
-        statusEl.textContent = "KÖZELÍTŐ";
-        statusEl.className = "kpi-value fps-orange";
-      } else {
-        statusEl.textContent = "LIMITÁLT";
-        statusEl.className = "kpi-value fps-red";
-      }
-
-      let ramWarning = "";
-      if (selectedRam === 8) {
-        ramWarning = "8 GB RAM kevés a mai nagy térképes meccsekhez, tűzharc közben akadozást okozhat.";
-      } else if (selectedRam === 16) {
-        ramWarning = "16 GB RAM elegendő, de háttérprogramok mellett érdemes zárni a felesleges appokat a jobb 1% low érdekében.";
-      }
-
-      const pill = document.getElementById("bottleneckPill");
-      const diagText = document.getElementById("bottleneckText");
-      const diff = cpu.score - gpu.score;
-
-      let bnLabel = "Kiegyensúlyozott";
-      let bnClass = "pill-green";
-      let bnMsg = "A " + cpu.name + " és a " + gpu.name + " aránya rendben van a " + res.toUpperCase() + " felbontáshoz.";
-
-      if (selectedRam === 8) {
-        bnLabel = "RAM szűk keresztmetszet (8 GB)";
-        bnClass = "pill-red";
-        bnMsg = ramWarning + " A beállításokat úgy lőttük be, hogy minimalizáljuk a memóriaterhelést.";
-      } else if (baseSim.vramShortage) {
-        bnLabel = "VRAM korlát (" + gpu.vram + " GB)";
-        bnClass = "pill-orange";
-        bnMsg = "A " + gpu.name + " " + gpu.vram + " GB VRAM-ja " + res.toUpperCase() + " felbontáson szűkös lehet magas textúrák mellett.";
-      } else if (diff >= 16 && res !== "4k") {
-        bnLabel = "GPU limit";
-        bnClass = "pill-orange";
-        bnMsg = "A " + cpu.name + " gyorsabb, mint a " + gpu.name + " " + res.toUpperCase() + " felbontáson — a videókártya fogja meghatározni a plafont.";
-      } else if (diff <= -16 && res === "1080p") {
-        bnLabel = "CPU limit (1080p)";
-        bnClass = "pill-orange";
-        bnMsg = "A " + gpu.name + " 1080p-ben bőven erős, de a " + cpu.name + " fogja az 1% low FPS-t." + (ramWarning ? " " + ramWarning : "");
-      } else if (ramWarning) {
-        bnLabel = "16 GB RAM tipp";
-        bnClass = "pill-green";
-        bnMsg = bnMsg + " " + ramWarning;
-      }
-
-      pill.textContent = bnLabel;
-      pill.className = "pill " + bnClass;
-      diagText.textContent = bnMsg;
-
-      const resBarGrid = document.getElementById("resCompareGrid");
-      resBarGrid.innerHTML = "";
-      const resList = [
-        { key: "1080p", label: "1080p (FHD)" },
-        { key: "1440p", label: "1440p (QHD)" },
-        { key: "4k", label: "4K (UHD)" }
-      ];
-      resList.forEach((item) => {
-        const s = simulateCombo(cpu, gpu, selectedRam, item.key, targetFps);
-        const card = document.createElement("div");
-        card.className = "res-mini-card" + (item.key === res ? " current" : "");
-        card.innerHTML =
-          '<div class="res-mini-top"><span>' + item.label + '</span><span>' + (item.key === res ? 'AKTÍV' : '') + '</span></div>' +
-          '<div class="res-mini-fps ' + getFpsColorClass(s.avg) + '">~' + s.avg + ' FPS</div>' +
-          '<div class="res-mini-sub">1% Low: ~' + s.low + ' FPS</div>';
-        resBarGrid.appendChild(card);
-      });
-
-      const nextCpu = findNextUpgrade(CPUS, cpuIdx, cpu.score);
-      const nextGpu = findNextUpgrade(GPUS, gpuIdx, gpu.score);
-      const upgradeGrid = document.getElementById("upgradeGrid");
-      upgradeGrid.innerHTML = "";
-
-      let cpuGainAvg = 0;
-      let cpuGainLow = 0;
-      let gpuGainAvg = 0;
-      let gpuGainLow = 0;
-
-      if (nextCpu) {
-        const simC = simulateCombo(nextCpu, gpu, selectedRam, res, targetFps);
-        cpuGainAvg = simC.avg - baseSim.avg;
-        cpuGainLow = simC.low - baseSim.low;
-      }
-      if (nextGpu) {
-        const simG = simulateCombo(cpu, nextGpu, selectedRam, res, targetFps);
-        gpuGainAvg = simG.avg - baseSim.avg;
-        gpuGainLow = simG.low - baseSim.low;
-      }
-
-      const cpuBestScore = cpuGainAvg + cpuGainLow * 1.2;
-      const gpuBestScore = gpuGainAvg + gpuGainLow * 1.2;
-      const bestPill = document.getElementById("bestUpgradePill");
-
-      if (!nextCpu && !nextGpu) {
-        bestPill.textContent = "Csúcskategóriás hardver";
-      } else if (nextCpu && (!nextGpu || cpuBestScore >= gpuBestScore)) {
-        bestPill.textContent = "Ajánlott: CPU váltás";
-      } else {
-        bestPill.textContent = "Ajánlott: GPU váltás";
-      }
-
-      const cpuCard = document.createElement("div");
-      cpuCard.className = "upgrade-card" + (nextCpu && (!nextGpu || cpuBestScore >= gpuBestScore) ? " best" : "");
-      if (nextCpu) {
-        cpuCard.innerHTML =
-          '<div class="upgrade-title">CPU fejlesztés</div>' +
-          '<div class="upgrade-target">→ ' + nextCpu.name + '</div>' +
-          '<div class="upgrade-gain">+' + Math.max(0, cpuGainAvg) + ' átlag / +' + Math.max(0, cpuGainLow) + ' 1% Low FPS</div>' +
-          '<div class="upgrade-note">Javítja a keretstabilitást és a CPU-limitált helyzeteket.</div>';
-      } else {
-        cpuCard.innerHTML =
-          '<div class="upgrade-title">CPU fejlesztés</div>' +
-          '<div class="upgrade-target">Már a legmagasabb szinten</div>' +
-          '<div class="upgrade-note">Nincs erősebb CPU a listában.</div>';
-      }
-      upgradeGrid.appendChild(cpuCard);
-
-      const gpuCard = document.createElement("div");
-      gpuCard.className = "upgrade-card" + (nextGpu && (!nextCpu || gpuBestScore > cpuBestScore) ? " best" : "");
-      if (nextGpu) {
-        gpuCard.innerHTML =
-          '<div class="upgrade-title">GPU fejlesztés</div>' +
-          '<div class="upgrade-target">→ ' + nextGpu.name + ' (' + nextGpu.vram + 'GB)</div>' +
-          '<div class="upgrade-gain">+' + Math.max(0, gpuGainAvg) + ' átlag / +' + Math.max(0, gpuGainLow) + ' 1% Low FPS</div>' +
-          '<div class="upgrade-note">Magasabb felbontáson és részletességnél hoz többet.</div>';
-      } else {
-        gpuCard.innerHTML =
-          '<div class="upgrade-title">GPU fejlesztés</div>' +
-          '<div class="upgrade-target">Már a legmagasabb szinten</div>' +
-          '<div class="upgrade-note">Nincs erősebb GPU a listában.</div>';
-      }
-      upgradeGrid.appendChild(gpuCard);
-
-      const resLabel = res === "1080p" ? "1920×1080" : res === "1440p" ? "2560×1440" : "3840×2160";
-      const rows = [
-        ["Felbontás / Megjelenítés", resLabel + " • Fullscreen / Borderless", "Stabil képkimenet és alacsony késleltetés."],
-        ["Felskálázás (Upscaling)", baseSim.upscaling, "Elsődleges cél a stabil " + targetFps + "+ FPS megtartása."],
-        ["Élsimítás (Anti-Aliasing)", baseSim.aaSetting, "Csökkenti a maszatolást és kíméli a GPU-t."],
-        ["Textúra minőség", baseSim.textures, "VRAM alapján (" + gpu.vram + " GB) beállítva."],
-        ["Mesh / Objektum részletesség", baseSim.mesh, "Mérsékli a CPU és GPU terhelését sűrű környezetben."],
-        ["Látótávolság (View Distance)", baseSim.viewDist, "Kiegyensúlyozza az ellenfél-észlelést és az FPS-t."],
-        ["Global Illumination", baseSim.gi, "Az egyik legnagyobb FPS-zabáló, kikapcsolva."],
-        ["Árnyékok (Shadows)", baseSim.shadows, "Jelentős FPS-nyereség és jobb láthatóság sötét sarkokban."],
-        ["Effektek & Részecskék", baseSim.effects + " / " + baseSim.particles, "Megóvja az 1% low FPS-t robbanások és füst közben."],
-        ["Motion Blur / Post-FX", baseSim.postFx, "Tisztább kép mozgás közben."]
+    (() => {
+      const CPUS = [
+        { name: "AMD Ryzen 9 9950X3D", score: 100, tier: "S+" },
+        { name: "AMD Ryzen 9 9900X3D", score: 97, tier: "S+" },
+        { name: "AMD Ryzen 7 9800X3D", score: 99, tier: "S+" },
+        { name: "AMD Ryzen 7 7800X3D", score: 95, tier: "S" },
+        { name: "Intel Core Ultra 9 285K", score: 92, tier: "S" },
+        { name: "AMD Ryzen 9 9950X", score: 93, tier: "S" },
+        { name: "AMD Ryzen 9 9900X", score: 90, tier: "A+" },
+        { name: "AMD Ryzen 7 9700X", score: 89, tier: "A+" },
+        { name: "Intel Core Ultra 7 265K", score: 87, tier: "A+" },
+        { name: "Intel Core i9-14900KS", score: 94, tier: "S" },
+        { name: "Intel Core i9-14900K", score: 92, tier: "S" },
+        { name: "Intel Core i9-13900K", score: 90, tier: "A+" },
+        { name: "Intel Core i7-14700K", score: 88, tier: "A+" },
+        { name: "Intel Core i7-13700K", score: 85, tier: "A" },
+        { name: "AMD Ryzen 9 7950X3D", score: 94, tier: "S" },
+        { name: "AMD Ryzen 9 7900X3D", score: 90, tier: "A+" },
+        { name: "AMD Ryzen 9 7950X", score: 89, tier: "A+" },
+        { name: "AMD Ryzen 9 7900X", score: 86, tier: "A" },
+        { name: "AMD Ryzen 7 7700X", score: 85, tier: "A" },
+        { name: "AMD Ryzen 7 7700", score: 83, tier: "A" },
+        { name: "AMD Ryzen 5 9600X", score: 84, tier: "A" },
+        { name: "AMD Ryzen 5 7600X3D", score: 88, tier: "A+" },
+        { name: "AMD Ryzen 5 7600X", score: 81, tier: "B+" },
+        { name: "AMD Ryzen 5 7600", score: 80, tier: "B+" },
+        { name: "Intel Core i5-14600K", score: 83, tier: "A" },
+        { name: "Intel Core i5-13600K", score: 81, tier: "B+" },
+        { name: "Intel Core i5-14400F", score: 73, tier: "B" },
+        { name: "Intel Core i5-13400F", score: 71, tier: "B" },
+        { name: "Intel Core i5-12600K", score: 75, tier: "B" },
+        { name: "Intel Core i5-12400F", score: 68, tier: "C+" },
+        { name: "Intel Core i7-12700K", score: 80, tier: "B+" },
+        { name: "Intel Core i9-12900K", score: 84, tier: "A" },
+        { name: "AMD Ryzen 7 5800X3D", score: 84, tier: "A" },
+        { name: "AMD Ryzen 7 5700X3D", score: 81, tier: "B+" },
+        { name: "AMD Ryzen 9 5950X", score: 77, tier: "B+" },
+        { name: "AMD Ryzen 9 5900XT", score: 76, tier: "B" },
+        { name: "AMD Ryzen 9 5900X", score: 75, tier: "B" },
+        { name: "AMD Ryzen 7 5800X", score: 72, tier: "B" },
+        { name: "AMD Ryzen 7 5700X", score: 70, tier: "C+" },
+        { name: "AMD Ryzen 7 5700G", score: 65, tier: "C" },
+        { name: "AMD Ryzen 5 5600X3D", score: 79, tier: "B+" },
+        { name: "AMD Ryzen 5 5600X", score: 68, tier: "C+" },
+        { name: "AMD Ryzen 5 5600", score: 67, tier: "C+" },
+        { name: "AMD Ryzen 5 5500", score: 59, tier: "C-" },
+        { name: "AMD Ryzen 5 3600", score: 52, tier: "D+" },
+        { name: "AMD Ryzen 5 3600X", score: 54, tier: "D+" },
+        { name: "AMD Ryzen 7 3700X", score: 57, tier: "C-" },
+        { name: "AMD Ryzen 7 3800X", score: 58, tier: "C-" },
+        { name: "AMD Ryzen 9 3900X", score: 62, tier: "C" },
+        { name: "Intel Core i5-11400F", score: 61, tier: "C" },
+        { name: "Intel Core i5-11600K", score: 64, tier: "C" },
+        { name: "Intel Core i7-11700K", score: 68, tier: "C+" },
+        { name: "Intel Core i9-11900K", score: 70, tier: "C+" },
+        { name: "Intel Core i5-10400F", score: 55, tier: "D+" },
+        { name: "Intel Core i5-10600K", score: 60, tier: "C-" },
+        { name: "Intel Core i7-10700K", score: 65, tier: "C" },
+        { name: "Intel Core i9-10900K", score: 69, tier: "C+" },
+        { name: "Intel Core i5-9600K", score: 50, tier: "D" },
+        { name: "Intel Core i7-9700K", score: 56, tier: "D+" },
+        { name: "Intel Core i9-9900K", score: 61, tier: "C" },
+        { name: "Intel Core i7-8700K", score: 51, tier: "D" },
+        { name: "Intel Core i5-8600K", score: 46, tier: "D-" },
+        { name: "AMD Ryzen 5 2600", score: 43, tier: "D-" },
+        { name: "AMD Ryzen 5 2600X", score: 45, tier: "D-" },
+        { name: "AMD Ryzen 7 2700X", score: 48, tier: "D" },
+        { name: "AMD Ryzen 5 1600 AF", score: 44, tier: "D-" },
+        { name: "AMD Ryzen 7 1700", score: 41, tier: "D-" },
+        { name: "Intel Core Ultra 5 245K", score: 82, tier: "B+" },
+        { name: "Intel Core Ultra 5 225F", score: 74, tier: "B" },
+        { name: "AMD Ryzen 5 8600G", score: 72, tier: "B" },
+        { name: "AMD Ryzen 7 8700G", score: 77, tier: "B+" },
+        { name: "AMD Ryzen 5 8500G", score: 66, tier: "C" },
+        { name: "Intel Core i3-14100F", score: 62, tier: "C" },
+        { name: "Intel Core i3-13100F", score: 60, tier: "C-" },
+        { name: "Intel Core i3-12100F", score: 58, tier: "C-" },
+        { name: "AMD Ryzen 3 4100", score: 42, tier: "D-" },
+        { name: "AMD Ryzen 5 4500", score: 49, tier: "D" },
+        { name: "AMD Ryzen 5 5600GT", score: 64, tier: "C" },
+        { name: "AMD Ryzen 7 5700", score: 68, tier: "C+" },
+        { name: "Intel Core i5-14500", score: 79, tier: "B+" },
+        { name: "Intel Core i5-13500", score: 77, tier: "B+" },
+        { name: "Intel Core i7-14700F", score: 87, tier: "A+" },
+        { name: "Intel Core i7-13700F", score: 84, tier: "A" },
+        { name: "Intel Core i7-12700F", score: 79, tier: "B+" },
+        { name: "Intel Core i9-14900F", score: 91, tier: "A+" },
+        { name: "AMD Ryzen 9 7900", score: 85, tier: "A" },
+        { name: "AMD Ryzen 7 7700 (Tray)", score: 83, tier: "A" },
+        { name: "AMD Ryzen 5 7500F", score: 79, tier: "B+" },
+        { name: "Intel Core i5-12400", score: 68, tier: "C+" },
+        { name: "Intel Core i5-11400", score: 61, tier: "C" },
+        { name: "Intel Core i5-10400", score: 55, tier: "D+" },
+        { name: "Intel Core i7-11700F", score: 67, tier: "C+" },
+        { name: "Intel Core i7-10700F", score: 64, tier: "C" },
+        { name: "AMD Ryzen 7 5800X3D (Eco)", score: 82, tier: "B+" },
+        { name: "AMD Ryzen 5 5600X3D (PBO)", score: 81, tier: "B+" },
+        { name: "Intel Core i5-13600KF", score: 81, tier: "B+" },
+        { name: "Intel Core i5-14600KF", score: 83, tier: "A" },
+        { name: "AMD Ryzen 7 9800X3D (PBO)", score: 100, tier: "S+" },
+        { name: "AMD Ryzen 7 7800X3D (PBO)", score: 96, tier: "S" },
+        { name: "Intel Core i5-12600KF", score: 75, tier: "B" }
       ];
 
-      const tbody = document.getElementById("settingsBody");
-      tbody.innerHTML = "";
-      rows.forEach(([name, val, reason]) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = '<td><strong>' + name + '</strong></td><td class="setting-val">' + val + '</td><td class="setting-reason">' + reason + '</td>';
-        tbody.appendChild(tr);
-      });
+      const GPUS = [
+        { name: "NVIDIA GeForce RTX 5090", score: 100, vram: 32, tier: "S+" },
+        { name: "NVIDIA GeForce RTX 5080", score: 93, vram: 16, tier: "S" },
+        { name: "AMD Radeon RX 7900 XTX", score: 90, vram: 24, tier: "S" },
+        { name: "NVIDIA GeForce RTX 4090", score: 97, vram: 24, tier: "S+" },
+        { name: "NVIDIA GeForce RTX 4080 Super", score: 89, vram: 16, tier: "A+" },
+        { name: "NVIDIA GeForce RTX 4080", score: 88, vram: 16, tier: "A+" },
+        { name: "AMD Radeon RX 9070 XT", score: 87, vram: 16, tier: "A+" },
+        { name: "AMD Radeon RX 9070", score: 82, vram: 16, tier: "A" },
+        { name: "AMD Radeon RX 7900 XT", score: 85, vram: 20, tier: "A" },
+        { name: "NVIDIA GeForce RTX 5070 Ti", score: 86, vram: 16, tier: "A+" },
+        { name: "NVIDIA GeForce RTX 5070", score: 80, vram: 12, tier: "A" },
+        { name: "NVIDIA GeForce RTX 4070 Ti Super", score: 84, vram: 16, tier: "A" },
+        { name: "NVIDIA GeForce RTX 4070 Ti", score: 81, vram: 12, tier: "A" },
+        { name: "NVIDIA GeForce RTX 4070 Super", score: 78, vram: 12, tier: "B+" },
+        { name: "NVIDIA GeForce RTX 4070", score: 74, vram: 12, tier: "B+" },
+        { name: "AMD Radeon RX 7900 GRE", score: 77, vram: 16, tier: "B+" },
+        { name: "AMD Radeon RX 7800 XT", score: 74, vram: 16, tier: "B+" },
+        { name: "AMD Radeon RX 9060 XT", score: 69, vram: 16, tier: "B" },
+        { name: "AMD Radeon RX 7700 XT", score: 68, vram: 12, tier: "B" },
+        { name: "NVIDIA GeForce RTX 5060 Ti (16GB)", score: 71, vram: 16, tier: "B" },
+        { name: "NVIDIA GeForce RTX 5060 Ti (8GB)", score: 68, vram: 8, tier: "B" },
+        { name: "NVIDIA GeForce RTX 4060 Ti (16GB)", score: 64, vram: 16, tier: "C+" },
+        { name: "NVIDIA GeForce RTX 4060 Ti (8GB)", score: 63, vram: 8, tier: "C+" },
+        { name: "NVIDIA GeForce RTX 5060", score: 63, vram: 8, tier: "C+" },
+        { name: "NVIDIA GeForce RTX 4060", score: 57, vram: 8, tier: "C" },
+        { name: "AMD Radeon RX 7600 XT", score: 56, vram: 16, tier: "C" },
+        { name: "AMD Radeon RX 7600", score: 53, vram: 8, tier: "C-" },
+        { name: "Intel Arc B580", score: 61, vram: 12, tier: "C+" },
+        { name: "Intel Arc A770 (16GB)", score: 52, vram: 16, tier: "C-" },
+        { name: "Intel Arc A750", score: 48, vram: 8, tier: "D+" },
+        { name: "NVIDIA GeForce RTX 3090 Ti", score: 76, vram: 24, tier: "B+" },
+        { name: "NVIDIA GeForce RTX 3090", score: 74, vram: 24, tier: "B+" },
+        { name: "NVIDIA GeForce RTX 3080 Ti", score: 73, vram: 12, tier: "B+" },
+        { name: "NVIDIA GeForce RTX 3080 (12GB)", score: 70, vram: 12, tier: "B" },
+        { name: "NVIDIA GeForce RTX 3080 (10GB)", score: 69, vram: 10, tier: "B" },
+        { name: "NVIDIA GeForce RTX 3070 Ti", score: 63, vram: 8, tier: "C+" },
+        { name: "NVIDIA GeForce RTX 3070", score: 60, vram: 8, tier: "C-" },
+        { name: "NVIDIA GeForce RTX 3060 Ti", score: 55, vram: 8, tier: "D+" },
+        { name: "NVIDIA GeForce RTX 3060 (12GB)", score: 49, vram: 12, tier: "D+" },
+        { name: "NVIDIA GeForce RTX 3050 (8GB)", score: 38, vram: 8, tier: "D-" },
+        { name: "AMD Radeon RX 6950 XT", score: 72, vram: 16, tier: "B" },
+        { name: "AMD Radeon RX 6900 XT", score: 69, vram: 16, tier: "B" },
+        { name: "AMD Radeon RX 6800 XT", score: 67, vram: 16, tier: "B-" },
+        { name: "AMD Radeon RX 6800", score: 63, vram: 16, tier: "C+" },
+        { name: "AMD Radeon RX 6750 XT", score: 58, vram: 12, tier: "C" },
+        { name: "AMD Radeon RX 6700 XT", score: 55, vram: 12, tier: "D+" },
+        { name: "AMD Radeon RX 6650 XT", score: 50, vram: 8, tier: "D+" },
+        { name: "AMD Radeon RX 6600 XT", score: 47, vram: 8, tier: "D" },
+        { name: "AMD Radeon RX 6600", score: 43, vram: 8, tier: "D-" },
+        { name: "NVIDIA GeForce GTX 1660 Super", score: 35, vram: 6, tier: "D-" }
+      ];
 
-      document.getElementById("copyBtn").onclick = () => {
-        const lines = [
-          "WARDOGS BUILDER (A PLGR csapatától)",
-          "CPU: " + cpu.name + " | GPU: " + gpu.name + " | RAM: " + selectedRam + " GB | Res: " + res.toUpperCase() + " | Cél: " + targetFps + " FPS",
-          "Becsült FPS: ~" + baseSim.avg + " átlag / ~" + baseSim.low + " 1% low"
-        ];
-        rows.forEach(([n, v]) => lines.push("- " + n + ": " + v));
-        navigator.clipboard.writeText(lines.join("\n")).then(() => {
-          const btn = document.getElementById("copyBtn");
-          btn.textContent = "Másolva!";
-          setTimeout(() => { btn.textContent = "Beállítások másolása"; }, 1500);
+      const cpuSelect = document.getElementById("cpuSelect");
+      const gpuSelect = document.getElementById("gpuSelect");
+      const resSelect = document.getElementById("resSelect");
+      const ramButtons = document.querySelectorAll(".ram-btn");
+      const targetButtons = document.querySelectorAll(".target-btn");
+
+      function cpuGroup(cpu) {
+        if (cpu.name.startsWith("AMD")) return /Ryzen [3579] [789]\d{3}/.test(cpu.name) ? "AMD AM5" : "AMD AM4";
+        if (cpu.name.includes("Ultra")) return "Intel Core Ultra";
+        const m = cpu.name.match(/i[3579]-(\d{4,5})/);
+        return m ? "Intel " + m[1].slice(0,-3) + ". generáció" : "Intel egyéb";
+      }
+      function gpuGroup(gpu) {
+        const m = gpu.name.match(/(RTX|GTX|RX) (\d)\d{3}/);
+        return m ? m[1] + " " + m[2] + "000 széria" : "Intel Arc";
+      }
+      function groupedOptions(list, select, groupFn, labelFn) {
+        const groups = new Map();
+        list.forEach((item, idx) => {
+          const group = groupFn(item);
+          if (!groups.has(group)) groups.set(group, []);
+          groups.get(group).push({item, idx});
         });
-      };
+        [...groups.keys()].sort().forEach(group => {
+          const el = document.createElement("optgroup");
+          el.label = group;
+          groups.get(group).sort((a,b)=>a.item.name.localeCompare(b.item.name,undefined,{numeric:true})).forEach(({item,idx})=>{
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = labelFn(item);
+            el.appendChild(opt);
+          });
+          select.appendChild(el);
+        });
+      }
+      groupedOptions(CPUS,cpuSelect,cpuGroup,c=>c.name);
+      groupedOptions(GPUS,gpuSelect,gpuGroup,g=>g.name+" ("+g.vram+"GB)");
+      const ramType = document.getElementById("ramType");
+      function syncRamType() {
+        const group = cpuGroup(CPUS[Number(cpuSelect.value)]);
+        const both = /Intel (12|13|14)\./.test(group);
+        const ddr5 = group === "AMD AM5" || group === "Intel Core Ultra";
+        ramType.disabled = !both;
+        if (!both) ramType.value = ddr5 ? "DDR5" : "DDR4";
+      }
 
-      document.getElementById("shareUrlBtn").onclick = () => {
+      const defaultCpuIdx = Math.max(0, CPUS.findIndex((c) => c.name === "AMD Ryzen 7 7800X3D"));
+      const defaultGpuIdx = Math.max(0, GPUS.findIndex((g) => g.name === "NVIDIA GeForce RTX 5070 Ti"));
+
+      let selectedRam = 32;
+      let targetFps = 144;
+
+      function applyUrlHash() {
+        const rawHash = window.location.hash.replace(/^#/, "");
+        if (!rawHash) {
+          cpuSelect.value = String(defaultCpuIdx);
+          gpuSelect.value = String(defaultGpuIdx);
+          return;
+        }
+        const params = new URLSearchParams(rawHash);
+        const cIdx = params.get("cpu") !== null ? Number(params.get("cpu")) : NaN;
+        const gIdx = params.get("gpu") !== null ? Number(params.get("gpu")) : NaN;
+        const rVal = Number(params.get("ram"));
+        const resVal = params.get("res");
+        const tVal = Number(params.get("fps"));
+        if (["DDR4","DDR5"].includes(params.get("mem"))) ramType.value = params.get("mem");
+
+        cpuSelect.value = (!Number.isNaN(cIdx) && cIdx >= 0 && cIdx < CPUS.length) ? String(cIdx) : String(defaultCpuIdx);
+        gpuSelect.value = (!Number.isNaN(gIdx) && gIdx >= 0 && gIdx < GPUS.length) ? String(gIdx) : String(defaultGpuIdx);
+        if ([8, 16, 32, 64].includes(rVal)) selectedRam = rVal;
+        if (["1080p", "1440p", "4k"].includes(resVal)) resSelect.value = resVal;
+        if ([144, 165, 240].includes(tVal)) targetFps = tVal;
+
+        ramButtons.forEach((b) => b.classList.toggle("active", Number(b.dataset.ram) === selectedRam));
+        targetButtons.forEach((b) => b.classList.toggle("active", Number(b.dataset.target) === targetFps));
+      }
+
+      function syncUrlHash() {
+        if (currentTab !== "video") return;
+        const params = new URLSearchParams({
+          tab: "video",
+          cpu: cpuSelect.value,
+          gpu: gpuSelect.value,
+          ram: String(selectedRam),
+          mem: ramType.value,
+          res: resSelect.value,
+          fps: String(targetFps)
+        });
+        history.replaceState(null, "", "#" + params.toString());
+      }
+      window.syncVideoHash = syncUrlHash;
+
+      ramButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ramButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedRam = Number(btn.dataset.ram);
+          calculate();
+        });
+      });
+
+      targetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          targetButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          targetFps = Number(btn.dataset.target);
+          calculate();
+        });
+      });
+
+      function getFpsColorClass(fps) {
+        if (fps < 60) return "fps-red";
+        if (fps < targetFps) return "fps-orange";
+        return "fps-green";
+      }
+
+      function simulateCombo(cpu, gpu, ram, res, aimFps) {
+        const resFactor = res === "1080p" ? 1.0 : res === "1440p" ? 0.74 : 0.49;
+        const cpuWeight = res === "1080p" ? 0.62 : res === "1440p" ? 0.44 : 0.28;
+        const gpuWeight = 1 - cpuWeight;
+        const rawPerf = (cpu.score * cpuWeight + gpu.score * gpuWeight) * resFactor;
+
+        let ramMult = 1.0;
+        if (ram === 8) ramMult = 0.78;
+        else if (ram === 16) ramMult = 0.94;
+        else if (ram === 64) ramMult = 1.01;
+
+        const vramNeeded = res === "4k" ? 12 : res === "1440p" ? 10 : 8;
+        const vramShortage = gpu.vram < vramNeeded;
+
+        let upscaling = "Native (KI)";
+        let aaSetting = "Low / Off";
+        let textures = "High";
+        let mesh = "Medium";
+        let viewDist = "Medium";
+        let gi = "Off";
+        let shadows = "Low";
+        let effects = "Low";
+        let particles = "Low";
+        let postFx = "Off";
+        let visualLabel = "Kiegyensúlyozott (FPS > Kinézet)";
+        let perfBoost = 1.0;
+
+        if (rawPerf >= 72 && !vramShortage && ram >= 16) {
+          upscaling = res === "4k" ? "Quality" : "Native (KI)";
+          aaSetting = "Medium";
+          textures = gpu.vram >= 12 ? "High" : "Medium";
+          mesh = "High";
+          viewDist = "Medium";
+          visualLabel = "Erős gép: szebb alap + cél FPS";
+          perfBoost = 1.03;
+        } else if (rawPerf >= 52 && ram >= 16) {
+          upscaling = res === "1080p" ? "Native / Quality" : "Quality";
+          aaSetting = "Low";
+          textures = vramShortage ? "Low" : "Medium";
+          mesh = "Medium";
+          viewDist = "Medium";
+          visualLabel = "Közepes-erős: tiszta kép + cél FPS";
+          perfBoost = 1.12;
+        } else if (rawPerf >= 36) {
+          upscaling = "Quality / Balanced";
+          aaSetting = "Off";
+          textures = gpu.vram <= 6 ? "Low" : "Medium";
+          mesh = "Low";
+          viewDist = "Low";
+          visualLabel = "FPS-központú mód";
+          perfBoost = 1.24;
+        } else {
+          upscaling = "Performance";
+          aaSetting = "Off";
+          textures = "Low";
+          mesh = "Low";
+          viewDist = "Low";
+          visualLabel = "Maximális FPS mód";
+          perfBoost = 1.38;
+        }
+
+        if (aimFps >= 240) {
+          perfBoost *= 1.08;
+          if (upscaling === "Native (KI)") upscaling = "Quality";
+          mesh = "Low";
+        } else if (aimFps >= 165 && perfBoost < 1.12) {
+          perfBoost *= 1.04;
+        }
+
+        const group = cpuGroup(cpu);
+        const memory = group === "AMD AM5" || group === "Intel Core Ultra" ? "DDR5" : /Intel (12|13|14)\./.test(group) ? ramType.value : "DDR4";
+        const cpuCap = 260 * Math.pow(cpu.score / 100, 1.35) * (memory === "DDR5" ? 1.04 : 1);
+        const gpuCap = 300 * Math.pow(gpu.score / 100, 1.55) * resFactor * perfBoost;
+        const avg = Math.max(1, Math.round(Math.min(cpuCap,gpuCap) * ramMult * (vramShortage ? 0.92 : 1)));
+        const low = Math.max(1, Math.round(avg * (0.65 + 0.13 * cpu.score / 100) * (ram === 8 ? 0.75 : ram === 16 ? 0.93 : 1) * (vramShortage ? 0.85 : 1)));
+
+        return { avg, low, vramShortage, upscaling, aaSetting, textures, mesh, viewDist, gi, shadows, effects, particles, postFx, visualLabel };
+      }
+
+      function findNextUpgrade(list, currentIdx, currentScore) {
+        const candidates = list
+          .map((item, idx) => ({ item: item, idx: idx }))
+          .filter((x) => x.idx !== currentIdx && x.item.score >= currentScore + 5)
+          .sort((a, b) => a.item.score - b.item.score);
+        return candidates.length > 0 ? candidates[0].item : null;
+      }
+
+      function calculate() {
+        const cpuIdx = Number(cpuSelect.value) || 0;
+        const gpuIdx = Number(gpuSelect.value) || 0;
+        const cpu = CPUS[cpuIdx];
+        const gpu = GPUS[gpuIdx];
+        const res = resSelect.value;
+
+        syncRamType();
         syncUrlHash();
-        navigator.clipboard.writeText(window.location.href).then(() => {
-          const btn = document.getElementById("shareUrlBtn");
-          btn.textContent = "Link másolva!";
-          setTimeout(() => { btn.textContent = "Link másolása"; }, 1500);
-        });
-      };
-    }
 
-    cpuSelect.addEventListener("change", calculate);
-    gpuSelect.addEventListener("change", calculate);
-    resSelect.addEventListener("change", calculate);
-    ramType.addEventListener("change", calculate);
-    window.addEventListener("hashchange", () => {
+        document.getElementById("cpuSpec").textContent = "Teljesítmény index: " + cpu.score + "/100";
+        document.getElementById("cpuTier").textContent = "Tier: " + cpu.tier;
+        document.getElementById("gpuSpec").textContent = "VRAM: " + gpu.vram + " GB • Index: " + gpu.score + "/100";
+        document.getElementById("gpuTier").textContent = "Tier: " + gpu.tier;
+        document.getElementById("targetLabel").textContent = targetFps + "+ FPS célállapot";
+
+        const baseSim = simulateCombo(cpu, gpu, selectedRam, res, targetFps);
+
+        const avgEl = document.getElementById("avgFps");
+        const lowEl = document.getElementById("lowFps");
+        const statusEl = document.getElementById("targetStatus");
+
+        avgEl.textContent = baseSim.avg + " FPS";
+        avgEl.className = "kpi-value " + getFpsColorClass(baseSim.avg);
+
+        lowEl.textContent = baseSim.low + " FPS";
+        lowEl.className = "kpi-value " + getFpsColorClass(baseSim.low);
+
+        document.getElementById("avgFpsSub").textContent = res.toUpperCase() + " • " + selectedRam + " GB " + ramType.value + " • Cél: " + targetFps + " FPS";
+        document.getElementById("lowFpsSub").textContent = "Tájékoztató becslés, nem mért benchmark";
+        document.getElementById("visualProfile").textContent = baseSim.visualLabel;
+
+        if (baseSim.low >= targetFps) {
+          statusEl.textContent = "ELÉRHETŐ";
+          statusEl.className = "kpi-value fps-green";
+        } else if (baseSim.avg >= targetFps) {
+          statusEl.textContent = "KÖZELÍTŐ";
+          statusEl.className = "kpi-value fps-orange";
+        } else {
+          statusEl.textContent = "LIMITÁLT";
+          statusEl.className = "kpi-value fps-red";
+        }
+
+        let ramWarning = "";
+        if (selectedRam === 8) {
+          ramWarning = "8 GB RAM kevés a mai nagy térképes meccsekhez, tűzharc közben akadozást okozhat.";
+        } else if (selectedRam === 16) {
+          ramWarning = "16 GB RAM elegendő, de háttérprogramok mellett érdemes zárni a felesleges appokat a jobb 1% low érdekében.";
+        }
+
+        const pill = document.getElementById("bottleneckPill");
+        const diagText = document.getElementById("bottleneckText");
+        const diff = cpu.score - gpu.score;
+
+        let bnLabel = "Kiegyensúlyozott";
+        let bnClass = "pill-green";
+        let bnMsg = "A " + cpu.name + " és a " + gpu.name + " aránya rendben van a " + res.toUpperCase() + " felbontáshoz.";
+
+        if (selectedRam === 8) {
+          bnLabel = "RAM szűk keresztmetszet (8 GB)";
+          bnClass = "pill-red";
+          bnMsg = ramWarning + " A beállításokat úgy lőttük be, hogy minimalizáljuk a memóriaterhelést.";
+        } else if (baseSim.vramShortage) {
+          bnLabel = "VRAM korlát (" + gpu.vram + " GB)";
+          bnClass = "pill-orange";
+          bnMsg = "A " + gpu.name + " " + gpu.vram + " GB VRAM-ja " + res.toUpperCase() + " felbontáson szűkös lehet magas textúrák mellett.";
+        } else if (diff >= 16 && res !== "4k") {
+          bnLabel = "GPU limit";
+          bnClass = "pill-orange";
+          bnMsg = "A " + cpu.name + " gyorsabb, mint a " + gpu.name + " " + res.toUpperCase() + " felbontáson — a videókártya fogja meghatározni a plafont.";
+        } else if (diff <= -16 && res === "1080p") {
+          bnLabel = "CPU limit (1080p)";
+          bnClass = "pill-orange";
+          bnMsg = "A " + gpu.name + " 1080p-ben bőven erős, de a " + cpu.name + " fogja az 1% low FPS-t." + (ramWarning ? " " + ramWarning : "");
+        } else if (ramWarning) {
+          bnLabel = "16 GB RAM tipp";
+          bnClass = "pill-green";
+          bnMsg = bnMsg + " " + ramWarning;
+        }
+
+        pill.textContent = bnLabel;
+        pill.className = "pill " + bnClass;
+        diagText.textContent = bnMsg;
+
+        const resBarGrid = document.getElementById("resCompareGrid");
+        resBarGrid.innerHTML = "";
+        [
+          { key: "1080p", label: "1080p (FHD)" },
+          { key: "1440p", label: "1440p (QHD)" },
+          { key: "4k", label: "4K (UHD)" }
+        ].forEach((item) => {
+          const s = simulateCombo(cpu, gpu, selectedRam, item.key, targetFps);
+          const card = document.createElement("div");
+          card.className = "res-mini-card" + (item.key === res ? " current" : "");
+          card.innerHTML =
+            '<div class="res-mini-top"><span>' + item.label + '</span><span>' + (item.key === res ? 'AKTÍV' : '') + '</span></div>' +
+            '<div class="res-mini-fps ' + getFpsColorClass(s.avg) + '">~' + s.avg + ' FPS</div>' +
+            '<div class="res-mini-sub">1% Low: ~' + s.low + ' FPS</div>';
+          resBarGrid.appendChild(card);
+        });
+
+        const nextCpu = findNextUpgrade(CPUS, cpuIdx, cpu.score);
+        const nextGpu = findNextUpgrade(GPUS, gpuIdx, gpu.score);
+        const upgradeGrid = document.getElementById("upgradeGrid");
+        upgradeGrid.innerHTML = "";
+
+        let cpuGainAvg = 0, cpuGainLow = 0, gpuGainAvg = 0, gpuGainLow = 0;
+        if (nextCpu) {
+          const simC = simulateCombo(nextCpu, gpu, selectedRam, res, targetFps);
+          cpuGainAvg = simC.avg - baseSim.avg;
+          cpuGainLow = simC.low - baseSim.low;
+        }
+        if (nextGpu) {
+          const simG = simulateCombo(cpu, nextGpu, selectedRam, res, targetFps);
+          gpuGainAvg = simG.avg - baseSim.avg;
+          gpuGainLow = simG.low - baseSim.low;
+        }
+
+        const cpuBestScore = cpuGainAvg + cpuGainLow * 1.2;
+        const gpuBestScore = gpuGainAvg + gpuGainLow * 1.2;
+        const bestPill = document.getElementById("bestUpgradePill");
+
+        if (!nextCpu && !nextGpu) bestPill.textContent = "Csúcskategóriás hardver";
+        else if (nextCpu && (!nextGpu || cpuBestScore >= gpuBestScore)) bestPill.textContent = "Ajánlott: CPU váltás";
+        else bestPill.textContent = "Ajánlott: GPU váltás";
+
+        const cpuCard = document.createElement("div");
+        cpuCard.className = "upgrade-card" + (nextCpu && (!nextGpu || cpuBestScore >= gpuBestScore) ? " best" : "");
+        cpuCard.innerHTML = nextCpu
+          ? '<div class="upgrade-title">CPU fejlesztés</div><div class="upgrade-target">→ ' + nextCpu.name + '</div><div class="upgrade-gain">+' + Math.max(0, cpuGainAvg) + ' átlag / +' + Math.max(0, cpuGainLow) + ' 1% Low FPS</div><div class="upgrade-note">Javítja a keretstabilitást és a CPU-limitált helyzeteket.</div>'
+          : '<div class="upgrade-title">CPU fejlesztés</div><div class="upgrade-target">Már a legmagasabb szinten</div><div class="upgrade-note">Nincs erősebb CPU a listában.</div>';
+        upgradeGrid.appendChild(cpuCard);
+
+        const gpuCard = document.createElement("div");
+        gpuCard.className = "upgrade-card" + (nextGpu && (!nextCpu || gpuBestScore > cpuBestScore) ? " best" : "");
+        gpuCard.innerHTML = nextGpu
+          ? '<div class="upgrade-title">GPU fejlesztés</div><div class="upgrade-target">→ ' + nextGpu.name + ' (' + nextGpu.vram + 'GB)</div><div class="upgrade-gain">+' + Math.max(0, gpuGainAvg) + ' átlag / +' + Math.max(0, gpuGainLow) + ' 1% Low FPS</div><div class="upgrade-note">Magasabb felbontáson és részletességnél hoz többet.</div>'
+          : '<div class="upgrade-title">GPU fejlesztés</div><div class="upgrade-target">Már a legmagasabb szinten</div><div class="upgrade-note">Nincs erősebb GPU a listában.</div>';
+        upgradeGrid.appendChild(gpuCard);
+
+        const resLabel = res === "1080p" ? "1920×1080" : res === "1440p" ? "2560×1440" : "3840×2160";
+        const rows = [
+          ["Felbontás / Megjelenítés", resLabel + " • Fullscreen / Borderless", "Stabil képkimenet és alacsony késleltetés."],
+          ["Felskálázás (Upscaling)", baseSim.upscaling, "Elsődleges cél a stabil " + targetFps + "+ FPS megtartása."],
+          ["Élsimítás (Anti-Aliasing)", baseSim.aaSetting, "Csökkenti a maszatolást és kíméli a GPU-t."],
+          ["Textúra minőség", baseSim.textures, "VRAM alapján (" + gpu.vram + " GB) beállítva."],
+          ["Mesh / Objektum részletesség", baseSim.mesh, "Mérsékli a CPU és GPU terhelését sűrű környezetben."],
+          ["Látótávolság (View Distance)", baseSim.viewDist, "Kiegyensúlyozza az ellenfél-észlelést és az FPS-t."],
+          ["Global Illumination", baseSim.gi, "Az egyik legnagyobb FPS-zabáló, kikapcsolva."],
+          ["Árnyékok (Shadows)", baseSim.shadows, "Jelentős FPS-nyereség és jobb láthatóság sötét sarkokban."],
+          ["Effektek & Részecskék", baseSim.effects + " / " + baseSim.particles, "Megóvja az 1% low FPS-t robbanások és füst közben."],
+          ["Motion Blur / Post-FX", baseSim.postFx, "Tisztább kép mozgás közben."]
+        ];
+
+        const tbody = document.getElementById("settingsBody");
+        tbody.innerHTML = "";
+        rows.forEach(([name, val, reason]) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = '<td><strong>' + name + '</strong></td><td class="setting-val">' + val + '</td><td class="setting-reason">' + reason + '</td>';
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById("copyBtn").onclick = () => {
+          const lines = [
+            "WARDOGS BUILDER (A PLGR csapatától)",
+            "CPU: " + cpu.name + " | GPU: " + gpu.name + " | RAM: " + selectedRam + " GB | Res: " + res.toUpperCase() + " | Cél: " + targetFps + " FPS",
+            "Becsült FPS: ~" + baseSim.avg + " átlag / ~" + baseSim.low + " 1% low"
+          ];
+          rows.forEach(([n, v]) => lines.push("- " + n + ": " + v));
+          navigator.clipboard.writeText(lines.join("\n")).then(() => {
+            const btn = document.getElementById("copyBtn");
+            btn.textContent = "Másolva!";
+            setTimeout(() => { btn.textContent = "Beállítások másolása"; }, 1500);
+          });
+        };
+      }
+
+      cpuSelect.addEventListener("change", calculate);
+      gpuSelect.addEventListener("change", calculate);
+      resSelect.addEventListener("change", calculate);
+      ramType.addEventListener("change", calculate);
+
       applyUrlHash();
       calculate();
-    });
+    })();
+  </script>
 
-    applyUrlHash();
-    calculate();
+  <!-- ==================== LOADOUT SCRIPT (ELSZIGETELVE) ==================== -->
+  <script>
+    (() => {
+      const GRIPS_10 = [
+        { name: "45° Angled Foregrip", reqClass: "wardog", reqLvl: 34, unlock: "15.000$", vRec: 5, hRec: -18, ads: -17, spread: -18, equip: 13, weight: 0.09, cost: 640 },
+        { name: "AFG Angled Foregrip", reqClass: "medic", reqLvl: 11, unlock: "10.000$", vRec: -6, hRec: -25, ads: -15, spread: -22, equip: 10, weight: 0.08, cost: 800 },
+        { name: "CQR Tactical Front Rail Grip", reqClass: "assault", reqLvl: 13, unlock: "10.000$", vRec: -30, hRec: -3, ads: 15, spread: -9, equip: 9, weight: 0.15, cost: 950 },
+        { name: "Hybrid Grip Pod", reqClass: "support", reqLvl: 50, unlock: "50.000$", vRec: -12, hRec: -10, ads: 10, spread: -6, equip: -2, weight: 0.26, cost: 1500 },
+        { name: "Mini Angled Foregrip", reqClass: "wardog", reqLvl: 36, unlock: "12.500$", vRec: -5, hRec: -23, ads: -14, spread: -20, equip: 10, weight: 0.08, cost: 680 },
+        { name: "RK6 Tactical Foregrip", reqClass: "wardog", reqLvl: 17, unlock: "7500$", vRec: -15, hRec: -8, ads: 10, spread: -15, equip: null, weight: 1.05, cost: 380 },
+        { name: "Rubberized Ergonomic Foregrip", reqClass: "assault", reqLvl: 12, unlock: "7500$", vRec: -18, hRec: -7, ads: 2, spread: -16, equip: -2, weight: 0.11, cost: 540 },
+        { name: "RVG Vertical Foregrip", reqClass: "assault", reqLvl: 38, unlock: "25.000$", vRec: -25, hRec: -13, ads: -10, spread: -19, equip: 7, weight: 0.12, cost: 720 },
+        { name: "Shift Foregrip", reqClass: "assault", reqLvl: 46, unlock: "30.000$", vRec: -8, hRec: -29, ads: -13, spread: -24, equip: 15, weight: 0.12, cost: 840 },
+        { name: "TDG Vertical Foregrip", reqClass: "wardog", reqLvl: 60, unlock: "25.000$", vRec: -30, hRec: -15, ads: 10, spread: -17, equip: -8, weight: 0.13, cost: 820 }
+      ];
+
+      const GRIPS_9 = GRIPS_10.filter(g => g.name !== "CQR Tactical Front Rail Grip");
+
+      const OPTICS_M4 = [
+        { name: "2.5x Combat Optic", reqClass: "assault", reqLvl: 17, unlock: "10.000$", ads: 5, weight: 0.4, cost: 690, zoom: 2.5 },
+        { name: "3x Tactical Prism Scope", reqClass: "assault", reqLvl: 33, unlock: "15.000$", ads: 10, weight: 0.43, cost: 740, zoom: 3.0 },
+        { name: "4x Combat Prism Scope with Reflex", reqClass: "support", reqLvl: 22, unlock: "35.000$", ads: 5, weight: 0.42, cost: 880, zoom: 4.0 },
+        { name: "Compact P-1 Red Dot", reqClass: "wardog", reqLvl: 21, unlock: "12.500$", ads: 0, weight: 0.13, cost: 480, zoom: 1.0 },
+        { name: "Compact T-2 Red Dot", reqClass: "wardog", reqLvl: 18, unlock: "5000$", ads: -10, weight: 0.13, cost: 340, zoom: 1.0 },
+        { name: "CQ-2x Prism Combat Scope", reqClass: "assault", reqLvl: 12, unlock: "15.000$", ads: 5, weight: 0.31, cost: 640, zoom: 2.0 },
+        { name: "Four Reticle Reflex", reqClass: "assault", reqLvl: 22, unlock: "10.000$", ads: -15, weight: 0.12, cost: 580, zoom: 1.0 },
+        { name: "Holographic Sight", reqClass: "medic", reqLvl: 7, unlock: "20.000$", ads: -10, weight: 0.25, cost: 620, zoom: 1.0 },
+        { name: "Kobra Reflex", reqClass: "wardog", reqLvl: 4, unlock: "7500$", ads: -15, weight: 0.41, cost: 520, zoom: 1.0 },
+        { name: "OKP 7 Reflex", reqClass: "assault", reqLvl: 26, unlock: "30.000$", ads: -15, weight: 0.48, cost: 840, zoom: 1.0 },
+        { name: "Spectr 4x", reqClass: "assault", reqLvl: 43, unlock: "15.000$", ads: 10, weight: 0.66, cost: 800, zoom: 4.0 },
+        { name: "Spitfire 3X", reqClass: "wardog", reqLvl: 31, unlock: "25.000$", ads: 10, weight: 0.26, cost: 790, zoom: 3.0 },
+        { name: "Tricon 1.5x Compact Prism Scope", reqClass: "wardog", reqLvl: 26, unlock: "10.000$", ads: -3, weight: 0.2, cost: 650, zoom: 1.5 },
+        { name: "Vektor Frenix-X Micro Reflex Sight", reqClass: "medic", reqLvl: 19, unlock: "15.000$", ads: -13, weight: 0.03, cost: 820, zoom: 1.0 }
+      ];
+
+      const MUZZLES_AR_556 = [
+        { name: "3 Prong Flash Hider", reqClass: "assault", reqLvl: 7, unlock: "7500$", vRec: 0, hRec: 0, ads: -2, spread: -1, weight: 0.09, cost: 820 },
+        { name: "3-Chamber Brake", reqClass: "assault", reqLvl: 45, unlock: "45.000$", vRec: -20, hRec: -2, ads: 6, spread: -4, weight: 0.12, cost: 1000 },
+        { name: "AR Multi-Caliber Suppressor", reqClass: "assault", reqLvl: 29, unlock: "22.500$", vRec: -12, hRec: -7, ads: 10, spread: -10, weight: 0.72, cost: 1200 },
+        { name: "Ballista Brake", reqClass: "medic", reqLvl: 12, unlock: "15.000$", vRec: 2, hRec: -20, ads: 4, spread: -5, weight: 0.09, cost: 380 },
+        { name: "Hexagon Brake", reqClass: "assault", reqLvl: 7, unlock: "12.500$", vRec: -1, hRec: -22, ads: 5, spread: -4, weight: 0.15, cost: 350 },
+        { name: "RC-556 Suppressor", reqClass: "assault", reqLvl: 24, unlock: "30.000$", vRec: -12, hRec: -8, ads: 12, spread: -12, weight: 0.5, cost: 1310 },
+        { name: "TopComp Brake", reqClass: "assault", reqLvl: 21, unlock: "20.000$", vRec: -18, hRec: -2, ads: 5, spread: -4, weight: 0.1, cost: 770 }
+      ];
+
+      const MAGAZINES_BY_WEAPON = {
+        "M4": [
+          { name: "STANAG 30 RND Magazine", reqClass: "assault", reqLvl: 3, unlock: "0$", capacity: 30, vRec: null, hRec: null, ads: null, equip: -2, weight: 0.53, cost: 55 },
+          { name: "STANAG 60 RND Magazine", reqClass: "assault", reqLvl: 30, unlock: "25.000$", capacity: 60, vRec: 19, hRec: 21, ads: 19, equip: -7, weight: 1.01, cost: 180 }
+        ],
+        "AK-74": [
+          { name: "AK-74 30 RND Magazine", reqClass: "assault", reqLvl: 0, unlock: "0$", capacity: 30, vRec: 0, hRec: 0, ads: 0, equip: 0, weight: 0.52, cost: 60 },
+          { name: "AK-74 60 RND Magazine", reqClass: "assault", reqLvl: 25, unlock: "25.000$", capacity: 60, vRec: 18, hRec: 20, ads: 18, equip: -6, weight: 0.98, cost: 180 }
+        ],
+        "GALIL": [
+          { name: "Galil 30 RND Magazine", reqClass: "assault", reqLvl: 10, unlock: "10.000$", capacity: 30, vRec: 0, hRec: 0, ads: 0, equip: 0, weight: 0.55, cost: 90 },
+          { name: "Galil 50 RND Magazine", reqClass: "assault", reqLvl: 16, unlock: "20.000$", capacity: 50, vRec: 14, hRec: 15, ads: 14, equip: -5, weight: 0.92, cost: 170 }
+        ],
+        "TCX-SPR": [
+          { name: "TCX-SPR 28 RND Magazine", reqClass: "recon", reqLvl: 0, unlock: "0$", capacity: 28, vRec: 0, hRec: 0, ads: 0, equip: 0, weight: 0.6, cost: 110 }
+        ],
+        "FAL": [
+          { name: "FAL 10 RND Magazine", reqClass: "assault", reqLvl: 20, unlock: "10.000$", capacity: 10, vRec: -8, hRec: -6, ads: -8, equip: 4, weight: 0.32, cost: 80 },
+          { name: "FAL 20 RND Magazine", reqClass: "assault", reqLvl: 35, unlock: "20.000$", capacity: 20, vRec: 0, hRec: 0, ads: 0, equip: 0, weight: 0.54, cost: 120 },
+          { name: "FAL 30 RND Magazine", reqClass: "assault", reqLvl: 50, unlock: "35.000$", capacity: 30, vRec: 12, hRec: 14, ads: 12, equip: -4, weight: 0.78, cost: 190 }
+        ],
+        "PP-19 Bizor": [
+          { name: "Bizor 53 RND Helical Magazine", reqClass: "medic", reqLvl: 0, unlock: "0$", capacity: 53, vRec: 0, hRec: 0, ads: 0, equip: 0, weight: 0.75, cost: 140 }
+        ],
+        "MP5": [
+          { name: "MP5 20 RND Magazine", reqClass: "medic", reqLvl: 4, unlock: "0$", capacity: 20, vRec: -13, hRec: -12, ads: -13, equip: 10, weight: 0.35, cost: 70 },
+          { name: "MP5 30 RND Magazine", reqClass: "medic", reqLvl: 8, unlock: "10.000$", capacity: 30, vRec: null, hRec: null, ads: null, equip: null, weight: 0.51, cost: 100 },
+          { name: "MP5 50 RND Drum Magazine", reqClass: "medic", reqLvl: 29, unlock: "50.000$", capacity: 50, vRec: 20, hRec: 18, ads: 20, equip: -7, weight: 1.49, cost: 230 }
+        ],
+        "AMP-9": [
+          { name: "AMP-9 15 RND Magazine", reqClass: "medic", reqLvl: 20, unlock: "10.000$", capacity: 15, vRec: -8, hRec: -6, ads: -8, equip: 4, weight: 0.28, cost: 70 },
+          { name: "AMP-9 20 RND Magazine", reqClass: "medic", reqLvl: 25, unlock: "15.000$", capacity: 20, vRec: -4, hRec: -3, ads: -4, equip: 2, weight: 0.36, cost: 95 },
+          { name: "AMP-9 30 RND Magazine", reqClass: "medic", reqLvl: 30, unlock: "25.000$", capacity: 30, vRec: 6, hRec: 8, ads: 6, equip: -2, weight: 0.52, cost: 135 },
+          { name: "AMP-9 50 RND Drum Magazine", reqClass: "medic", reqLvl: 44, unlock: "45.000$", capacity: 50, vRec: 18, hRec: 18, ads: 18, equip: -6, weight: 1.2, cost: 220 }
+        ],
+        "SUPER-45": [
+          { name: "SUPER-45 13 RND Magazine", reqClass: "medic", reqLvl: 35, unlock: "15.000$", capacity: 13, vRec: -10, hRec: -8, ads: -10, equip: 5, weight: 0.26, cost: 75 },
+          { name: "SUPER-45 30 RND Stick Magazine", reqClass: "medic", reqLvl: 42, unlock: "30.000$", capacity: 30, vRec: 8, hRec: 10, ads: 8, equip: -3, weight: 0.54, cost: 140 },
+          { name: "SUPER-45 50 RND Drum Magazine", reqClass: "medic", reqLvl: 50, unlock: "50.000$", capacity: 50, vRec: 18, hRec: 20, ads: 18, equip: -6, weight: 1.25, cost: 230 }
+        ]
+      };
+
+      const WEAPONS = [
+        {
+          id: "M4", name: "M4", type: "Assault Rifle",
+          base: { vRec: 37.48, hRec: 8.66, ads: 0.49, spread: 0.84, weight: 3.45, cost: 2855 },
+          muzzle: MUZZLES_AR_556, grip: GRIPS_10, optic: OPTICS_M4,
+          magazine: MAGAZINES_BY_WEAPON["M4"]
+        },
+        {
+          id: "AK-74", name: "AK-74", type: "Assault Rifle",
+          base: { vRec: 40.78, hRec: 6.54, ads: 0.45, spread: 0.82, weight: 3.55, cost: 835 },
+          muzzle: [
+            { name: "Ballista Brake", reqClass: "medic", reqLvl: 12, unlock: "15.000$", vRec: 2, hRec: -20, ads: 4, spread: -5, weight: 0.09, cost: 380 },
+            { name: "Birdcage Flash Hider", reqClass: "assault", reqLvl: 2, unlock: "5000$", vRec: 0, hRec: 0, ads: -2, spread: -1, weight: 0.09, cost: 600 },
+            { name: "CQB 74 Brake", reqClass: "assault", reqLvl: 17, unlock: "15.000$", vRec: -20, hRec: -3, ads: 4, spread: -4, weight: 0.22, cost: 680 },
+            { name: "PBS-4 Suppressor", reqClass: "assault", reqLvl: 19, unlock: "25.000$", vRec: -14, hRec: -8, ads: 12, spread: -12, weight: 0.8, cost: 1260 },
+            { name: "TGP-A Suppressor 5.45", reqClass: "assault", reqLvl: 27, unlock: "17.500$", vRec: -10, hRec: -6, ads: 10, spread: -9, weight: 0.7, cost: 1160 }
+          ],
+          grip: GRIPS_10, optic: OPTICS_M4, magazine: MAGAZINES_BY_WEAPON["AK-74"]
+        },
+        {
+          id: "GALIL", name: "GALIL", type: "Assault Rifle",
+          base: { vRec: 39.06, hRec: 6.27, ads: 0.49, spread: 0.73, weight: 4.66, cost: 2060 },
+          muzzle: MUZZLES_AR_556, grip: GRIPS_10, optic: OPTICS_M4, magazine: MAGAZINES_BY_WEAPON["GALIL"]
+        },
+        {
+          id: "TCX-SPR", name: "TCX-SPR", type: "Battle Rifle / DMR",
+          base: { vRec: 57.5, hRec: 11.01, ads: 0.48, spread: 0.58, weight: 4.34, cost: 3250 },
+          muzzle: [
+            { name: "Clutch Lok Muzzle Brake", reqClass: "assault", reqLvl: 22, unlock: "37.500$", vRec: -10, hRec: 5, ads: 2, spread: -10, weight: 0.09, cost: 1100 },
+            { name: "Constrictor Brake", reqClass: "recon", reqLvl: 33, unlock: "20.000$", vRec: 1, hRec: -17, ads: 3, spread: -3, weight: 0.14, cost: 760 },
+            { name: "Cross Rifle Muzzle Brake", reqClass: "assault", reqLvl: 31, unlock: "35.000$", vRec: -8, hRec: -6, ads: 8, spread: -10, weight: 0.05, cost: 780 },
+            { name: "Deadeye Flash Hider", reqClass: "recon", reqLvl: 8, unlock: "12.500$", vRec: 0, hRec: 0, ads: 0, spread: 0, weight: 0.12, cost: 400 },
+            { name: "SRD762TI-QD Suppressor", reqClass: "assault", reqLvl: 42, unlock: "40.000$", vRec: -7, hRec: -6, ads: 10, spread: -10, weight: 0.38, cost: 1350 },
+            { name: "Three Port Brake", reqClass: "recon", reqLvl: 49, unlock: "25.000$", vRec: -22, hRec: -4, ads: 6, spread: -4, weight: 0.12, cost: 1040 }
+          ],
+          grip: GRIPS_9, optic: OPTICS_M4, magazine: MAGAZINES_BY_WEAPON["TCX-SPR"]
+        },
+        {
+          id: "FAL", name: "FAL", type: "Battle Rifle",
+          base: { vRec: 58.14, hRec: 14.94, ads: 0.5, spread: 0.58, weight: 5.01, cost: 6150 },
+          muzzle: [
+            { name: "AR Multi-Caliber Suppressor", reqClass: "assault", reqLvl: 29, unlock: "22.500$", vRec: -12, hRec: -7, ads: 10, spread: -10, weight: 0.72, cost: 1200 },
+            { name: "Constrictor Brake", reqClass: "recon", reqLvl: 33, unlock: "20.000$", vRec: 1, hRec: -17, ads: 3, spread: -3, weight: 0.14, cost: 760 },
+            { name: "Deadeye Flash Hider", reqClass: "recon", reqLvl: 8, unlock: "12.500$", vRec: 0, hRec: 0, ads: 0, spread: 0, weight: 0.12, cost: 400 },
+            { name: "Three Port Brake", reqClass: "recon", reqLvl: 49, unlock: "25.000$", vRec: -22, hRec: -4, ads: 6, spread: -4, weight: 0.12, cost: 1040 }
+          ],
+          grip: GRIPS_10, optic: OPTICS_M4, magazine: MAGAZINES_BY_WEAPON["FAL"]
+        },
+        {
+          id: "PP-19 Bizor", name: "PP-19 Bizor", type: "SMG",
+          base: { vRec: 43.77, hRec: 14.01, ads: 0.28, spread: 1.3, weight: 3.34, cost: 1200 },
+          muzzle: [
+            { name: "Ballista Brake", reqClass: "medic", reqLvl: 12, unlock: "15.000$", vRec: 2, hRec: -20, ads: 4, spread: -5, weight: 0.09, cost: 380 },
+            { name: "Dual Port Brake", reqClass: "medic", reqLvl: 28, unlock: "22.500$", vRec: -18, hRec: -4, ads: 5, spread: -5, weight: 0.1, cost: 720 },
+            { name: "Eclipse Flash Hider", reqClass: "medic", reqLvl: 1, unlock: "7500$", vRec: 0, hRec: 0, ads: -2, spread: -1, weight: 0.12, cost: 580 },
+            { name: "SG Multi-Caliber Suppressor", reqClass: "medic", reqLvl: 46, unlock: "50.000$", vRec: -10, hRec: -6, ads: 8, spread: -9, weight: 0.6, cost: 1090 }
+          ],
+          grip: [], optic: OPTICS_M4, magazine: MAGAZINES_BY_WEAPON["PP-19 Bizor"]
+        },
+        {
+          id: "MP5", name: "MP5", type: "SMG",
+          base: { vRec: 30.11, hRec: 42.6, ads: 0.28, spread: 1.16, weight: 3.05, cost: 1900 },
+          muzzle: [
+            { name: "Dual Port Brake", reqClass: "medic", reqLvl: 28, unlock: "22.500$", vRec: -18, hRec: -4, ads: 5, spread: -5, weight: 0.1, cost: 720 },
+            { name: "SG Multi-Caliber Suppressor", reqClass: "medic", reqLvl: 46, unlock: "50.000$", vRec: -10, hRec: -6, ads: 8, spread: -9, weight: 0.6, cost: 1090 },
+            { name: "QD-5 Suppressor", reqClass: "medic", reqLvl: 13, unlock: "12.500$", vRec: -6, hRec: -5, ads: 8, spread: -10, weight: 0.38, cost: 1130 },
+            { name: "Eclipse Flash Hider", reqClass: "medic", reqLvl: 1, unlock: "7500$", vRec: 0, hRec: 0, ads: -2, spread: -1, weight: 0.12, cost: 580 },
+            { name: "Ballista Brake", reqClass: "medic", reqLvl: 12, unlock: "15.000$", vRec: 2, hRec: -20, ads: 4, spread: -5, weight: 0.09, cost: 380 }
+          ],
+          grip: GRIPS_9, optic: OPTICS_M4,
+          magazine: MAGAZINES_BY_WEAPON["MP5"]
+        },
+        {
+          id: "AMP-9", name: "AMP-9", type: "SMG",
+          base: { vRec: 28.91, hRec: 15.61, ads: 0.25, spread: 2.1, weight: 1.7, cost: 1445 },
+          muzzle: [
+            { name: "Dual Port Brake", reqClass: "medic", reqLvl: 28, unlock: "22.500$", vRec: -18, hRec: -4, ads: 5, spread: -5, weight: 0.1, cost: 720 },
+            { name: "SG Multi-Caliber Suppressor", reqClass: "medic", reqLvl: 46, unlock: "50.000$", vRec: -10, hRec: -6, ads: 8, spread: -9, weight: 0.6, cost: 1090 },
+            { name: "AMP-9 9x19 Suppressor", reqClass: "medic", reqLvl: 27, unlock: "25.000$", vRec: -6, hRec: -5, ads: 8, spread: -8, weight: 0.4, cost: 1110 },
+            { name: "AMP-9 Tactical Flash Hider", reqClass: "medic", reqLvl: 26, unlock: "45.000$", vRec: 0, hRec: 0, ads: -2, spread: -1, weight: 0.1, cost: 550 },
+            { name: "Eclipse Flash Hider", reqClass: "medic", reqLvl: 1, unlock: "7500$", vRec: 0, hRec: 0, ads: -2, spread: -1, weight: 0.12, cost: 580 },
+            { name: "Ballista Brake", reqClass: "medic", reqLvl: 12, unlock: "15.000$", vRec: 2, hRec: -20, ads: 4, spread: -5, weight: 0.09, cost: 380 }
+          ],
+          grip: GRIPS_9, optic: OPTICS_M4, magazine: MAGAZINES_BY_WEAPON["AMP-9"]
+        },
+        {
+          id: "SUPER-45", name: "SUPER-45", type: "SMG",
+          base: { vRec: 2, hRec: 7.65, ads: 0.21, spread: 2, weight: 3.23, cost: 5630 },
+          muzzle: [
+            { name: "Ghost LITE Muzzle Brake", reqClass: "medic", reqLvl: 40, unlock: "30.000$", vRec: -22, hRec: -12, ads: 4, spread: -2, weight: 0.12, cost: 970 },
+            { name: "SG Multi-Caliber Suppressor", reqClass: "medic", reqLvl: 46, unlock: "50.000$", vRec: -10, hRec: -6, ads: 8, spread: -9, weight: 0.6, cost: 1090 },
+            { name: "Super-45 Flash Hider", reqClass: "medic", reqLvl: 37, unlock: "40.000$", vRec: 0, hRec: 0, ads: -2, spread: -1, weight: 0.06, cost: 860 }
+          ],
+          grip: GRIPS_9, optic: OPTICS_M4, magazine: MAGAZINES_BY_WEAPON["SUPER-45"]
+        }
+      ];
+
+      const CLASS_LABELS = { wardog: "WARDOG", assault: "ASSAULT", medic: "MEDIC", support: "SUPPORT", recon: "RECON" };
+
+      const weaponSelect = document.getElementById("weaponSelect");
+      const lvlWardog = document.getElementById("lvlWardog");
+      const lvlAssault = document.getElementById("lvlAssault");
+      const lvlMedic = document.getElementById("lvlMedic");
+      const lvlSupport = document.getElementById("lvlSupport");
+      const lvlRecon = document.getElementById("lvlRecon");
+      const opticPref = document.getElementById("opticPref");
+      const catTabs = document.querySelectorAll("#catTabs .cat-tab");
+
+      let activeCat = "muzzle";
+
+      WEAPONS.forEach(w => {
+        const opt = document.createElement("option");
+        opt.value = w.id;
+        opt.textContent = w.name + " (" + w.type + ")";
+        weaponSelect.appendChild(opt);
+      });
+
+      function getLevels() {
+        return {
+          wardog: Math.max(0, Number(lvlWardog.value) || 0),
+          assault: Math.max(0, Number(lvlAssault.value) || 0),
+          medic: Math.max(0, Number(lvlMedic.value) || 0),
+          support: Math.max(0, Number(lvlSupport.value) || 0),
+          recon: Math.max(0, Number(lvlRecon.value) || 0)
+        };
+      }
+
+      const isUnlocked = (att, lvls) => (lvls[att.reqClass] || 0) >= att.reqLvl;
+      const isSuppressor = att => /suppressor/i.test(att.name);
+
+      function pickBestMuzzle(list, lvls) {
+        const avail = list.filter(a => isUnlocked(a, lvls));
+        if (!avail.length) return null;
+        const suppressors = avail.filter(isSuppressor);
+        const pool = suppressors.length ? suppressors : avail;
+        pool.sort((a, b) => {
+          const av = a.vRec ?? 0, bv = b.vRec ?? 0;
+          if (av !== bv) return av - bv;
+          const ah = a.hRec ?? 0, bh = b.hRec ?? 0;
+          if (ah !== bh) return ah - bh;
+          return (a.ads ?? 0) - (b.ads ?? 0);
+        });
+        return pool[0];
+      }
+
+      function pickBestGrip(list, lvls) {
+        const avail = list.filter(a => isUnlocked(a, lvls));
+        if (!avail.length) return null;
+        avail.sort((a, b) => {
+          const av = a.vRec ?? 0, bv = b.vRec ?? 0;
+          if (av !== bv) return av - bv;
+          const ah = a.hRec ?? 0, bh = b.hRec ?? 0;
+          if (ah !== bh) return ah - bh;
+          return (a.ads ?? 0) - (b.ads ?? 0);
+        });
+        return avail[0];
+      }
+
+      const SMALL_SIGHT_RE = /(reflex|red dot|holo|holographic|micro|kobra|okp|vektor|frenix)/i;
+
+      function isEligibleOptic(att) {
+        if (!att) return false;
+        if (typeof att.zoom === "number" && att.zoom < 1.5) return false;
+        if (SMALL_SIGHT_RE.test(att.name)) return false;
+        return true;
+      }
+
+      function pickBestOptic(list, lvls) {
+        const poolSource = (list && list.length) ? list : OPTICS_M4;
+        const eligible = poolSource.filter(isEligibleOptic);
+        const avail = eligible.filter(a => isUnlocked(a, lvls));
+        if (!avail.length) return null;
+        if (opticPref.value === "ads") {
+          avail.sort((a, b) => ((a.ads ?? 0) !== (b.ads ?? 0) ? (a.ads ?? 0) - (b.ads ?? 0) : (a.zoom || 1.5) - (b.zoom || 1.5)));
+        } else {
+          avail.sort((a, b) => ((b.zoom || 1.5) !== (a.zoom || 1.5) ? (b.zoom || 1.5) - (a.zoom || 1.5) : (a.ads ?? 0) - (b.ads ?? 0)));
+        }
+        return avail[0];
+      }
+
+      function getMagCapacity(att) {
+        if (!att) return 0;
+        if (typeof att.capacity === "number") return att.capacity;
+        const m = att.name.match(/(\d+)\s*RND/i);
+        return m ? Number(m[1]) : 0;
+      }
+
+      function pickBestMag(list, lvls) {
+        const filtered = (list || []).filter(a => !/STANAG\s*20\s*RND/i.test(a.name));
+        const avail = filtered.filter(a => isUnlocked(a, lvls));
+        if (!avail.length) return null;
+        avail.sort((a, b) => {
+          const capDiff = getMagCapacity(b) - getMagCapacity(a);
+          if (capDiff !== 0) return capDiff;
+          return (a.vRec ?? 0) - (b.vRec ?? 0);
+        });
+        return avail[0];
+      }
+
+      const fmtPct = v => (v === null || v === undefined ? "NOT VERIFIED" : v === 0 ? "0%" : (v > 0 ? "+" : "") + v + "%");
+      const badgeClass = (v, lowerIsBetter = true) => (v === null || v === undefined || v === 0 ? "" : (lowerIsBetter ? v < 0 : v > 0) ? "stat-good" : "stat-bad");
+
+      function render(updateHash = true) {
+        const weapon = WEAPONS.find(w => w.id === weaponSelect.value) || WEAPONS[0];
+        const lvls = getLevels();
+
+        document.getElementById("weaponType").textContent = weapon.type;
+        document.getElementById("weaponCost").textContent = "Alap ár: " + weapon.base.cost + "$";
+
+        const bestMuzzle = pickBestMuzzle(weapon.muzzle, lvls);
+        const bestGrip = pickBestGrip(weapon.grip, lvls);
+        const bestOptic = pickBestOptic(weapon.optic, lvls);
+        const bestMag = pickBestMag(weapon.magazine, lvls);
+
+        const chosen = [bestMuzzle, bestGrip, bestOptic, bestMag].filter(Boolean);
+        const sum = key => chosen.reduce((acc, a) => acc + (typeof a[key] === "number" ? a[key] : 0), 0);
+
+        const finalV = weapon.base.vRec * (1 + sum("vRec") / 100);
+        const finalH = weapon.base.hRec * (1 + sum("hRec") / 100);
+        const finalAds = weapon.base.ads * (1 + sum("ads") / 100);
+        const totalWeight = weapon.base.weight + sum("weight");
+        const totalCost = weapon.base.cost + sum("cost");
+
+        const vPct = sum("vRec"), hPct = sum("hRec"), aPct = sum("ads");
+
+        document.getElementById("kpiVRec").textContent = finalV.toFixed(2);
+        document.getElementById("kpiVRec").className = "kpi-value " + (vPct < 0 ? "val-green" : vPct > 0 ? "val-red" : "");
+        document.getElementById("kpiVRecSub").textContent = "Alap: " + weapon.base.vRec + " (" + fmtPct(vPct) + ")";
+
+        document.getElementById("kpiHRec").textContent = finalH.toFixed(2);
+        document.getElementById("kpiHRec").className = "kpi-value " + (hPct < 0 ? "val-green" : hPct > 0 ? "val-red" : "");
+        document.getElementById("kpiHRecSub").textContent = "Alap: " + weapon.base.hRec + " (" + fmtPct(hPct) + ")";
+
+        document.getElementById("kpiAds").textContent = finalAds.toFixed(2) + " s";
+        document.getElementById("kpiAds").className = "kpi-value " + (aPct < 0 ? "val-green" : aPct > 0 ? "val-orange" : "");
+        document.getElementById("kpiWeightSub").textContent = "Súly: " + totalWeight.toFixed(2) + " kg • Összár: " + totalCost + "$";
+
+        const noteEl = document.getElementById("logicNote");
+        if (bestMuzzle && isSuppressor(bestMuzzle)) {
+          noteEl.innerHTML = "A <strong>" + weapon.name + "</strong> fegyverre a suppressor-prioritás miatt a(z) <strong>" + bestMuzzle.name + "</strong> került fel (még akkor is, ha van jobb vertical recoilú brake/compensator). A gripnél és a többi elérhető slotnál a legjobb <strong>vertical recoil control</strong> döntött.";
+        } else if (bestMuzzle) {
+          noteEl.innerHTML = "A jelenlegi szintjeiddel még nincs feloldott Suppressor a(z) <strong>" + weapon.name + "</strong> fegyverre, ezért ideiglenesen a legjobb vertical recoilú muzzle került fel: <strong>" + bestMuzzle.name + "</strong>.";
+        } else {
+          noteEl.innerHTML = "A jelenlegi szintjeiddel még egyetlen kiegészítő sem elérhető ehhez a kategóriához.";
+        }
+
+        const grid = document.getElementById("recommendedGrid");
+        grid.innerHTML = "";
+        [
+          { label: "Muzzle (Suppressor prioritás)", item: bestMuzzle, list: weapon.muzzle },
+          { label: "Grip (Vertical Recoil prioritás)", item: bestGrip, list: weapon.grip },
+          { label: "Optic (min. 1.5x)", item: bestOptic, list: (weapon.optic && weapon.optic.length) ? weapon.optic : OPTICS_M4 },
+          { label: "Magazine (Max kapacitás)", item: bestMag, list: weapon.magazine }
+        ].forEach(s => {
+          const card = document.createElement("div");
+          card.className = "slot-card" + (s.item ? " recommended" : "");
+          if (s.item) {
+            const stats = [];
+            if (s.item.vRec !== undefined && s.item.vRec !== null) stats.push('<span class="stat-badge ' + badgeClass(s.item.vRec) + '">V. Rec: ' + fmtPct(s.item.vRec) + '</span>');
+            if (s.item.hRec !== undefined && s.item.hRec !== null) stats.push('<span class="stat-badge ' + badgeClass(s.item.hRec) + '">H. Rec: ' + fmtPct(s.item.hRec) + '</span>');
+            if (s.item.ads !== undefined && s.item.ads !== null) stats.push('<span class="stat-badge ' + badgeClass(s.item.ads) + '">ADS: ' + fmtPct(s.item.ads) + '</span>');
+            if (s.item.spread !== undefined && s.item.spread !== null) stats.push('<span class="stat-badge ' + badgeClass(s.item.spread) + '">Spread: ' + fmtPct(s.item.spread) + '</span>');
+            card.innerHTML =
+              '<div class="slot-top"><span class="slot-cat">' + s.label + '</span><span class="pill pill-green">AJÁNLOTT</span></div>' +
+              '<div class="slot-name">' + s.item.name + '</div>' +
+              '<div class="slot-req">' + CLASS_LABELS[s.item.reqClass] + ' Lv. ' + s.item.reqLvl + ' • Unlock: ' + s.item.unlock + ' • Ár: ' + s.item.cost + '$ • Súly: ' + s.item.weight + ' kg</div>' +
+              '<div class="slot-stats">' + stats.join("") + '</div>';
+          } else {
+            card.innerHTML =
+              '<div class="slot-top"><span class="slot-cat">' + s.label + '</span><span class="pill pill-orange">NINCS</span></div>' +
+              '<div class="slot-name" style="color:var(--text-dim)">—</div>' +
+              '<div class="slot-req">' + (s.list.length ? "Nincs feloldva a jelenlegi szinteden" : "Nincs adat ehhez a fegyverhez") + '</div>';
+          }
+          grid.appendChild(card);
+        });
+
+        const activeList = weapon[activeCat] || [];
+        const activeBest = activeCat === "muzzle" ? bestMuzzle : activeCat === "grip" ? bestGrip : activeCat === "optic" ? bestOptic : bestMag;
+        const tbody = document.getElementById("attTableBody");
+        tbody.innerHTML = "";
+
+        if (!activeList.length) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = '<td colspan="9" style="color:var(--text-dim)">Ehhez a fegyverhez még nem lett feltöltve ' + activeCat.toUpperCase() + ' adat.</td>';
+          tbody.appendChild(tr);
+        } else {
+          const tableList = activeCat === "optic" ? activeList.filter(isEligibleOptic) : activeList;
+          tableList.forEach(a => {
+            const ok = isUnlocked(a, lvls);
+            const isBest = activeBest && activeBest.name === a.name;
+            const tr = document.createElement("tr");
+            if (isBest) tr.className = "active-row";
+            else if (!ok) tr.className = "locked-row";
+            const statusHtml = isBest
+              ? '<span class="pill pill-green">AJÁNLOTT</span>'
+              : ok
+                ? '<span class="pill pill-orange">Elérhető</span>'
+                : '<span class="pill pill-red">Zárolva</span>';
+            tr.innerHTML =
+              '<td><strong>' + a.name + '</strong></td>' +
+              '<td>' + CLASS_LABELS[a.reqClass] + ' Lv. ' + a.reqLvl + '</td>' +
+              '<td>' + (a.vRec === undefined ? "—" : fmtPct(a.vRec)) + '</td>' +
+              '<td>' + (a.hRec === undefined ? "—" : fmtPct(a.hRec)) + '</td>' +
+              '<td>' + (a.ads === undefined ? "—" : fmtPct(a.ads)) + '</td>' +
+              '<td>' + (a.spread === undefined ? "—" : fmtPct(a.spread)) + '</td>' +
+              '<td>' + a.weight + ' kg</td>' +
+              '<td>' + a.cost + '$</td>' +
+              '<td>' + statusHtml + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+
+        document.getElementById("copyLoadoutBtn").onclick = () => {
+          const lines = [
+            "WARDOGS BUILDER — LOADOUT (" + weapon.name + ")",
+            "Szintek: WARDOG " + lvls.wardog + " | ASSAULT " + lvls.assault + " | MEDIC " + lvls.medic + " | SUPPORT " + lvls.support + " | RECON " + lvls.recon,
+            "Muzzle: " + (bestMuzzle ? bestMuzzle.name : "—"),
+            "Grip: " + (bestGrip ? bestGrip.name : "—"),
+            "Optic: " + (bestOptic ? bestOptic.name : "—"),
+            "Magazine: " + (bestMag ? bestMag.name : "—"),
+            "Eredő V. Recoil: " + finalV.toFixed(2) + " (" + fmtPct(vPct) + ") | H. Recoil: " + finalH.toFixed(2) + " (" + fmtPct(hPct) + ") | ADS: " + finalAds.toFixed(2) + " s"
+          ];
+          navigator.clipboard.writeText(lines.join("\n")).then(() => {
+            const btn = document.getElementById("copyLoadoutBtn");
+            btn.textContent = "Másolva!";
+            setTimeout(() => { btn.textContent = "Loadout másolása"; }, 1500);
+          });
+        };
+
+        if (updateHash && currentTab === "loadout") {
+          const params = new URLSearchParams({
+            tab: "loadout",
+            w: weapon.id,
+            wd: lvls.wardog,
+            as: lvls.assault,
+            md: lvls.medic,
+            sp: lvls.support,
+            rc: lvls.recon,
+            op: opticPref.value
+          });
+          history.replaceState(null, "", "#" + params.toString());
+        }
+      }
+      window.renderLoadout = render;
+
+      function applyHash() {
+        const raw = window.location.hash.replace(/^#/, "");
+        if (!raw) return;
+        const p = new URLSearchParams(raw);
+        if (p.get("w") && WEAPONS.some(w => w.id === p.get("w"))) weaponSelect.value = p.get("w");
+        if (p.get("wd") !== null) lvlWardog.value = p.get("wd");
+        if (p.get("as") !== null) lvlAssault.value = p.get("as");
+        if (p.get("md") !== null) lvlMedic.value = p.get("md");
+        if (p.get("sp") !== null) lvlSupport.value = p.get("sp");
+        if (p.get("rc") !== null) lvlRecon.value = p.get("rc");
+        if (["ads", "zoom"].includes(p.get("op"))) opticPref.value = p.get("op");
+        if (p.get("tab") === "loadout" || p.has("w")) switchTab("loadout", false);
+      }
+
+      catTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          catTabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeCat = tab.dataset.cat;
+          render(true);
+        });
+      });
+
+      document.getElementById("btnMaxAll").onclick = () => {
+        lvlWardog.value = 100; lvlAssault.value = 100; lvlMedic.value = 100; lvlSupport.value = 100; lvlRecon.value = 100;
+        render(true);
+      };
+
+      document.getElementById("btnResetZero").onclick = () => {
+        lvlWardog.value = 1; lvlAssault.value = 1; lvlMedic.value = 1; lvlSupport.value = 1; lvlRecon.value = 1;
+        render(true);
+      };
+
+      [weaponSelect, lvlWardog, lvlAssault, lvlMedic, lvlSupport, lvlRecon, opticPref].forEach(el => {
+        el.addEventListener("input", () => render(true));
+        el.addEventListener("change", () => render(true));
+      });
+
+      applyHash();
+      render(false);
+    })();
   </script>
 </body>
 </html>
