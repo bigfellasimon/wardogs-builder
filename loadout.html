@@ -1,520 +1,328 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loadout — WARDOGS BUILDER</title><style>
-    :root {
-      --bg: #181a1f;
-      --bg-elevated: #22262e;
-      --bg-card: #282c34;
-      --bg-dark: #111317;
-      --black: #0c0e12;
-      --border: #3a404c;
-      --border-strong: #4e5666;
-      --text: #f3f4f6;
-      --text-muted: #c9d1d9;
-      --text-dim: #9aa3b2;
-      --accent: #ef4444;
-      --accent-hover: #f87171;
-      --accent-soft: rgba(239, 68, 68, 0.16);
-      --status-red: #ef4444;
-      --status-red-soft: rgba(239, 68, 68, 0.16);
-      --status-orange: #f97316;
-      --status-orange-soft: rgba(249, 115, 22, 0.16);
-      --status-green: #22c55e;
-      --status-green-soft: rgba(34, 197, 94, 0.16);
-      --radius: 12px;
-      --radius-sm: 8px;
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fegyver Optimalizáló — WARDOGS BUILDER (PLGR)</title>
+  <style>
+    :root{--bg:#181a1f;--bg-elevated:#22262e;--bg-card:#282c34;--black:#0c0e12;--border:#3a404c;--border-strong:#4e5666;--text:#f3f4f6;--text-muted:#c9d1d9;--text-dim:#9aa3b2;--accent:#ef4444;--accent-soft:rgba(239,68,68,.16);--green:#22c55e;--green-soft:rgba(34,197,94,.16);--orange:#f97316;--orange-soft:rgba(249,115,22,.16);--red:#ef4444;--red-soft:rgba(239,68,68,.16);--radius:12px;--radius-sm:8px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg) url('./plgr-background.svg') center/cover fixed;color:var(--text);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+    .topbar{border-bottom:1px solid var(--border);background:var(--black);position:sticky;top:0;z-index:20}
+    .topbar-inner{max-width:1240px;margin:0 auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:#fff}
+    .brand-mark{width:34px;height:34px;border-radius:8px;background:var(--accent);font-weight:900;display:grid;place-items:center}
+    .brand-title{font-weight:800;font-size:1.05rem;letter-spacing:.05em}.brand-title span{color:var(--accent)}
+    .nav-links{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+    .nav-btn{background:var(--bg-elevated);color:var(--text);border:1px solid var(--border-strong);border-radius:999px;padding:.35rem .85rem;font-size:.82rem;font-weight:700;text-decoration:none}
+    .nav-btn:hover,.nav-btn[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft)}
+    .hero{max-width:1240px;width:100%;margin:0 auto;padding:1.6rem 1.25rem .8rem}
+    .hero h1{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:900;margin-bottom:.3rem}
+    .hero p{color:var(--text-muted);font-size:.94rem;max-width:860px}
+    .main{max-width:1240px;width:100%;margin:0 auto;padding:.5rem 1.25rem 3rem;flex:1}
+    .grid-main{display:grid;grid-template-columns:360px 1fr;gap:1.25rem;align-items:start}
+    @media(max-width:960px){.grid-main{grid-template-columns:1fr}}
+    .panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem;margin-bottom:1.1rem}
+    .panel-title{font-size:.88rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--accent);padding-bottom:.45rem;margin-bottom:.95rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+    .field{margin-bottom:.85rem}.field:last-child{margin-bottom:0}
+    label{display:block;font-size:.83rem;font-weight:700;margin-bottom:.35rem}
+    select,input[type="number"]{width:100%;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:.6rem .7rem;font:inherit}
+    .levels-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+    .btn{background:var(--bg-elevated);color:var(--text);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:.48rem .85rem;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+    .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+    .btn-primary{background:#b8323c;border-color:#e25b62;color:#fff}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-bottom:1.1rem}
+    @media(max-width:640px){.kpi-grid{grid-template-columns:1fr}}
+    .kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:.95rem 1.05rem}
+    .kpi-lbl{font-size:.74rem;text-transform:uppercase;color:var(--text-dim);font-weight:700}
+    .kpi-val{font-size:1.55rem;font-weight:900;margin-top:.15rem}
+    .kpi-sub{font-size:.78rem;color:var(--text-dim);margin-top:.15rem}
+    .val-green{color:var(--green)}.val-red{color:var(--red)}
+    .pill{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px}
+    .pill-green{background:var(--green-soft);color:var(--green)}.pill-orange{background:var(--orange-soft);color:var(--orange)}.pill-red{background:var(--red-soft);color:var(--red)}
+    .slot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-bottom:1rem}
+    @media(max-width:700px){.slot-grid{grid-template-columns:1fr}}
+    .slot{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.85rem .95rem;display:flex;flex-direction:column;gap:.25rem}
+    .slot.ok{border-color:var(--green)}
+    .slot-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+    .slot-cat{font-size:.74rem;text-transform:uppercase;color:var(--text-dim);font-weight:800}
+    .slot-name{font-size:.96rem;font-weight:800}
+    .slot-meta{font-size:.78rem;color:var(--text-dim)}
+    .badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
+    .badge{background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:.12rem .45rem;font-size:.75rem;font-weight:700}
+    .badge.good{color:var(--green);border-color:rgba(34,197,94,.4)}.badge.bad{color:var(--red);border-color:rgba(239,68,68,.4)}
+    .tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+    .tab{background:var(--bg-elevated);color:var(--text-muted);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:.36rem .75rem;font-size:.8rem;font-weight:700;cursor:pointer}
+    .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .table-wrap{overflow-x:auto;margin-top:.75rem}
+    table{width:100%;border-collapse:collapse;font-size:.88rem}
+    th,td{text-align:left;padding:.62rem .8rem;border-bottom:1px solid var(--border)}
+    th{font-size:.74rem;text-transform:uppercase;color:var(--text-muted);background:var(--bg-elevated)}
+    tr.active-row{background:rgba(34,197,94,.08)}tr.locked-row{opacity:.52}
+    .next-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin-top:.65rem}
+    .next-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.6rem .75rem;font-size:.8rem}
+    footer{border-top:1px solid var(--border);background:var(--black);color:#d1d5db;padding:1.1rem;text-align:center;font-size:.84rem}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><div class="brand-mark">WD</div><div class="brand-title">WARDOGS <span>BUILDER</span></div></a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="./index.html">Videóbeállítások</a>
+        <a class="nav-btn" aria-current="page" href="./loadout.html">Fegyver Optimalizáló</a>
+        <a class="nav-btn" href="./leaderboard.html">Klánranglista</a>
+        <a class="nav-btn" href="./members.html">Klántagok</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Fegyver &amp; Attachment Optimalizáló</h1>
+    <p>Suppressor-prioritás, vertical recoil control, minimum 1.5x-es optika, és automatikus Steam/Tracker szinkron (<code>/api/plgr/profile</code>) a következő jutalmakkal.</p>
+  </section>
+
+  <main class="main">
+    <div class="grid-main">
+      <aside>
+        <div class="panel">
+          <div class="panel-title"><span>Steam / Tracker fiók</span><span class="pill pill-orange" id="steamBadge">Kézi mód</span></div>
+          <p class="kpi-sub" id="steamStatus">Szintek ellenőrzése…</p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.65rem">
+            <a class="btn btn-primary" id="steamLoginBtn" href="/auth/start">Bejelentkezés Steammel</a>
+            <button type="button" class="btn" id="steamRefreshBtn">Frissítés</button>
+          </div>
+          <div class="next-list" id="nextRewardsBox"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Fegyver &amp; kasztszintek</div>
+          <div class="field">
+            <label for="weaponSelect">Fegyver</label>
+            <select id="weaponSelect"></select>
+            <div class="slot-meta" id="weaponMeta" style="margin-top:.3rem">-</div>
+          </div>
+          <div class="field">
+            <label for="opticPref">Optika preferencia</label>
+            <select id="opticPref">
+              <option value="ads" selected>Leggyorsabb ADS</option>
+              <option value="zoom">Nagyobb zoom (1.5x–4x)</option>
+            </select>
+          </div>
+          <div class="levels-grid">
+            <div class="field"><label for="lvlWardog">WARDOG Lv.</label><input type="number" id="lvlWardog" min="0" max="250" value="60"></div>
+            <div class="field"><label for="lvlAssault">ASSAULT Lv.</label><input type="number" id="lvlAssault" min="0" max="100" value="45"></div>
+            <div class="field"><label for="lvlMedic">MEDIC Lv.</label><input type="number" id="lvlMedic" min="0" max="100" value="46"></div>
+            <div class="field"><label for="lvlSupport">SUPPORT Lv.</label><input type="number" id="lvlSupport" min="0" max="100" value="50"></div>
+            <div class="field"><label for="lvlRecon">RECON Lv.</label><input type="number" id="lvlRecon" min="0" max="100" value="49"></div>
+            <div class="field"><label>Gyors gombok</label><div style="display:flex;gap:.35rem"><button type="button" class="btn" id="btnMax" style="flex:1">Max</button><button type="button" class="btn" id="btnLv1" style="flex:1">Lv.1</button></div></div>
+          </div>
+        </div>
+      </aside>
+
+      <section>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-lbl">Vertical Recoil</div><div class="kpi-val" id="kpiV">-</div><div class="kpi-sub" id="kpiVSub">-</div></div>
+          <div class="kpi"><div class="kpi-lbl">Horizontal Recoil</div><div class="kpi-val" id="kpiH">-</div><div class="kpi-sub" id="kpiHSub">-</div></div>
+          <div class="kpi"><div class="kpi-lbl">ADS idő / Súly</div><div class="kpi-val" id="kpiA">-</div><div class="kpi-sub" id="kpiWSub">-</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>Ajánlott loadout</span><button type="button" class="btn" id="copyBtn">Loadout másolása</button></div>
+          <p class="kpi-sub" id="logicNote" style="margin-bottom:.8rem">-</p>
+          <div class="slot-grid" id="slotsGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Attachment összehasonlító</span>
+            <div class="tabs" id="catTabs">
+              <button type="button" class="tab active" data-cat="muzzle">Muzzle</button>
+              <button type="button" class="tab" data-cat="grip">Grip</button>
+              <button type="button" class="tab" data-cat="optic">Optic</button>
+              <button type="button" class="tab" data-cat="magazine">Magazine</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Név</th><th>Követelmény</th><th>V. Rec</th><th>H. Rec</th><th>ADS</th><th>Spread</th><th>Súly</th><th>Ár</th><th>Állapot</th></tr></thead>
+              <tbody id="attBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><strong>WARDOGS BUILDER</strong> · PLGR Fegyver Optimalizáló</footer>
+
+  <script>
+  (()=>{
+    const REWARDS = {"assault": [[2, "Birdcage Flash Hider"], [3, "STANAG 30 RND Magazine"], [3, "T-21"], [4, "Level 1 Armor +6"], [4, "Level 1 Helmet +6"], [5, "C4 Charge"], [5, "Remote Detonator"], [6, "5.45mm Flesh Damage (HP) +1"], [6, "Field Backpack +6"], [7, "3 Prong Flash Hider"], [7, "Hexagon Brake"], [8, "Medium Tac Vest +6"], [8, "Molotov Cocktail"], [9, "5.56mm Flesh Damage (HP) +4"], [10, "Galil"], [10, "Galil 35 RND Magazine"], [11, "Operator Backpack +6"], [12, "CQ-2x Prism Combat Scope"], [12, "Rubberized Ergonomic Foregrip"], [13, "CQR Tactical Front Rail Grip"], [14, "Level 2 Armor +6"], [14, "Level 2 Helmet +6"], [15, "Sport Parachute +6"], [16, "Galil 50 RND Magazine"], [17, "2.5x Combat Optic"], [17, "CQB 74 Brake"], [18, "Assault Backpack +6"], [18, "Large Tac Vest +6"], [19, "PBS-4 Suppressor"], [20, "TCX-SPR"], [20, "TCX-SPR 28 RND Magazine"], [21, "7.62mm Flesh Damage (HP) +2"], [21, "TopComp Brake"], [22, "Clutch Lok Muzzle Brake"], [22, "Four Reticle Reflex"], [23, "Ruck Backpack +6"], [24, "RC-556 Suppressor"], [25, "AK74 60 RND Magazine"], [26, "OKP 7 Reflex"], [27, "5.45mm Armor Piercing (AP) +1"], [27, "TGP-A Suppressor 5.45"], [28, "M4"], [29, "AR Multi-Caliber Suppressor"], [29, "Gunner Backpack + Sling +6"], [30, "STANAG 60 RND Magazine"], [31, "5.56mm Armor Piercing (AP) +4"], [31, "Cross Rifle Muzzle Brake"], [32, "Level 3 Armor +6"], [32, "Level 3 Helmet +6"], [33, "3x Tactical Prism Scope"], [35, "FAL"], [35, "FAL 20 RND Magazine"], [36, "AK74 75 RND Drum Magazine"], [37, ".308 Win Flesh Damage (HP) +5"], [38, "RVG Vertical Foregrip"], [39, "7.62mm Armor Piercing (AP) +2"], [40, "Level 4 Armor +6"], [40, "Level 4 Helmet +6"], [41, ".308 Win Armor Piercing (AP) +5"], [42, "SRD762TI-QD"], [43, "Spectr 4x"], [45, "3-Chamber Brake"], [46, "Shift Foregrip"], [48, "Arsenal Backpack + 2 Slings +6"], [50, "FAL 30 RND Magazine"]], "medic": [[1, "Eclipse Flash Hider"], [2, "Field Resuscitator"], [3, "Field Backpack +6"], [4, "MP5"], [4, "MP5 20 RND Magazine"], [5, "M18 Smoke Grenade: White"], [5, "Medium Tac Vest +6"], [6, "Level 1 Armor +6"], [6, "Level 1 Helmet +6"], [7, "Holographic Sight"], [8, "9mm Flesh Damage (HP) +1"], [8, "MP5 30 RND Magazine"], [10, "Individual First Aid Kit"], [11, "AFG Angled Foregrip"], [11, "Operator Backpack +6"], [12, "Ballista Brake"], [12, "Large Tac Vest +6"], [13, "QD-5 Suppressor"], [14, "Assault Backpack +6"], [14, "Medical Bag"], [15, "PP-19 Vityaz"], [15, "PP-19 Vityaz 30 RND Magazine"], [16, "Level 2 Armor +6"], [16, "Level 2 Helmet +6"], [17, "Adrenaline Pen"], [17, "PP-19 Vityaz 10 RND Magazine"], [18, "PP-19 Vityaz Flash Hider"], [18, "Sport Parachute +6"], [19, "Vektor Frenix-X Micro Reflex Sight"], [20, "AMP-9"], [20, "AMP-9 15 RND Magazine"], [21, "PP-19 50 RND Vityaz Drum Magazine"], [22, "Defibrillator"], [23, "M18 Smoke Grenade: Black"], [23, "Ruck Backpack +6"], [24, "PP-19-01 Vityaz 9x19 Suppressor"], [25, "AMP-9 20 RND Magazine"], [26, "AMP-9 Tactical Flash Hider"], [27, "AMP-9 9x19 Suppressor"], [28, "Dual Port Brake"], [29, "Gunner Backpack + Sling +6"], [29, "MP5 50 RND Drum Magazine"], [30, "AMP-9 30 RND Magazine"], [33, "9mm Armor Piercing (AP) +1"], [35, "Super-45"], [35, "Super-45 13 RND Magazine"], [36, "Level 3 Armor +6"], [36, "Level 3 Helmet +6"], [37, ".45 ACP Flesh Damage (HP) +1"], [37, "Super-45 Flash Hider"], [40, "Ghost LITE Muzzle Brake"], [41, ".45 ACP Armor Piercing (AP) +1"], [42, "Super-45 30 RND Magazine"], [44, "AMP-9 50 RND Drum Magazine"], [45, "Level 4 Armor +6"], [45, "Level 4 Helmet +6"], [46, "SG Multi-Caliber Suppressor"], [48, "Arsenal Backpack + 2 Slings +6"], [50, "Super-45 40 RND Drum Magazine"]], "recon": [[2, "Monocular"], [3, "STRELIX Suppressor"], [4, "Field Backpack +6"], [5, "SKS"], [6, "Level 1 Armor +6"], [6, "Level 1 Helmet +6"], [7, "5.56mm Flesh Damage (HP) +4"], [7, "SKS Bipod"], [8, "Deadeye Flash Hider"], [8, "Range Finder"], [9, "DTK-1 Brake"], [9, "Medium Tac Vest +6"], [10, "Mosin Nagant"], [10, "PU 91/30 Scope"], [11, "3x-6x LPVO Short Dot"], [11, "Operator Backpack +6"], [12, "SVD"], [12, "SVD 5 RND Magazine"], [13, "7.62mm Flesh Damage (HP) +2"], [13, "SVD 7.62x54R Brake"], [14, "Hexagon 762 Suppressor"], [14, "SVD Bipod"], [15, "Assault Backpack +6"], [15, "Compound Bow"], [16, "Level 2 Armor +6"], [16, "Level 2 Helmet +6"], [17, "7.62x54mm Flesh Damage (HP) +3"], [17, "SVD 10 RND Magazine"], [18, "SV98"], [18, "SV98 10 RND Magazine"], [19, "6-10x Scope MOA"], [19, "Large Tac Vest +6"], [20, "BMR-308"], [20, "FAL 10 RND Magazine"], [21, "SV98 Bipod"], [22, "Sport Parachute +6"], [22, "SRVV Brake"], [23, "Claymore"], [23, "Ruck Backpack +6"], [24, "BMR-308 Flash Hider"], [25, "M14"], [25, "M14 10 RND Magazine"], [26, "Ghillie Body Suit"], [26, "Ghillie Headwear"], [27, "5.56mm Armor Piercing (AP) +4"], [27, "Leatherwood ART II"], [28, "6-10x Scope MRAD"], [28, "7.62mm Armor Piercing (AP) +2"], [29, "M14 Bipod"], [30, "MK22"], [30, "MK22 5 RND Magazine"], [31, ".308 Win Flesh Damage (HP) +5"], [31, "M14 20 RND Magazine"], [32, "M14 30 RND Magazine"], [33, "BMR-308 Suppressor"], [33, "Constrictor Brake"], [34, "7.62x54mm Armor Piercing (AP) +3"], [34, "Gunner Backpack + Sling +6"], [35, ".308 Win Armor Piercing (AP) +5"], [36, "Level 3 Armor +6"], [36, "Level 3 Helmet +6"], [37, ".30 Cal SS Phosphate Muzzle Brake"], [39, "MK22 10 RND Magazine"], [40, "Flow-Through .308 Suppressor"], [41, "AMR 50"], [41, "AMR 50 5 RND Magazine"], [42, ".30 Cal Steel Black Flash Hider"], [42, "AMR 50 Cal Muzzle Brake"], [43, "6x Marksman Scope + Reflex"], [43, "Slicktap Brake"], [44, "GOL Multi-Caliber Suppressor"], [45, "Level 4 Armor +6"], [45, "Level 4 Helmet +6"], [46, "Pro Tilt Bipod"], [47, "Frontier 2.5x-10x Precision Scope"], [48, ".50 Cal Heavy Suppressor"], [48, "Arsenal Backpack + 2 Slings +6"], [49, "AMR 50 10 RND Magazine"], [49, "Three Port Brake"], [50, "Ghillie Body Suit (Dead)"], [50, "Ghillie Headwear (Dead)"]], "support": [[1, "Light Drill"], [2, "Field Backpack +6"], [3, "Medium Hammer"], [5, "RPG-7"], [6, "Level 1 Armor +6"], [6, "Level 1 Helmet +6"], [7, "Operator Backpack +6"], [8, "9K333 Verba"], [9, "Medium Tac Vest +6"], [10, "M500"], [11, "M500 Sabre Brake"], [12, "Assault Backpack +6"], [12, "PGO-7"], [13, "12g Rifled Slug +1"], [13, "Improved Cylinder Choke"], [14, "Large Hammer"], [15, "PKM"], [15, "PKM 100 RND Box"], [15, "PKM Bipod"], [16, "Level 2 Armor +6"], [16, "Level 2 Helmet +6"], [17, "Full Choke"], [18, "MAAWS"], [18, "Sport Parachute +6"], [19, "7.62x54mm Flesh Damage (HP) +3"], [19, "Slotted Flash Hider"], [20, "M249 100 RND Fabric Magazine"], [20, "M249 Bipod"], [20, "M249 SAW"], [21, "Large Tac Vest +6"], [21, "Ruck Backpack +6"], [22, "4x Combat Prism Scope with Reflex"], [24, "5.56mm Flesh Damage (HP) +4"], [25, "AT Mine"], [25, "Gunner Backpack + Sling +6"], [26, "M249 200 RND Box"], [27, "Tread Brake"], [28, "Heavy Drill"], [29, "5.56mm Armor Piercing (AP) +4"], [30, "Evo-3 Ultra"], [30, "Evo-3 Ultra 50 RND Box"], [30, "Evo-3 Ultra Bipod"], [31, ".308 Win Flesh Damage (HP) +5"], [32, "12 Gauge Suppressor"], [35, "40mm"], [35, "MGL-40"], [36, "Level 3 Armor +6"], [36, "Level 3 Helmet +6"], [37, "7.62x54mm Armor Piercing (AP) +3"], [40, "Arsenal Backpack + 2 Slings +6"], [41, ".308 Win Armor Piercing (AP) +5"], [43, "SL7i-BL Suppressor"], [45, "Level 4 Armor +6"], [45, "Level 4 Helmet +6"], [46, "Orpheus Max Brake"], [50, "Hybrid Grip Pod"]], "driver": [[2, "Small Armored Crate +1"], [3, "Ural"], [4, "Field Backpack +6"], [4, "Mechanical Supply Pallet +2"], [5, "Tianqi Xu – Vodka Bomb"], [6, "Kodiak [M249]"], [7, "Level 1 Armor +6"], [7, "Level 1 Helmet +6"], [8, "Wolf-110"], [9, "5.56mm Flesh Damage (HP) +4"], [10, "Kodiak [Pickup]"], [11, "Ammo Supply Pallet +2"], [12, "Dune Buggy"], [12, "Operator Backpack +6"], [13, "Liuli-Liuli – Masha Kondratenko"], [14, "Medium Tac Vest +6"], [15, "Humvee"], [16, "Ural Defender"], [17, "Wolf-110 [M2 Browning]"], [18, "Large Crate +1"], [18, "Sport Parachute +6"], [19, "Fuel Supply Pallet +2"], [20, "Ural Defender [M249]"], [21, "Level 2 Armor +6"], [21, "Level 2 Helmet +6"], [22, "Assault Backpack +6"], [22, "Large Tac Vest +6"], [23, "You Are Not Invited – MokuMoku"], [24, "Large Armored Crate +1"], [25, "Humvee [M249]"], [26, "Ruck Backpack +6"], [27, "T-72B3 +1"], [28, "Giants (Remix) – The Qemists"], [29, "5.56mm Armor Piercing (AP) +4"], [30, "Humvee [Minigun]"], [31, ".308 Win Flesh Damage (HP) +5"], [32, "SPH-2 +1"], [33, "Dyshat’ – Baryber"], [34, "Gunner Backpack + Sling +6"], [35, "Flakpanzer Gepard +1"], [36, "7.62x54mm Flesh Damage (HP) +3"], [38, "7.62x54mm Armor Piercing (AP) +3"], [41, "Level 3 Armor +6"], [41, "Level 3 Helmet +6"], [43, ".308 Win Armor Piercing (AP) +5"], [45, "L2A6 +1"], [46, "Arsenal Backpack + 2 Slings +6"], [48, "Level 4 Armor +6"], [48, "Level 4 Helmet +6"]], "pilot": [[2, "Small Armored Crate +1"], [4, "Field Backpack +6"], [5, "HORA – Irina Rimes & Jerry Heil"], [7, "Level 1 Armor +6"], [7, "Level 1 Helmet +6"], [8, "AH-6M [Miniguns]"], [10, "Z20 Lakota"], [11, "Mechanical Supply Pallet +2"], [12, "Operator Backpack +6"], [13, "H4ZARD – Gigilow"], [14, "Ammo Supply Pallet +2"], [14, "Medium Tac Vest +6"], [15, "Sport Parachute +6"], [18, "Large Crate +1"], [19, "Fuel Supply Pallet +2"], [20, "AH-6R [Rockets]"], [21, "Level 2 Armor +6"], [21, "Level 2 Helmet +6"], [22, "Assault Backpack +6"], [22, "Large Tac Vest +6"], [23, "Helikopter – Fazlija"], [25, "Z20 Lakota [Miniguns]"], [26, ".308 Win Flesh Damage (HP) +5"], [26, "Ruck Backpack +6"], [30, "Large Armored Crate +1"], [33, "Ride of the Valkyries – Richard Wagner"], [34, "Gunner Backpack + Sling +6"], [35, "Havoc"], [36, ".308 Win Armor Piercing (AP) +5"], [41, "Level 3 Armor +6"], [41, "Level 3 Helmet +6"], [46, "Arsenal Backpack + 2 Slings +6"], [50, "Level 4 Armor +6"], [50, "Level 4 Helmet +6"]], "wardog": [[1, "Judge"], [4, "Kobra Reflex"], [8, "Level 1 Armor +6"], [8, "Level 1 Helmet +6"], [10, "Field Backpack +6"], [11, "5.45mm Flesh Damage (HP) +1"], [12, "5.56mm Flesh Damage (HP) +4"], [13, "9mm Flesh Damage (HP) +1"], [14, "7.62mm Flesh Damage (HP) +2"], [15, "Medium Tac Vest +6"], [16, "Mechanical Supply Pallet +2"], [17, "RK6 Tactical Foregrip"], [18, "Compact T-2 Red Dot"], [19, ".45 Colt Flesh Damage (HP)"], [20, "GGX 17"], [20, "GGX 17 RND Magazine"], [21, "Compact P-1 Red Dot"], [22, "GGX 33 RND Magazine"], [24, "Ammo Supply Pallet +2"], [25, "Operator Backpack +6"], [26, "Tricon 1.5x Compact Prism Scope"], [28, "Blue (Da Ba Dee) – Eiffel 65"], [30, "Fuel Supply Pallet +2"], [31, "Spitfire 3X"], [32, "12g Rifled Slug +1"], [34, "45° Angled Foregrip"], [36, "Mini Angled Foregrip"], [37, "Assault Backpack +6"], [39, "7.62x54mm Flesh Damage (HP) +3"], [40, "M1911"], [40, "M1911 7 RND Magazine"], [43, ".45 ACP Pistol Compensator"], [45, "Sport Parachute +6"], [46, "High Capacity Battery"], [47, "Large Tac Vest +6"], [49, ".45 ACP Flesh Damage (HP) +1"], [50, "Level 2 Armor +6"], [50, "Level 2 Helmet +6"], [53, "M1911 10 RND Magazine"], [55, "Ruck Backpack +6"], [60, "TDG Vertical Foregrip"], [65, "Deagle"], [65, "Deagle 7 RND Magazine"], [68, "50AE Flesh Damage (HP)"], [70, "Gunner Backpack + Sling +6"], [75, ".308 Win Flesh Damage (HP) +5"], [76, "5.45mm Armor Piercing (AP) +1"], [80, "5.56mm Armor Piercing (AP) +4"], [85, "GGX 50 RND Drum Magazine"], [90, "9mm Armor Piercing (AP) +1"], [100, "7.62mm Armor Piercing (AP) +2"], [110, "GGX 18"], [120, ".45 Colt Armor Piercing (AP)"], [130, "7.62x54mm Armor Piercing (AP) +3"], [140, ".45 ACP Armor Piercing (AP) +1"], [145, "SPH-2 +1"], [150, "Level 3 Armor +6"], [150, "Level 3 Helmet +6"], [155, "T-72B3 +1"], [160, "50AE Armor Piercing (AP)"], [165, "Flakpanzer Gepard +1"], [170, ".308 Win Armor Piercing (AP) +5"], [180, "Level 4 Armor +6"], [180, "Level 4 Helmet +6"], [190, "Arsenal Backpack + 2 Slings +6"], [200, "L2A6 +1"]]};
+    const REWARD_XP = {"1": 0, "2": 750, "3": 1250, "4": 3000, "5": 6250, "6": 9250, "7": 13000, "8": 17250, "9": 22500, "10": 36750, "11": 49000, "12": 62250, "13": 76500, "14": 91250, "15": 118250, "16": 142500, "17": 172000, "18": 200750, "19": 235250, "20": 275000, "21": 299000, "22": 326750, "23": 353750, "24": 384500, "25": 419750, "26": 454750, "27": 493750, "28": 530750, "29": 570250, "30": 625000, "31": 693000, "32": 777000, "33": 869000, "34": 975000, "35": 1125000, "36": 1168500, "37": 1216000, "38": 1262000, "39": 1311500, "40": 1365000, "41": 1415500, "42": 1470000, "43": 1523000, "44": 1580000, "45": 1643500, "46": 1700000, "47": 1760000, "48": 1818500, "49": 1881000, "50": 1950000};
+    const GRIPS_10 = [
+      {name:"45° Angled Foregrip",reqClass:"wardog",reqLvl:34,unlock:"15.000$",vRec:5,hRec:-18,ads:-17,spread:-18,weight:.09,cost:640},
+      {name:"AFG Angled Foregrip",reqClass:"medic",reqLvl:11,unlock:"10.000$",vRec:-6,hRec:-25,ads:-15,spread:-22,weight:.08,cost:800},
+      {name:"CQR Tactical Front Rail Grip",reqClass:"assault",reqLvl:13,unlock:"10.000$",vRec:-30,hRec:-3,ads:15,spread:-9,weight:.15,cost:950},
+      {name:"Hybrid Grip Pod",reqClass:"support",reqLvl:50,unlock:"50.000$",vRec:-12,hRec:-10,ads:10,spread:-6,weight:.26,cost:1500},
+      {name:"Mini Angled Foregrip",reqClass:"wardog",reqLvl:36,unlock:"12.500$",vRec:-5,hRec:-23,ads:-14,spread:-20,weight:.08,cost:680},
+      {name:"RK6 Tactical Foregrip",reqClass:"wardog",reqLvl:17,unlock:"7500$",vRec:-15,hRec:-8,ads:10,spread:-15,weight:1.05,cost:380},
+      {name:"Rubberized Ergonomic Foregrip",reqClass:"assault",reqLvl:12,unlock:"7500$",vRec:-18,hRec:-7,ads:2,spread:-16,weight:.11,cost:540},
+      {name:"RVG Vertical Foregrip",reqClass:"assault",reqLvl:38,unlock:"25.000$",vRec:-25,hRec:-13,ads:-10,spread:-19,weight:.12,cost:720},
+      {name:"Shift Foregrip",reqClass:"assault",reqLvl:46,unlock:"30.000$",vRec:-8,hRec:-29,ads:-13,spread:-24,weight:.12,cost:840},
+      {name:"TDG Vertical Foregrip",reqClass:"wardog",reqLvl:60,unlock:"25.000$",vRec:-30,hRec:-15,ads:10,spread:-17,weight:.13,cost:820}
+    ];
+    const GRIPS_9 = GRIPS_10.filter(g=>g.name!=="CQR Tactical Front Rail Grip");
+    const OPTICS_M4 = [
+      {name:"2.5x Combat Optic",reqClass:"assault",reqLvl:17,unlock:"10.000$",ads:5,weight:.4,cost:690,zoom:2.5},
+      {name:"3x Tactical Prism Scope",reqClass:"assault",reqLvl:33,unlock:"15.000$",ads:10,weight:.43,cost:740,zoom:3},
+      {name:"4x Combat Prism Scope with Reflex",reqClass:"support",reqLvl:22,unlock:"35.000$",ads:5,weight:.42,cost:880,zoom:4},
+      {name:"Compact P-1 Red Dot",reqClass:"wardog",reqLvl:21,unlock:"12.500$",ads:0,weight:.13,cost:480,zoom:1},
+      {name:"Compact T-2 Red Dot",reqClass:"wardog",reqLvl:18,unlock:"5000$",ads:-10,weight:.13,cost:340,zoom:1},
+      {name:"CQ-2x Prism Combat Scope",reqClass:"assault",reqLvl:12,unlock:"15.000$",ads:5,weight:.31,cost:640,zoom:2},
+      {name:"Four Reticle Reflex",reqClass:"assault",reqLvl:22,unlock:"10.000$",ads:-15,weight:.12,cost:580,zoom:1},
+      {name:"Holographic Sight",reqClass:"medic",reqLvl:7,unlock:"20.000$",ads:-10,weight:.25,cost:620,zoom:1},
+      {name:"Kobra Reflex",reqClass:"wardog",reqLvl:4,unlock:"7500$",ads:-15,weight:.41,cost:520,zoom:1},
+      {name:"OKP 7 Reflex",reqClass:"assault",reqLvl:26,unlock:"30.000$",ads:-15,weight:.48,cost:840,zoom:1},
+      {name:"Spectr 4x",reqClass:"assault",reqLvl:43,unlock:"15.000$",ads:10,weight:.66,cost:800,zoom:4},
+      {name:"Spitfire 3X",reqClass:"wardog",reqLvl:31,unlock:"25.000$",ads:10,weight:.26,cost:790,zoom:3},
+      {name:"Tricon 1.5x Compact Prism Scope",reqClass:"wardog",reqLvl:26,unlock:"10.000$",ads:-3,weight:.2,cost:650,zoom:1.5},
+      {name:"Vektor Frenix-X Micro Reflex Sight",reqClass:"medic",reqLvl:19,unlock:"15.000$",ads:-13,weight:.03,cost:820,zoom:1}
+    ];
+    const MUZZLES_AR_556 = [
+      {name:"3 Prong Flash Hider",reqClass:"assault",reqLvl:7,unlock:"7500$",vRec:0,hRec:0,ads:-2,spread:-1,weight:.09,cost:820},
+      {name:"3-Chamber Brake",reqClass:"assault",reqLvl:45,unlock:"45.000$",vRec:-20,hRec:-2,ads:6,spread:-4,weight:.12,cost:1000},
+      {name:"AR Multi-Caliber Suppressor",reqClass:"assault",reqLvl:29,unlock:"22.500$",vRec:-12,hRec:-7,ads:10,spread:-10,weight:.72,cost:1200},
+      {name:"Ballista Brake",reqClass:"medic",reqLvl:12,unlock:"15.000$",vRec:2,hRec:-20,ads:4,spread:-5,weight:.09,cost:380},
+      {name:"Hexagon Brake",reqClass:"assault",reqLvl:7,unlock:"12.500$",vRec:-1,hRec:-22,ads:5,spread:-4,weight:.15,cost:350},
+      {name:"RC-556 Suppressor",reqClass:"assault",reqLvl:24,unlock:"30.000$",vRec:-12,hRec:-8,ads:12,spread:-12,weight:.5,cost:1310},
+      {name:"TopComp Brake",reqClass:"assault",reqLvl:21,unlock:"20.000$",vRec:-18,hRec:-2,ads:5,spread:-4,weight:.1,cost:770}
+    ];
+    const MAGS = {
+      "M4":[{name:"STANAG 30 RND Magazine",reqClass:"assault",reqLvl:3,unlock:"0$",capacity:30,vRec:0,hRec:0,ads:0,weight:.53,cost:55},{name:"STANAG 60 RND Magazine",reqClass:"assault",reqLvl:30,unlock:"25.000$",capacity:60,vRec:19,hRec:21,ads:19,weight:1.01,cost:180}],
+      "AK-74":[{name:"AK-74 30 RND Magazine",reqClass:"assault",reqLvl:0,unlock:"0$",capacity:30,vRec:0,hRec:0,ads:0,weight:.52,cost:60},{name:"AK-74 60 RND Magazine",reqClass:"assault",reqLvl:25,unlock:"25.000$",capacity:60,vRec:18,hRec:20,ads:18,weight:.98,cost:180}],
+      "GALIL":[{name:"Galil 30 RND Magazine",reqClass:"assault",reqLvl:10,unlock:"10.000$",capacity:30,vRec:0,hRec:0,ads:0,weight:.55,cost:90},{name:"Galil 50 RND Magazine",reqClass:"assault",reqLvl:16,unlock:"20.000$",capacity:50,vRec:14,hRec:15,ads:14,weight:.92,cost:170}],
+      "TCX-SPR":[{name:"TCX-SPR 28 RND Magazine",reqClass:"recon",reqLvl:0,unlock:"0$",capacity:28,vRec:0,hRec:0,ads:0,weight:.6,cost:110}],
+      "FAL":[{name:"FAL 10 RND Magazine",reqClass:"assault",reqLvl:20,unlock:"10.000$",capacity:10,vRec:-8,hRec:-6,ads:-8,weight:.32,cost:80},{name:"FAL 20 RND Magazine",reqClass:"assault",reqLvl:35,unlock:"20.000$",capacity:20,vRec:0,hRec:0,ads:0,weight:.54,cost:120},{name:"FAL 30 RND Magazine",reqClass:"assault",reqLvl:50,unlock:"35.000$",capacity:30,vRec:12,hRec:14,ads:12,weight:.78,cost:190}],
+      "PP-19 Bizor":[{name:"Bizor 53 RND Helical Magazine",reqClass:"medic",reqLvl:0,unlock:"0$",capacity:53,vRec:0,hRec:0,ads:0,weight:.75,cost:140}],
+      "MP5":[{name:"MP5 20 RND Magazine",reqClass:"medic",reqLvl:4,unlock:"0$",capacity:20,vRec:-13,hRec:-12,ads:-13,weight:.35,cost:70},{name:"MP5 30 RND Magazine",reqClass:"medic",reqLvl:8,unlock:"10.000$",capacity:30,vRec:0,hRec:0,ads:0,weight:.51,cost:100},{name:"MP5 50 RND Drum Magazine",reqClass:"medic",reqLvl:29,unlock:"50.000$",capacity:50,vRec:20,hRec:18,ads:20,weight:1.49,cost:230}],
+      "AMP-9":[{name:"AMP-9 15 RND Magazine",reqClass:"medic",reqLvl:20,unlock:"10.000$",capacity:15,vRec:-8,hRec:-6,ads:-8,weight:.28,cost:70},{name:"AMP-9 20 RND Magazine",reqClass:"medic",reqLvl:25,unlock:"15.000$",capacity:20,vRec:-4,hRec:-3,ads:-4,weight:.36,cost:95},{name:"AMP-9 30 RND Magazine",reqClass:"medic",reqLvl:30,unlock:"25.000$",capacity:30,vRec:6,hRec:8,ads:6,weight:.52,cost:135},{name:"AMP-9 50 RND Drum Magazine",reqClass:"medic",reqLvl:44,unlock:"45.000$",capacity:50,vRec:18,hRec:18,ads:18,weight:1.2,cost:220}],
+      "SUPER-45":[{name:"SUPER-45 13 RND Magazine",reqClass:"medic",reqLvl:35,unlock:"15.000$",capacity:13,vRec:-10,hRec:-8,ads:-10,weight:.26,cost:75},{name:"SUPER-45 30 RND Stick Magazine",reqClass:"medic",reqLvl:42,unlock:"30.000$",capacity:30,vRec:8,hRec:10,ads:8,weight:.54,cost:140},{name:"SUPER-45 50 RND Drum Magazine",reqClass:"medic",reqLvl:50,unlock:"50.000$",capacity:50,vRec:18,hRec:20,ads:18,weight:1.25,cost:230}]
+    };
+    const WEAPONS = [
+      {id:"M4",name:"M4",type:"Assault Rifle",base:{vRec:37.48,hRec:8.66,ads:.49,spread:.84,weight:3.45,cost:2855},muzzle:MUZZLES_AR_556,grip:GRIPS_10,optic:OPTICS_M4,magazine:MAGS["M4"]},
+      {id:"AK-74",name:"AK-74",type:"Assault Rifle",base:{vRec:40.78,hRec:6.54,ads:.45,spread:.82,weight:3.55,cost:835},muzzle:[{name:"Ballista Brake",reqClass:"medic",reqLvl:12,unlock:"15.000$",vRec:2,hRec:-20,ads:4,spread:-5,weight:.09,cost:380},{name:"Birdcage Flash Hider",reqClass:"assault",reqLvl:2,unlock:"5000$",vRec:0,hRec:0,ads:-2,spread:-1,weight:.09,cost:600},{name:"CQB 74 Brake",reqClass:"assault",reqLvl:17,unlock:"15.000$",vRec:-20,hRec:-3,ads:4,spread:-4,weight:.22,cost:680},{name:"PBS-4 Suppressor",reqClass:"assault",reqLvl:19,unlock:"25.000$",vRec:-14,hRec:-8,ads:12,spread:-12,weight:.8,cost:1260},{name:"TGP-A Suppressor 5.45",reqClass:"assault",reqLvl:27,unlock:"17.500$",vRec:-10,hRec:-6,ads:10,spread:-9,weight:.7,cost:1160}],grip:GRIPS_10,optic:OPTICS_M4,magazine:MAGS["AK-74"]},
+      {id:"GALIL",name:"GALIL",type:"Assault Rifle",base:{vRec:39.06,hRec:6.27,ads:.49,spread:.73,weight:4.66,cost:2060},muzzle:MUZZLES_AR_556,grip:GRIPS_10,optic:OPTICS_M4,magazine:MAGS["GALIL"]},
+      {id:"TCX-SPR",name:"TCX-SPR",type:"Battle Rifle / DMR",base:{vRec:57.5,hRec:11.01,ads:.48,spread:.58,weight:4.34,cost:3250},muzzle:[{name:"Clutch Lok Muzzle Brake",reqClass:"assault",reqLvl:22,unlock:"37.500$",vRec:-10,hRec:5,ads:2,spread:-10,weight:.09,cost:1100},{name:"Constrictor Brake",reqClass:"recon",reqLvl:33,unlock:"20.000$",vRec:1,hRec:-17,ads:3,spread:-3,weight:.14,cost:760},{name:"Cross Rifle Muzzle Brake",reqClass:"assault",reqLvl:31,unlock:"35.000$",vRec:-8,hRec:-6,ads:8,spread:-10,weight:.05,cost:780},{name:"Deadeye Flash Hider",reqClass:"recon",reqLvl:8,unlock:"12.500$",vRec:0,hRec:0,ads:0,spread:0,weight:.12,cost:400},{name:"SRD762TI-QD Suppressor",reqClass:"assault",reqLvl:42,unlock:"40.000$",vRec:-7,hRec:-6,ads:10,spread:-10,weight:.38,cost:1350},{name:"Three Port Brake",reqClass:"recon",reqLvl:49,unlock:"25.000$",vRec:-22,hRec:-4,ads:6,spread:-4,weight:.12,cost:1040}],grip:GRIPS_9,optic:OPTICS_M4,magazine:MAGS["TCX-SPR"]},
+      {id:"FAL",name:"FAL",type:"Battle Rifle",base:{vRec:58.14,hRec:14.94,ads:.5,spread:.58,weight:5.01,cost:6150},muzzle:[{name:"AR Multi-Caliber Suppressor",reqClass:"assault",reqLvl:29,unlock:"22.500$",vRec:-12,hRec:-7,ads:10,spread:-10,weight:.72,cost:1200},{name:"Constrictor Brake",reqClass:"recon",reqLvl:33,unlock:"20.000$",vRec:1,hRec:-17,ads:3,spread:-3,weight:.14,cost:760},{name:"Deadeye Flash Hider",reqClass:"recon",reqLvl:8,unlock:"12.500$",vRec:0,hRec:0,ads:0,spread:0,weight:.12,cost:400},{name:"Three Port Brake",reqClass:"recon",reqLvl:49,unlock:"25.000$",vRec:-22,hRec:-4,ads:6,spread:-4,weight:.12,cost:1040}],grip:GRIPS_10,optic:OPTICS_M4,magazine:MAGS["FAL"]},
+      {id:"PP-19 Bizor",name:"PP-19 Bizor",type:"SMG",base:{vRec:43.77,hRec:14.01,ads:.28,spread:1.3,weight:3.34,cost:1200},muzzle:[{name:"Ballista Brake",reqClass:"medic",reqLvl:12,unlock:"15.000$",vRec:2,hRec:-20,ads:4,spread:-5,weight:.09,cost:380},{name:"Dual Port Brake",reqClass:"medic",reqLvl:28,unlock:"22.500$",vRec:-18,hRec:-4,ads:5,spread:-5,weight:.1,cost:720},{name:"Eclipse Flash Hider",reqClass:"medic",reqLvl:1,unlock:"7500$",vRec:0,hRec:0,ads:-2,spread:-1,weight:.12,cost:580},{name:"SG Multi-Caliber Suppressor",reqClass:"medic",reqLvl:46,unlock:"50.000$",vRec:-10,hRec:-6,ads:8,spread:-9,weight:.6,cost:1090}],grip:[],optic:OPTICS_M4,magazine:MAGS["PP-19 Bizor"]},
+      {id:"MP5",name:"MP5",type:"SMG",base:{vRec:30.11,hRec:42.6,ads:.28,spread:1.16,weight:3.05,cost:1900},muzzle:[{name:"Dual Port Brake",reqClass:"medic",reqLvl:28,unlock:"22.500$",vRec:-18,hRec:-4,ads:5,spread:-5,weight:.1,cost:720},{name:"SG Multi-Caliber Suppressor",reqClass:"medic",reqLvl:46,unlock:"50.000$",vRec:-10,hRec:-6,ads:8,spread:-9,weight:.6,cost:1090},{name:"QD-5 Suppressor",reqClass:"medic",reqLvl:13,unlock:"12.500$",vRec:-6,hRec:-5,ads:8,spread:-10,weight:.38,cost:1130},{name:"Eclipse Flash Hider",reqClass:"medic",reqLvl:1,unlock:"7500$",vRec:0,hRec:0,ads:-2,spread:-1,weight:.12,cost:580},{name:"Ballista Brake",reqClass:"medic",reqLvl:12,unlock:"15.000$",vRec:2,hRec:-20,ads:4,spread:-5,weight:.09,cost:380}],grip:GRIPS_9,optic:OPTICS_M4,magazine:MAGS["MP5"]},
+      {id:"AMP-9",name:"AMP-9",type:"SMG",base:{vRec:28.91,hRec:15.61,ads:.25,spread:2.1,weight:1.7,cost:1445},muzzle:[{name:"Dual Port Brake",reqClass:"medic",reqLvl:28,unlock:"22.500$",vRec:-18,hRec:-4,ads:5,spread:-5,weight:.1,cost:720},{name:"SG Multi-Caliber Suppressor",reqClass:"medic",reqLvl:46,unlock:"50.000$",vRec:-10,hRec:-6,ads:8,spread:-9,weight:.6,cost:1090},{name:"AMP-9 9x19 Suppressor",reqClass:"medic",reqLvl:27,unlock:"25.000$",vRec:-6,hRec:-5,ads:8,spread:-8,weight:.4,cost:1110},{name:"AMP-9 Tactical Flash Hider",reqClass:"medic",reqLvl:26,unlock:"45.000$",vRec:0,hRec:0,ads:-2,spread:-1,weight:.1,cost:550},{name:"Eclipse Flash Hider",reqClass:"medic",reqLvl:1,unlock:"7500$",vRec:0,hRec:0,ads:-2,spread:-1,weight:.12,cost:580},{name:"Ballista Brake",reqClass:"medic",reqLvl:12,unlock:"15.000$",vRec:2,hRec:-20,ads:4,spread:-5,weight:.09,cost:380}],grip:GRIPS_9,optic:OPTICS_M4,magazine:MAGS["AMP-9"]},
+      {id:"SUPER-45",name:"SUPER-45",type:"SMG",base:{vRec:2,hRec:7.65,ads:.21,spread:2,weight:3.23,cost:5630},muzzle:[{name:"Ghost LITE Muzzle Brake",reqClass:"medic",reqLvl:40,unlock:"30.000$",vRec:-22,hRec:-12,ads:4,spread:-2,weight:.12,cost:970},{name:"SG Multi-Caliber Suppressor",reqClass:"medic",reqLvl:46,unlock:"50.000$",vRec:-10,hRec:-6,ads:8,spread:-9,weight:.6,cost:1090},{name:"Super-45 Flash Hider",reqClass:"medic",reqLvl:37,unlock:"40.000$",vRec:0,hRec:0,ads:-2,spread:-1,weight:.06,cost:860}],grip:GRIPS_9,optic:OPTICS_M4,magazine:MAGS["SUPER-45"]}
+    ];
+    const CLASS_LABELS={wardog:"WARDOG",assault:"ASSAULT",medic:"MEDIC",support:"SUPPORT",recon:"RECON"};
+    const SMALL_SIGHT=/(reflex|red dot|holo|holographic|micro|kobra|okp|vektor|frenix)/i;
+    const ids={wardog:"lvlWardog",assault:"lvlAssault",medic:"lvlMedic",support:"lvlSupport",recon:"lvlRecon"};
+    let activeCat="muzzle", rolesXP={};
+
+    const wSel=document.getElementById("weaponSelect"), opSel=document.getElementById("opticPref");
+    WEAPONS.forEach(w=>wSel.add(new Option(w.name+" ("+w.type+")",w.id)));
+
+    const getLvls=()=>{const o={};for(const [k,id] of Object.entries(ids))o[k]=Math.max(0,Number(document.getElementById(id).value)||0);return o;};
+    const isOk=(a,l)=>(l[a.reqClass]||0)>=a.reqLvl;
+    const isSup=a=>/suppressor/i.test(a.name);
+    const isOptOk=a=>a&&!(typeof a.zoom==="number"&&a.zoom<1.5)&&!SMALL_SIGHT.test(a.name);
+
+    function pickMuzzle(list,l){const av=(list||[]).filter(a=>isOk(a,l));if(!av.length)return null;const p=av.some(isSup)?av.filter(isSup):av;return p.sort((a,b)=>(a.vRec-b.vRec)||(a.hRec-b.hRec)||(a.ads-b.ads))[0];}
+    function pickGrip(list,l){return (list||[]).filter(a=>isOk(a,l)).sort((a,b)=>(a.vRec-b.vRec)||(a.hRec-b.hRec)||(a.ads-b.ads))[0]||null;}
+    function pickOptic(list,l){const av=((list&&list.length)?list:OPTICS_M4).filter(isOptOk).filter(a=>isOk(a,l));if(!av.length)return null;return av.sort((a,b)=>opSel.value==="ads"?((a.ads-b.ads)||((a.zoom||1.5)-(b.zoom||1.5))):(((b.zoom||1.5)-(a.zoom||1.5))||(a.ads-b.ads)))[0];}
+    function pickMag(list,l){const cap=a=>typeof a.capacity==="number"?a.capacity:Number((a.name.match(/(\d+)\s*RND/i)||[])[1]||0);return (list||[]).filter(a=>!/STANAG\s*20\s*RND/i.test(a.name)).filter(a=>isOk(a,l)).sort((a,b)=>(cap(b)-cap(a))||(a.vRec-b.vRec))[0]||null;}
+
+    function nextRewardText(k,lv,xp){const list=REWARDS[k]||[];const n=list.filter(x=>x[0]>lv).sort((a,b)=>a[0]-b[0])[0];if(!n)return "Minden feloldva";const t=REWARD_XP[n[0]];const rem=k!=="wardog"&&typeof xp==="number"&&Number.isFinite(xp)&&t!==undefined&&t>=xp?" · "+(t-xp).toLocaleString("hu-HU")+" XP":" · +"+(n[0]-lv)+" lv";return n[1]+" ("+n[0]+". lv"+rem+")";}
+
+    function renderNextRewards(l){
+      const box=document.getElementById("nextRewardsBox");box.innerHTML="";
+      for(const [k,lbl] of [["wardog","WARDOG"],["assault","Assault"],["medic","Medic"],["support","Support"],["recon","Recon"]]){
+        const d=document.createElement("div");d.className="next-card";
+        d.innerHTML="<strong>"+lbl+" Lv."+l[k]+"</strong><div class=\"kpi-sub\">"+nextRewardText(k,l[k],rolesXP[k]?.xp)+"</div>";
+        box.appendChild(d);
+      }
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    const fmtPct=v=>v===0?"0%":(v>0?"+":"")+v+"%";
+    function render(){
+      const w=WEAPONS.find(x=>x.id===wSel.value)||WEAPONS[0], l=getLvls();
+      renderNextRewards(l);
+      document.getElementById("weaponMeta").textContent=w.type+" · Alap ár: "+w.base.cost+"$";
+      const m=pickMuzzle(w.muzzle,l),g=pickGrip(w.grip,l),o=pickOptic(w.optic,l),mg=pickMag(w.magazine,l);
+      const chosen=[m,g,o,mg].filter(Boolean);
+      const sum=k=>chosen.reduce((a,x)=>a+(Number(x[k])||0),0);
+      const vP=sum("vRec"),hP=sum("hRec"),aP=sum("ads");
+      document.getElementById("kpiV").textContent=(w.base.vRec*(1+vP/100)).toFixed(2);
+      document.getElementById("kpiV").className="kpi-val "+(vP<0?"val-green":vP>0?"val-red":"");
+      document.getElementById("kpiVSub").textContent="Alap: "+w.base.vRec+" ("+fmtPct(vP)+")";
+      document.getElementById("kpiH").textContent=(w.base.hRec*(1+hP/100)).toFixed(2);
+      document.getElementById("kpiH").className="kpi-val "+(hP<0?"val-green":hP>0?"val-red":"");
+      document.getElementById("kpiHSub").textContent="Alap: "+w.base.hRec+" ("+fmtPct(hP)+")";
+      document.getElementById("kpiA").textContent=(w.base.ads*(1+aP/100)).toFixed(2)+" s";
+      document.getElementById("kpiWSub").textContent="Súly: "+(w.base.weight+sum("weight")).toFixed(2)+" kg · Ár: "+(w.base.cost+sum("cost"))+"$";
+      document.getElementById("logicNote").textContent=m&&isSup(m)?"Suppressor-prioritás aktív ("+m.name+"), a többi slotnál a vertical recoil control és a feloldott szintek döntöttek.":"Nincs feloldott Suppressor a jelenlegi szinteken — legjobb elérhető muzzle: "+(m?m.name:"—")+".";
 
-    body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      const sg=document.getElementById("slotsGrid");sg.innerHTML="";
+      [["Muzzle",m,w.muzzle],["Grip",g,w.grip],["Optic (min. 1.5x)",o,w.optic],["Magazine",mg,w.magazine]].forEach(([lbl,item,list])=>{
+        const d=document.createElement("div");d.className="slot"+(item?" ok":"");
+        if(item)d.innerHTML='<div class="slot-top"><span class="slot-cat">'+lbl+'</span><span class="pill pill-green">AJÁNLOTT</span></div><div class="slot-name">'+item.name+'</div><div class="slot-meta">'+CLASS_LABELS[item.reqClass]+' Lv.'+item.reqLvl+' · '+item.cost+'$ · '+item.weight+' kg</div><div class="badges"><span class="badge '+(item.vRec<0?"good":item.vRec>0?"bad":"")+'">V.Rec '+fmtPct(item.vRec||0)+'</span><span class="badge '+(item.hRec<0?"good":item.hRec>0?"bad":"")+'">H.Rec '+fmtPct(item.hRec||0)+'</span><span class="badge">ADS '+fmtPct(item.ads||0)+'</span></div>';
+        else d.innerHTML='<div class="slot-top"><span class="slot-cat">'+lbl+'</span><span class="pill pill-orange">ZÁROLT</span></div><div class="slot-name">—</div><div class="slot-meta">'+(list&&list.length?"Nincs feloldva":"Nincs adat")+'</div>';
+        sg.appendChild(d);
+      });
+
+      const best={muzzle:m,grip:g,optic:o,magazine:mg}[activeCat];
+      let list=w[activeCat]||[];if(activeCat==="optic")list=list.filter(isOptOk);
+      const tb=document.getElementById("attBody");tb.innerHTML="";
+      list.forEach(a=>{
+        const ok=isOk(a,l),isB=best&&best.name===a.name;
+        const tr=document.createElement("tr");if(isB)tr.className="active-row";else if(!ok)tr.className="locked-row";
+        const st=isB?'<span class="pill pill-green">AJÁNLOTT</span>':ok?'<span class="pill pill-orange">Elérhető</span>':'<span class="pill pill-red">Zárolva</span>';
+        tr.innerHTML='<td><strong>'+a.name+'</strong></td><td>'+CLASS_LABELS[a.reqClass]+' Lv.'+a.reqLvl+'</td><td>'+fmtPct(a.vRec||0)+'</td><td>'+fmtPct(a.hRec||0)+'</td><td>'+fmtPct(a.ads||0)+'</td><td>'+fmtPct(a.spread||0)+'</td><td>'+a.weight+' kg</td><td>'+a.cost+'$</td><td>'+st+'</td>';
+        tb.appendChild(tr);
+      });
+
+      document.getElementById("copyBtn").onclick=()=>{
+        const txt=[w.name+" Loadout","Muzzle: "+(m?m.name:"—"),"Grip: "+(g?g.name:"—"),"Optic: "+(o?o.name:"—"),"Mag: "+(mg?mg.name:"—")].join("\n");
+        navigator.clipboard.writeText(txt);
+      };
     }
 
-    .topbar {
-      border-bottom: 1px solid var(--border);
-      background: var(--black);
-      color: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    async function loadSteamProfile(){
+      const badge=document.getElementById("steamBadge"),st=document.getElementById("steamStatus"),login=document.getElementById("steamLoginBtn");
+      try{
+        const r=await fetch("/api/plgr/profile",{credentials:"same-origin",cache:"no-store"});
+        if(!r.ok)throw 0;
+        const p=await r.json();
+        if(login)login.hidden=true;
+        badge.className="pill pill-green";badge.textContent="Steam szinkron";
+        rolesXP=p.roles||{};
+        const lv=p.levels||{};
+        for(const [k,id] of Object.entries(ids)){
+          const v=typeof lv[k]==="number"?lv[k]:(typeof p.roles?.[k]?.level==="number"?p.roles[k].level:null);
+          if(v!==null)document.getElementById(id).value=v;
+        }
+        st.textContent=(p.name||"Steam-profil")+(p.syncedAt?" · Frissítve: "+new Date(p.syncedAt).toLocaleString("hu-HU"):"");
+      }catch{
+        badge.className="pill pill-orange";badge.textContent="Kézi mód";
+        st.textContent="Jelentkezz be Steammel a WARDOGS Tracker szintjeid automatikus betöltéséhez.";
+      }
+      render();
     }
 
-    .topbar-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0.9rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 1rem;
-      display: grid;
-      place-items: center;
-      letter-spacing: -0.03em;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.05em;
-      color: #ffffff;
-    }
-
-    .brand-title span { color: var(--accent); }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-link-share {
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 0.3rem 0.85rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-link-share:hover {
-      border-color: var(--accent);
-      color: #ffffff;
-      background: var(--accent-soft);
-    }
-
-    .team-tag {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: rgba(239, 68, 68, 0.22);
-      border: 1px solid var(--accent);
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-    }
-
-    .hero {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 1.1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.35rem;
-      color: var(--text);
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 840px;
-    }
-
-    .main {
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0.5rem 1.25rem 3rem;
-      flex: 1;
-    }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .grid-main { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.2rem;
-    }
-
-    .panel-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 0.45rem;
-    }
-
-    .field { margin-bottom: 1rem; }
-    .field:last-child { margin-bottom: 0; }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .label-hint {
-      font-weight: 500;
-      color: var(--text-dim);
-      font-size: 0.78rem;
-      margin-left: 0.35rem;
-    }
-
-    select {
-      width: 100%;
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.65rem 0.75rem;
-      font-size: 0.92rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    select:focus { border-color: var(--accent); }
-
-    .ram-group {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-    }
-
-    .target-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-    }
-
-    .ram-btn, .target-btn {
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.25rem;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .ram-btn:hover, .target-btn:hover {
-      color: var(--text);
-      border-color: var(--text);
-    }
-
-    .ram-btn.active, .target-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .spec-strip {
-      margin-top: 0.45rem;
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .results-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
-    }
-
-    @media (max-width: 640px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.1rem;
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-    }
-
-    .kpi-value {
-      font-size: 1.65rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .kpi-sub {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      margin-top: 0.2rem;
-    }
-
-    .fps-red { color: var(--status-red) !important; }
-    .fps-orange { color: var(--status-orange) !important; }
-    .fps-green { color: var(--status-green) !important; }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-    }
-
-    .pill-green { background: var(--status-green-soft); color: var(--status-green); }
-    .pill-orange { background: var(--status-orange-soft); color: var(--status-orange); }
-    .pill-red { background: var(--status-red-soft); color: var(--status-red); }
-
-    .diag-box, .sub-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .diag-box {
-      border-left: 4px solid var(--accent);
-    }
-
-    .diag-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .diag-text {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .res-bar-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-    }
-
-    @media (max-width: 700px) {
-      .res-bar-grid { grid-template-columns: 1fr; }
-    }
-
-    .res-mini-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.85rem 0.95rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .res-mini-card.current {
-      border-color: var(--accent);
-      background: rgba(239, 68, 68, 0.08);
-    }
-
-    .res-mini-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .res-mini-fps {
-      font-size: 1.2rem;
-      font-weight: 900;
-    }
-
-    .res-mini-sub {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-    }
-
-    .upgrade-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.8rem;
-    }
-
-    @media (max-width: 700px) {
-      .upgrade-grid { grid-template-columns: 1fr; }
-    }
-
-    .upgrade-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .upgrade-card.best {
-      border-color: var(--status-green);
-    }
-
-    .upgrade-title {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-      font-weight: 800;
-    }
-
-    .upgrade-target {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .upgrade-gain {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--status-green);
-    }
-
-    .upgrade-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .settings-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .settings-header {
-      padding: 1rem 1.2rem;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-elevated);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .settings-header h2 { font-size: 1.05rem; font-weight: 800; color: var(--text); }
-
-    .btn-copy {
-      background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.45rem 0.9rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-copy:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .table-wrap { overflow-x: auto; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-
-    th, td {
-      text-align: left;
-      padding: 0.72rem 1.2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      background: var(--bg-elevated);
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    .setting-val { font-weight: 800; color: var(--accent); }
-    .setting-reason { color: var(--text-muted); font-size: 0.84rem; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--black);
-      color: #d1d5db;
-      padding: 1.25rem;
-      text-align: center;
-      font-size: 0.84rem;
-    }
-
-    footer strong { color: #ffffff; }
-  input:not([type=checkbox]):not([type=range]){width:100%;padding:.65rem;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);border-radius:8px}input[type=range]{accent-color:var(--accent)} </style></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="./" style="text-decoration:none"><div class="brand-mark">WD</div><div class="brand-title">WARDOGS <span>BUILDER</span></div></a><nav class="topbar-right"><a class="btn-link-share" style="text-decoration:none" href="./">Videóbeállítások</a><a class="btn-link-share" style="text-decoration:none" href="./loadout.html" aria-current="page">Loadout</a></nav><div class="team-tag">A PLGR csapatától</div></div></header><section class="hero"><h1>Loadout</h1><p>Játékbeli fejlődés és költségtervezés.</p></section><main class="main"><div class="grid-main"><aside class="panel"><div class="panel-title">Kasztszintek</div><div id="levels"></div><p class="kpi-sub">Wardog: 0–250 (játékbeli maximum: 600). Egyéb kasztok: 0–100.</p></aside><section class="results-stack"><div class="panel"><div class="panel-title">Saját felszerelési lista</div><div class="field"><label for="item">Játékbeli tétel neve</label><input id="item"></div><div class="field"><label for="role">Feloldó kaszt</label><select id="role"></select></div><div class="field"><label for="required">Szükséges szint</label><input id="required" type="number" min="0" max="100" value="0"></div><div class="field"><label for="price">Játékbeli ár ($)</label><input id="price" type="number" min="0" value="0"></div><button class="btn-copy" id="add">Tétel hozzáadása</button></div><div class="panel"><div class="panel-title">Költségkeret</div><label for="budget">Keret ($)</label><input id="budget" type="number" min="0" placeholder="Nincs korlát"><label><input id="available" type="checkbox" checked> Csak feloldott tételek</label><label><input id="affordable" type="checkbox"> Csak kereten belüli tételek</label><div id="items"></div><div class="kpi-value" id="total"></div><p id="remaining"></p><p class="kpi-sub">A lista és a szintek ezen a böngészőn tárolódnak. Az árakat és feloldási szinteket kézzel lehet megadni.</p></div></section></div></main><footer><strong>WARDOGS BUILDER</strong> — A PLGR csapatától</footer><script>
-const el=id=>document.getElementById(id),roles=['Wardog','Assault','Medic','Support','Recon','Driver','Pilot'];let state={levels:{},items:[],budget:''};try{const s=JSON.parse(localStorage.getItem('wd-planner-v3'));if(s&&s.levels&&Array.isArray(s.items))state=s}catch(e){}
-function save(){try{localStorage.setItem('wd-planner-v3',JSON.stringify(state))}catch(e){}}
-function node(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n}
-roles.forEach(role=>{el('role').add(new Option(role,role));const d=node('div');d.className='field';const l=node('label',role+' — ');const out=node('output',state.levels[role]||0);l.append(out);const i=node('input');i.type='range';i.min=0;i.max=role==='Wardog'?250:100;i.value=Math.min(Number(i.max),Math.max(0,Number(state.levels[role])||0));state.levels[role]=Number(i.value);out.textContent=i.value;i.style.width='100%';i.setAttribute('aria-label',role);const n=node('input');n.type='number';n.min=0;n.max=i.max;n.step=1;n.value=i.value;n.setAttribute('aria-label',role+' pontos szint');i.oninput=()=>{state.levels[role]=Number(i.value);out.textContent=i.value;n.value=i.value;render()};n.onchange=()=>{i.value=Math.min(Number(i.max),Math.max(0,Math.round(Number(n.value)||0)));i.oninput()};d.append(l,i,n);el('levels').append(d)});
-el('budget').value=state.budget??'';const money=n=>n.toLocaleString('hu-HU')+' $';const unlocked=i=>(state.levels[i.role]||0)>=i.required;
-function render(){state.budget=el('budget').value;const budget=state.budget===''?Infinity:Number(state.budget);const total=state.items.filter(i=>i.selected&&unlocked(i)).reduce((a,i)=>a+i.price,0);el('items').replaceChildren();state.items.forEach((i,k)=>{if(el('available').checked&&!unlocked(i))return;if(el('affordable').checked&&!i.selected&&i.price>budget-total)return;const d=node('div');d.className='field';const l=node('label');const cb=node('input');cb.type='checkbox';cb.checked=i.selected&&unlocked(i);cb.disabled=!unlocked(i);cb.onchange=()=>{i.selected=cb.checked;render()};l.append(cb,document.createTextNode(' '+i.name+' — '+money(i.price)+' · '+i.role+' '+i.required+'. szint'+(unlocked(i)?'':' · Zárolva')));const b=node('button','Törlés');b.className='btn-copy';b.onclick=()=>{state.items.splice(k,1);render()};d.append(l,b);el('items').append(d)});el('total').textContent='Összesen: '+money(total);el('remaining').textContent=Number.isFinite(budget)?(budget>=total?'Maradék: '+money(budget-total):'Keret túllépése: '+money(total-budget)):'';save()}
-el('add').onclick=()=>{const name=el('item').value.trim(),required=Number(el('required').value),price=Number(el('price').value);if(!name||!el('required').validity.valid||!el('price').validity.valid||el('required').value===''||el('price').value==='')return;state.items.push({name,role:el('role').value,required,price,selected:false});el('item').value='';render()};['budget','available','affordable'].forEach(id=>el(id).addEventListener('input',render));render();
-</script></body></html>
+    document.querySelectorAll("#catTabs .tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#catTabs .tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCat=b.dataset.cat;render();}));
+    document.getElementById("btnMax").onclick=()=>{Object.values(ids).forEach(id=>document.getElementById(id).value=100);render();};
+    document.getElementById("btnLv1").onclick=()=>{Object.values(ids).forEach(id=>document.getElementById(id).value=1);render();};
+    document.getElementById("steamRefreshBtn").onclick=loadSteamProfile;
+    [wSel,opSel,...Object.values(ids).map(id=>document.getElementById(id))].forEach(el=>{el.addEventListener("input",render);el.addEventListener("change",render);});
+
+    loadSteamProfile();
+  })();
+  </script>
+</body>
+</html>
