@@ -520,10 +520,10 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <a class="brand" href="./" aria-label="WARDOGS Builder – Főoldal" style="text-decoration:none">
         <div class="brand-mark">WD</div>
         <div class="brand-title">WARDOGS <span>BUILDER</span></div>
-      </div>
+      </a>
       <div class="topbar-right">
         <button type="button" class="btn-link-share" id="shareUrlBtn">Link másolása</button>
         <div class="team-tag">A PLGR csapatától</div>
@@ -532,7 +532,7 @@
   </header>
 
   <section class="hero">
-    <h1>144+ stabil FPS videóbeállítás kalkulátor</h1>
+    <h1>144+ stabil FPS videóbeállítás kalkulátor</h1><p>Az FPS-modell előzetes, közösségi mérésekkel még nem kalibrált becslés. A tényleges FPS pályától, játékverziótól és beállításoktól függ.</p>
     <p>Válaszd ki a processzorodat, videókártyádat, memóriádat, felbontásodat és cél-FPS-edet. Az FPS-értékek színkódoltak: <strong>30–60 piros</strong>, <strong>60–cél narancs</strong>, <strong>cél+ zöld</strong>.</p>
   </section>
 
@@ -560,7 +560,7 @@
         </div>
 
         <div class="field">
-          <label>Memória (RAM)</label>
+          <label for="ramType">Memória típusa</label><select id="ramType"><option value="DDR4">DDR4</option><option value="DDR5">DDR5</option></select></div><div class="field"><label>Memória (RAM)</label>
           <div class="ram-group" id="ramGroup">
             <button type="button" class="ram-btn" data-ram="8">8 GB</button>
             <button type="button" class="ram-btn" data-ram="16">16 GB</button>
@@ -820,19 +820,45 @@
     const ramButtons = document.querySelectorAll(".ram-btn");
     const targetButtons = document.querySelectorAll(".target-btn");
 
-    CPUS.forEach((cpu, idx) => {
-      const opt = document.createElement("option");
-      opt.value = String(idx);
-      opt.textContent = cpu.name;
-      cpuSelect.appendChild(opt);
-    });
-
-    GPUS.forEach((gpu, idx) => {
-      const opt = document.createElement("option");
-      opt.value = String(idx);
-      opt.textContent = gpu.name + " (" + gpu.vram + "GB)";
-      gpuSelect.appendChild(opt);
-    });
+    function cpuGroup(cpu) {
+      if (cpu.name.startsWith("AMD")) return /Ryzen [3579] [789]\d{3}/.test(cpu.name) ? "AMD AM5" : "AMD AM4";
+      if (cpu.name.includes("Ultra")) return "Intel Core Ultra";
+      const m = cpu.name.match(/i[3579]-(\d{4,5})/);
+      return m ? "Intel " + m[1].slice(0,-3) + ". generáció" : "Intel egyéb";
+    }
+    function gpuGroup(gpu) {
+      const m = gpu.name.match(/(RTX|GTX|RX) (\d)\d{3}/);
+      return m ? m[1] + " " + m[2] + "000 széria" : "Intel Arc";
+    }
+    function groupedOptions(list, select, groupFn, labelFn) {
+      const groups = new Map();
+      list.forEach((item, idx) => {
+        const group = groupFn(item);
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group).push({item, idx});
+      });
+      [...groups.keys()].sort().forEach(group => {
+        const el = document.createElement("optgroup");
+        el.label = group;
+        groups.get(group).sort((a,b)=>a.item.name.localeCompare(b.item.name,undefined,{numeric:true})).forEach(({item,idx})=>{
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = labelFn(item);
+          el.appendChild(opt);
+        });
+        select.appendChild(el);
+      });
+    }
+    groupedOptions(CPUS,cpuSelect,cpuGroup,c=>c.name);
+    groupedOptions(GPUS,gpuSelect,gpuGroup,g=>g.name+" ("+g.vram+"GB)");
+    const ramType = document.getElementById("ramType");
+    function syncRamType() {
+      const group = cpuGroup(CPUS[Number(cpuSelect.value)]);
+      const both = /Intel (12|13|14)\./.test(group);
+      const ddr5 = group === "AMD AM5" || group === "Intel Core Ultra";
+      ramType.disabled = !both;
+      if (!both) ramType.value = ddr5 ? "DDR5" : "DDR4";
+    }
 
     const defaultCpuIdx = Math.max(0, CPUS.findIndex((c) => c.name === "AMD Ryzen 7 7800X3D"));
     const defaultGpuIdx = Math.max(0, GPUS.findIndex((g) => g.name === "NVIDIA GeForce RTX 5070 Ti"));
@@ -853,6 +879,7 @@
       const rVal = Number(params.get("ram"));
       const resVal = params.get("res");
       const tVal = Number(params.get("fps"));
+      if (["DDR4","DDR5"].includes(params.get("mem"))) ramType.value = params.get("mem");
 
       cpuSelect.value = (!Number.isNaN(cIdx) && cIdx >= 0 && cIdx < CPUS.length) ? String(cIdx) : String(defaultCpuIdx);
       gpuSelect.value = (!Number.isNaN(gIdx) && gIdx >= 0 && gIdx < GPUS.length) ? String(gIdx) : String(defaultGpuIdx);
@@ -869,6 +896,7 @@
         cpu: cpuSelect.value,
         gpu: gpuSelect.value,
         ram: String(selectedRam),
+        mem: ramType.value,
         res: resSelect.value,
         fps: String(targetFps)
       });
@@ -968,10 +996,14 @@
         perfBoost *= 1.04;
       }
 
-      const avg = Math.round((78 + rawPerf * 2.15) * ramMult * perfBoost);
-      const cpuStability = 0.62 + (cpu.score / 100) * 0.22;
-      const ramStability = ram === 8 ? 0.72 : ram === 16 ? 0.90 : 0.96;
-      const low = Math.round(avg * Math.min(0.88, cpuStability * ramStability));
+      // Provisional model: existing indices are not measured game benchmarks.
+      const group = cpuGroup(cpu);
+      const memory = group === "AMD AM5" || group === "Intel Core Ultra" ? "DDR5" : /Intel (12|13|14)\./.test(group) ? ramType.value : "DDR4";
+      const cpuCap = 260 * Math.pow(cpu.score / 100, 1.35) * (memory === "DDR5" ? 1.04 : 1);
+      const gpuCap = 300 * Math.pow(gpu.score / 100, 1.55) * resFactor * perfBoost;
+      const avg = Math.max(1, Math.round(Math.min(cpuCap,gpuCap) * ramMult * (vramShortage ? 0.92 : 1)));
+      const low = Math.max(1, Math.round(avg * (0.65 + 0.13 * cpu.score / 100) * (ram === 8 ? 0.75 : ram === 16 ? 0.93 : 1) * (vramShortage ? 0.85 : 1)));
+
 
       return {
         avg,
@@ -1006,6 +1038,7 @@
       const gpu = GPUS[gpuIdx];
       const res = resSelect.value;
 
+      syncRamType();
       syncUrlHash();
 
       document.getElementById("cpuSpec").textContent = "Teljesítmény index: " + cpu.score + "/100";
@@ -1026,8 +1059,8 @@
       lowEl.textContent = baseSim.low + " FPS";
       lowEl.className = "kpi-value " + getFpsColorClass(baseSim.low);
 
-      document.getElementById("avgFpsSub").textContent = res.toUpperCase() + " • " + selectedRam + " GB RAM • Cél: " + targetFps + " FPS";
-      document.getElementById("lowFpsSub").textContent = "Tűzharc / zóna terhelés alatt";
+      document.getElementById("avgFpsSub").textContent = res.toUpperCase() + " • " + selectedRam + " GB " + ramType.value + " • Cél: " + targetFps + " FPS";
+      document.getElementById("lowFpsSub").textContent = "Tájékoztató becslés, nem mért benchmark";
       document.getElementById("visualProfile").textContent = baseSim.visualLabel;
 
       if (baseSim.low >= targetFps) {
@@ -1214,6 +1247,7 @@
     cpuSelect.addEventListener("change", calculate);
     gpuSelect.addEventListener("change", calculate);
     resSelect.addEventListener("change", calculate);
+    ramType.addEventListener("change", calculate);
     window.addEventListener("hashchange", () => {
       applyUrlHash();
       calculate();
