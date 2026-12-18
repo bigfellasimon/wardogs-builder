@@ -1,0 +1,512 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loadout — WARDOGS BUILDER</title><style>
+    :root {
+      --bg: #181a1f;
+      --bg-elevated: #22262e;
+      --bg-card: #282c34;
+      --bg-dark: #111317;
+      --black: #0c0e12;
+      --border: #3a404c;
+      --border-strong: #4e5666;
+      --text: #f3f4f6;
+      --text-muted: #c9d1d9;
+      --text-dim: #9aa3b2;
+      --accent: #ef4444;
+      --accent-hover: #f87171;
+      --accent-soft: rgba(239, 68, 68, 0.16);
+      --status-red: #ef4444;
+      --status-red-soft: rgba(239, 68, 68, 0.16);
+      --status-orange: #f97316;
+      --status-orange-soft: rgba(249, 115, 22, 0.16);
+      --status-green: #22c55e;
+      --status-green-soft: rgba(34, 197, 94, 0.16);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--black);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+
+    .brand-title span { color: var(--accent); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-link-share {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-link-share:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: var(--accent-soft);
+    }
+
+    .team-tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 1.1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 840px;
+    }
+
+    .main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .panel-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.45rem;
+    }
+
+    .field { margin-bottom: 1rem; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .label-hint {
+      font-weight: 500;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      margin-left: 0.35rem;
+    }
+
+    select {
+      width: 100%;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    select:focus { border-color: var(--accent); }
+
+    .ram-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .target-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .ram-btn, .target-btn {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ram-btn:hover, .target-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .ram-btn.active, .target-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .spec-strip {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+    }
+
+    .fps-red { color: var(--status-red) !important; }
+    .fps-orange { color: var(--status-orange) !important; }
+    .fps-green { color: var(--status-green) !important; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pill-green { background: var(--status-green-soft); color: var(--status-green); }
+    .pill-orange { background: var(--status-orange-soft); color: var(--status-orange); }
+    .pill-red { background: var(--status-red-soft); color: var(--status-red); }
+
+    .diag-box, .sub-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .diag-box {
+      border-left: 4px solid var(--accent);
+    }
+
+    .diag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .diag-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .res-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 700px) {
+      .res-bar-grid { grid-template-columns: 1fr; }
+    }
+
+    .res-mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .res-mini-card.current {
+      border-color: var(--accent);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .res-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .res-mini-fps {
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .res-mini-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .upgrade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 700px) {
+      .upgrade-grid { grid-template-columns: 1fr; }
+    }
+
+    .upgrade-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .upgrade-card.best {
+      border-color: var(--status-green);
+    }
+
+    .upgrade-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      font-weight: 800;
+    }
+
+    .upgrade-target {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .upgrade-gain {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--status-green);
+    }
+
+    .upgrade-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .settings-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .settings-header {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .settings-header h2 { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+
+    .btn-copy {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+    th, td {
+      text-align: left;
+      padding: 0.72rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .setting-val { font-weight: 800; color: var(--accent); }
+    .setting-reason { color: var(--text-muted); font-size: 0.84rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--black);
+      color: #d1d5db;
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    footer strong { color: #ffffff; }
+  </style></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="./" style="text-decoration:none"><div class="brand-mark">WD</div><div class="brand-title">WARDOGS <span>BUILDER</span></div></a><nav class="topbar-right"><a class="btn-link-share" style="text-decoration:none" href="./">Videóbeállítások</a><a class="btn-link-share" style="text-decoration:none" href="./loadout.html" aria-current="page">Loadout</a></nav><div class="team-tag">A PLGR csapatától</div></div></header><section class="hero"><h1>Loadout</h1><p>Játékbeli felszerelés és fejlődés nyilvántartása. A feloldási és ár-adatbázis még nincs feltöltve.</p></section><main class="main"><div class="grid-main"><aside class="panel"><div class="panel-title">Kaszt és szint</div><div class="field"><label for="role">Kaszt</label><select id="role"><option>Assault</option><option>Medic</option><option>Support</option><option>Recon</option><option>Driver</option><option>Pilot</option></select></div><div class="field"><label for="level">Saját szint: <output id="levelOut">1</output></label><input id="level" type="range" min="1" max="100" value="1" style="width:100%;accent-color:var(--accent)"><p class="kpi-sub">A csúszka tartománya ideiglenes, nem igazolt játékbeli maximum.</p></div><div class="field"><label for="item">Játékbeli felszerelés neve</label><input id="item" style="width:100%;padding:.65rem;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);border-radius:8px" placeholder="Saját megnevezés"></div></aside><section class="results-stack"><div class="panel"><div class="panel-title">Feloldások</div><p id="summary"></p><p class="kpi-sub">Ellenőrzött feloldási adatok nem állnak rendelkezésre.</p></div><div class="panel"><div class="panel-title">Játékbeli költség</div><label for="base">Alapár</label><input id="base" type="number" min="0" placeholder="0" style="width:100%;padding:.6rem"><label for="extra">Kiegészítők összesített ára</label><input id="extra" type="number" min="0" placeholder="0" style="width:100%;padding:.6rem"><div class="kpi-value" id="total">—</div><p class="kpi-sub">Kézzel megadott játékbeli árak összege.</p></div></section></div></main><footer><strong>WARDOGS BUILDER</strong> — A PLGR csapatától</footer><script>const el=id=>document.getElementById(id);function render(){el('levelOut').value=el('level').value;el('summary').textContent=el('role').value+' • '+el('level').value+'. szint'+(el('item').value?' • '+el('item').value:'');const a=el('base'),b=el('extra');el('total').textContent=a.value!==''&&b.value!==''&&a.validity.valid&&b.validity.valid?(Number(a.value)+Number(b.value)).toLocaleString('hu-HU'):'—';}['role','level','item','base','extra'].forEach(id=>el(id).addEventListener('input',render));render();</script></body></html>
